@@ -19,17 +19,17 @@ bool Gesperrt(int32 X, int32 Y) // Eingang, Feldschmiede, Werkbank und Rampen
 	if (X >= 24 && FMath::Abs(Y - 21) <= 5) return true; if (FMath::Abs(X - 23) <= 1 && (FMath::Abs(Y - 13) <= 1 || FMath::Abs(Y - 29) <= 1)) return true; for (int32 A : AderY) if (FMath::Abs(X - AderX) <= 1 && FMath::Abs(Y - A) <= 1) return true; return false;
 }
 const TCHAR* WarenName[6] = { TEXT("Eisen"), TEXT("Nieten"), TEXT("Platten"), TEXT("Träger"), TEXT("Erz"), TEXT("Kohle") };
-const FBauArt BauArt[BauZahl] = { { WNiete, 1 }, { WPlatte, 3 }, { WTraeger, 5 }, { WOfen, 8 }, { BaBand, 9 }, { BaWeiche, 9 }, { WErz, 10 }, { WKohle, 13 }, { BaSchieb, 1 }, { BaWeg, 1 } };
-FString BauName(int32 B) { return B == BaBand ? TEXT("Förderband") : B == BaWeiche ? TEXT("Weiche") : B == BaSchieb ? TEXT("Verschieben") : B == BaWeg ? TEXT("Abreißen") : Werk[B].N; }
-FString BauText(int32 B) { return B == BaBand ? TEXT("Verbindet Maschinen. Klick auf den Anfang, dann auf das Ziel, den Weg findet das Band selbst.") : B == BaWeiche ? TEXT("Verteilt ein Band auf mehrere Bänder.") : B == BaSchieb ? TEXT("Maschine anklicken, dann den neuen Platz.") : B == BaWeg ? TEXT("Alles Bezahlte kommt zurück.") : Werk[B].T; }
+const FBauArt BauArt[BauZahl] = { { WNiete, 1 }, { WPlatte, 3 }, { WTraeger, 5 }, { WOfen, 8 }, { BaBand, 9 }, { BaWeiche, 9 }, { WErz, 10 }, { WKohle, 13 }, { BaSchieb, 1 }, { BaWeg, 1 }, { BaDampf, 0 } };
+FString BauName(int32 B) { return B == BaBand ? TEXT("Förderband") : B == BaWeiche ? TEXT("Weiche") : B == BaSchieb ? TEXT("Verschieben") : B == BaWeg ? TEXT("Abreißen") : B == BaDampf ? TEXT("Dampfmaschine") : Werk[B].N; }
+FString BauText(int32 B) { return B == BaBand ? TEXT("Verbindet Maschinen. Klick auf den Anfang, dann auf das Ziel, den Weg findet das Band selbst.") : B == BaWeiche ? TEXT("Verteilt ein Band auf mehrere Bänder.") : B == BaSchieb ? TEXT("Maschine anklicken, dann den neuen Platz.") : B == BaWeg ? TEXT("Alles Bezahlte kommt zurück.") : B == BaDampf ? TEXT("Alle Maschinen bis 6 Meter daneben laufen 50 % schneller. Zwei wirken zusammen.") : Werk[B].T; }
 }
-bool FKzStand::Frei(int32 B) const { if (Turm > 0 || Ausstellungen > 0 || Abschnitt > 0) return true; for (const FBauArt& A : BauArt) if (A.B == B) return Teile >= FKzZahl(A.Ab); return true; }
+bool FKzStand::Frei(int32 B) const { if (B == BaDampf) return NeuDa(1); if (Turm > 0 || Ausstellungen > 0 || Abschnitt > 0) return true; for (const FBauArt& A : BauArt) if (A.B == B) return Teile >= FKzZahl(A.Ab); return true; }
 int32 FKzStand::MaschineBei(int32 C) const { const int32 X = C % BX, Y = C / BX; for (int32 I = 0; I < Masch.Num(); ++I) if (FMath::Max(FMath::Abs(Masch[I].X - X), FMath::Abs(Masch[I].Y - Y)) <= HalbM(Masch[I].T)) return I; return -1; }
 int32 FKzStand::Zahl(int32 T) const { int32 N = 0; for (const FKzMaschine& M : Masch) N += M.T == T; return N; }
 bool FKzStand::PasstM(int32 T, int32 C, int32 Ohne) const
 {
 	if (C < 0) return false; const int32 X = C % BX, Y = C / BX; if (T == WErz || T == WKohle) { bool b = false; for (int32 A = 0; A < 4; ++A) b |= X == AderX && Y == AderY[A] && (A < 2) == (T == WErz); if (!b) return false; }
-	for (int32 I = -1; I < 2; ++I) for (int32 J = -1; J < 2; ++J) { const int32 A = X + I, B = Y + J; if (A < 0 || B < 0 || A >= BX || B >= BY || Band[B * BX + A]) return false; if (T < WErz && Gesperrt(A, B)) return false; const int32 M = MaschineBei(B * BX + A); if (M >= 0 && M != Ohne) return false; } return true;
+	for (int32 I = -1; I < 2; ++I) for (int32 J = -1; J < 2; ++J) { const int32 A = X + I, B = Y + J; if (A < 0 || B < 0 || A >= BX || B >= BY || Band[B * BX + A] || Dampf.Contains(B * BX + A)) return false; if (T < WErz && Gesperrt(A, B)) return false; const int32 M = MaschineBei(B * BX + A); if (M >= 0 && M != Ohne) return false; } return true;
 }
 FKzZahl FKzStand::PreisNeu(int32 T) const { return FKzZahl::P10(Lg(Werk[T].Preis) + Zahl(T) * Lg(8) + KRabatt); }
 bool FKzStand::BaueM(int32 T, int32 C)
@@ -39,13 +39,13 @@ bool FKzStand::BaueM(int32 T, int32 C)
 bool FKzStand::Schieb(int32 A, int32 B) { const int32 I = MaschineBei(A); if (I < 1 || !PasstM(Masch[I].T, B, I)) return false; Masch[I].X = B % BX; Masch[I].Y = B / BX; Netz(); return true; }
 bool FKzStand::Reiss(int32 C)
 {
-	if (C < 0 || C >= BX * BY) return false; if (Band[C]) { Geld = Geld + FKzZahl(Band[C] == 5 ? WeichenPreis : BandPreis); Band[C] = 0; Netz(); return true; }
+	if (C < 0 || C >= BX * BY) return false; if (Dampf.Remove(C)) { Geld = Geld + PreisDampf(); Netz(); return true; } if (Band[C]) { Geld = Geld + FKzZahl(Band[C] == 5 ? WeichenPreis : BandPreis); Band[C] = 0; Netz(); return true; }
 	const int32 I = MaschineBei(C); if (I < 1) return false; const FKzMaschine& M = Masch[I]; Geld = Geld + M.Wert; const int32 W = WareVon(M.T); if (W >= 0) Lager[W] = Lager[W] + M.Aus; for (int32 K = 0; K < 6; ++K) Lager[K] = Lager[K] + M.Ein[K]; Masch.RemoveAt(I); Netz(); return true;
 }
 bool FKzStand::Weg(int32 A, int32 B, TArray<int32>& Z) const // kuerzester Weg von A nach B, Eintrag = Zelle * 8 + Richtung + 1 (5 = Weiche)
 {
 	Z.Reset(); if (A < 0 || B < 0) return false; const int32 Ma = MaschineBei(A), Mb = MaschineBei(B); if (Ma >= 0 && (Ma == Mb || WareVon(Masch[Ma].T) < 0)) return false;
-	auto Leer = [this](int32 X, int32 Y) { return X >= 0 && Y >= 0 && X < BX && Y < BY && !Band[Y * BX + X] && !Gesperrt(X, Y) && MaschineBei(Y * BX + X) < 0; };
+	auto Leer = [this](int32 X, int32 Y) { return X >= 0 && Y >= 0 && X < BX && Y < BY && !Band[Y * BX + X] && !Dampf.Contains(Y * BX + X) && !Gesperrt(X, Y) && MaschineBei(Y * BX + X) < 0; };
 	const bool bBandA = Ma < 0 && Band[A]; if (Ma < 0 && !bBandA && !Leer(A % BX, A / BX)) return false; if (Mb < 0 && !Band[B] && !Leer(B % BX, B / BX)) return false; if (A == B) { if (Band[A]) return false; Z.Add(A * 8 + 3); return true; }
 	TArray<float> K; K.Init(1e9f, BX * BY * 4); TArray<int32> Vor; Vor.Init(-1, BX * BY * 4); TArray<TPair<float, int32>> H; auto Weniger = [](const TPair<float, int32>& P, const TPair<float, int32>& Q) { return P.Key < Q.Key; };
 	auto Rein = [&](int32 X, int32 Y, int32 D, float W, int32 V) { const int32 S = (Y * BX + X) * 4 + D; if (W < K[S]) { K[S] = W; Vor[S] = V; H.HeapPush({ W, S }, Weniger); } }; // Zustand: Zelle und Richtung, aus der man kam
@@ -66,7 +66,10 @@ bool FKzStand::Weg(int32 A, int32 B, TArray<int32>& Z) const // kuerzester Weg v
 FKzZahl FKzStand::PreisWeg(const TArray<int32>& Z) const { double P = 0; for (int32 Q : Z) { const int32 Alt = Band[Q / 8]; P += (Q % 8 == 5 ? WeichenPreis : BandPreis) - (Alt == 5 ? WeichenPreis : Alt ? BandPreis : 0); } return FKzZahl(P); }
 bool FKzStand::BaueBand(int32 A, int32 B) { TArray<int32> Z; if (!Frei(BaBand) || A < 0 || B < 0 || A >= BX * BY || B >= BX * BY || !Weg(A, B, Z)) return false; const FKzZahl P = PreisWeg(Z); if (!(Geld >= P)) return false; Geld = Geld - P; for (int32 Q : Z) Band[Q / 8] = Q % 8; Netz(); return true; }
 bool FKzStand::BaueWeiche(int32 C) { if (!Frei(BaWeiche) || !PasstWeiche(C)) return false; const FKzZahl P(WeichenPreis - (Band[C] ? BandPreis : 0)); if (!(Geld >= P)) return false; Geld = Geld - P; Band[C] = 5; Netz(); return true; }
-bool FKzStand::PasstWeiche(int32 C) const { return C >= 0 && C < BX * BY && Band[C] != 5 && !Gesperrt(C % BX, C / BX) && MaschineBei(C) < 0; }
+bool FKzStand::PasstWeiche(int32 C) const { return C >= 0 && C < BX * BY && Band[C] != 5 && !Dampf.Contains(C) && !Gesperrt(C % BX, C / BX) && MaschineBei(C) < 0; }
+bool FKzStand::PasstDampf(int32 C) const { return C >= 0 && C < BX * BY && !Band[C] && !Dampf.Contains(C) && !Gesperrt(C % BX, C / BX) && MaschineBei(C) < 0; }
+FKzZahl FKzStand::PreisDampf() const { return FKzZahl::P10(Lg(4e6) + Dampf.Num() * Lg(30) + KRabatt); }
+bool FKzStand::BaueDampf(int32 C) { if (!Frei(BaDampf) || Dampf.Num() >= 24 || !PasstDampf(C)) return false; const FKzZahl P = PreisDampf(); if (!(Geld >= P)) return false; Geld = Geld - P; Dampf.Add(C); Netz(); return true; }
 
 void FKzStand::Netz() // verfolgt jedes Band von der Maschine bis zu den Abnehmern
 {
@@ -90,7 +93,8 @@ void FKzStand::Netz() // verfolgt jedes Band von der Maschine bis zu den Abnehme
 			Linien.Add(MoveTemp(Li));
 		}
 	}
-	NetzNr = FCrc::MemCrc32(Band, sizeof(Band)); for (const FKzMaschine& M : Masch) { const int32 Q[3] = { M.T, M.X, M.Y }; NetzNr = FCrc::MemCrc32(Q, sizeof(Q), NetzNr); } Zaehl();
+	NetzNr = FCrc::MemCrc32(Band, sizeof(Band)); for (const FKzMaschine& M : Masch) { const int32 Q[3] = { M.T, M.X, M.Y }; NetzNr = FCrc::MemCrc32(Q, sizeof(Q), NetzNr); } if (Dampf.Num()) NetzNr = FCrc::MemCrc32(Dampf.GetData(), Dampf.Num() * 4, NetzNr);
+	for (int32 I = 0; I < Masch.Num(); ++I) { FKzMaschine& M = Masch[I]; M.Dampf = 0; if (I) for (int32 C : Dampf) M.Dampf += FMath::Max(FMath::Abs(C % BX - M.X), FMath::Abs(C / BX - M.Y)) <= DampfWeit; M.Dampf = FMath::Min(2, M.Dampf); } Zaehl();
 }
 void FKzStand::Zaehl() { for (int32& Q : L) Q = 0; for (const FKzMaschine& M : Masch) L[M.T] = FMath::Max(L[M.T], M.L); }
 void FKzStand::Uebernimm(const FKzStand& A) { if (NetzNr != A.NetzNr || Masch.Num() != A.Masch.Num() || Linien.Num() != A.Linien.Num()) return; for (int32 I = 0; I < Linien.Num(); ++I) { Linien[I].Lauf = A.Linien[I].Lauf; Linien[I].An = A.Linien[I].An; } for (int32 I = 0; I < Masch.Num(); ++I) Masch[I].Ist = A.Masch[I].Ist; }
@@ -140,7 +144,7 @@ int32 FKzStand::PlanSuche(FKzZahl& P) const
 {
 	for (int32 I = 0; I < UE_ARRAY_COUNT(Plan); ++I)
 	{
-		const FPlan& Q = Plan[I]; if (Q.T == BaBand) { double Su = 0; bool bZu = false; for (int32 B = Q.Von; B <= Q.Bis; ++B) { TArray<int32> Z; Zellen(PlanB[B], Z); for (int32 C : Z) if (const int32 A = Band[C / 8]; A != C % 8) { bZu |= A != 0 || MaschineBei(C / 8) >= 0; Su += C % 8 == 5 ? WeichenPreis : BandPreis; } } if (Su <= 0) continue; if (bZu) return -2; P = FKzZahl(Su); return I; }
+		const FPlan& Q = Plan[I]; if (Q.T == BaBand) { double Su = 0; bool bZu = false; for (int32 B = Q.Von; B <= Q.Bis; ++B) { TArray<int32> Z; Zellen(PlanB[B], Z); for (int32 C : Z) if (const int32 A = Band[C / 8]; A != C % 8) { bZu |= A != 0 || MaschineBei(C / 8) >= 0 || Dampf.Contains(C / 8); Su += C % 8 == 5 ? WeichenPreis : BandPreis; } } if (Su <= 0) continue; if (bZu) return -2; P = FKzZahl(Su); return I; }
 		if (Q.T == WMontage) { if (L[WMontage] > 0) continue; P = Preis(WMontage, 1); return I; } const int32 M = MaschineBei(Q.Y * BX + Q.X); if (M >= 0 && Masch[M].T == Q.T && Masch[M].X == Q.X && Masch[M].Y == Q.Y) continue; if (!PasstM(Q.T, Q.Y * BX + Q.X)) return -2; P = PreisNeu(Q.T); return I;
 	}
 	return -1;

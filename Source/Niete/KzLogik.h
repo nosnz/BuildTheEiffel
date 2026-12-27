@@ -43,12 +43,13 @@ namespace Kz
 	constexpr int32 ZeugZahl = 7; extern const FZeug Zeug[ZeugZahl];
 	constexpr int32 DingeFest = 36, DingeJenseits = 10, AusstellungAb = 4;
 	constexpr double TurmTeile = 18038;
-	enum EGeraet { GBand, GKarren, GWeiche, GKran, GSchleuder, GNest, GStrom, GAuto, GeraetZahl }; extern const FVerb Geraet[GeraetZahl]; extern const TCHAR* GeraetKurz[GeraetZahl];
+	enum EGeraet { GBand, GKarren, GWeiche, GKran, GSchleuder, GNest, GStrom, GAuto, GMotor, GHaenger, GLack, GeraetZahl }; extern const FVerb Geraet[GeraetZahl]; extern const TCHAR* GeraetKurz[GeraetZahl];
 	// Fabrik: Raster aus 2-m-Zellen, Zelle = Y * BX + X
 	constexpr int32 BX = 30, BY = 43; inline FVector2D ZellOrt(int32 C) { return FVector2D(68 + C % BX * 2, -42 + C / BX * 2); } inline int32 ZellBei(const FVector2D& P) { const int32 X = FMath::RoundToInt32((P.X - 68) / 2), Y = FMath::RoundToInt32((P.Y + 42) / 2); return X < 0 || Y < 0 || X >= BX || Y >= BY ? -1 : Y * BX + X; }
-	enum { BaBand = 10, BaWeiche, BaSchieb, BaWeg }; constexpr int32 BauZahl = 10; struct FBauArt { int32 B, Ab; }; extern const FBauArt BauArt[BauZahl]; FString BauName(int32 B); FString BauText(int32 B); constexpr double BandPreis = 6, WeichenPreis = 30;
+	enum { BaBand = 10, BaWeiche, BaSchieb, BaWeg, BaDampf }; constexpr int32 BauZahl = 11; struct FBauArt { int32 B, Ab; }; extern const FBauArt BauArt[BauZahl]; FString BauName(int32 B); FString BauText(int32 B); constexpr double BandPreis = 6, WeichenPreis = 30;
 	double Bedarf(int32 T, int32 W); int32 WareVon(int32 T); bool Gesperrt(int32 X, int32 Y); extern const TCHAR* WarenName[6]; inline int32 HalbM(int32 T) { return T == WMontage ? 2 : 1; } extern const int32 AderX, AderY[4];
 	struct FDing { FString N; double L; };
+	constexpr int32 LackZahl = 8, StimmZahl = 5; /* Neues je Turm: 1 Dampfmaschine, 2 Edelsteine, 3 Luftschiff, danach wechselnde Tage */ extern const TCHAR* StimmName[StimmZahl]; extern const TCHAR* StimmText[StimmZahl]; void NeuText(int32 Turm, FString& N, FString& T);
 	FDing Ding(int32 I);
 	int32 DingeUnter(double L);
 	inline int32 DingModell(int32 I) { return I < DingeFest ? I : DingeFest + (I - DingeFest) % DingeJenseits; }
@@ -59,7 +60,7 @@ namespace Kz { constexpr int32 GN = 45, GTief = 10000 /* 500 m */, GErde = 40 /*
 struct FKzKnolle { float X = 0, Y = 0, Z = 0, Gr = .5f, Z0 = 0; uint8 W = 0; int32 N = 0, N0 = 1; float Jetzt() const { return Gr * (.42f + .58f * N / FMath::Max(1, N0)); } }; // W: 0 Erz, 1 Kohle; N = Schlaege bis nichts mehr da ist
 struct FKzWahl { int32 K = 0, A = 0; };
 
-struct FKzMaschine { int32 T = 0, X = 0, Y = 0, L = 1; FKzZahl Wert, Ein[6], Aus, Ist; uint8 Stau = 0; int32 Fehlt = -1; }; // Stau: 1 = es fehlt Ware Fehlt, 2 = Ausgang voll, 3 = Band zu langsam
+struct FKzMaschine { int32 T = 0, X = 0, Y = 0, L = 1; FKzZahl Wert, Ein[6], Aus, Ist; uint8 Stau = 0; int32 Fehlt = -1; int32 Dampf = 0; /* Dampfmaschinen in der Naehe */ }; // Stau: 1 = es fehlt Ware Fehlt, 2 = Ausgang voll, 3 = Band zu langsam
 struct FKzLinie { int32 Von = 0; TArray<int32> Nach; struct FZelle { int32 C, Her, Tief; }; TArray<FZelle> Zellen; float Lauf = 0, An = 0; bool bFalsch = false, bVoll = false; };
 struct FKzStand
 {
@@ -73,7 +74,8 @@ struct FKzStand
 	int64 Zeit = 0; int32 Menge = 1, Zeug = 1; /* Zeug: ein Bit je gekauftem Werkzeug, der Niethammer ist immer da */ bool bPolier = true;
 	bool bSpiegel = false; // Mitspieler: Abschnitte und Tuerme zaehlt nur der Gastgeber
 	bool bHalt = false; // fertigen Turm stehen lassen, bis der Spieler weitermacht (nicht gespeichert)
-	bool Fertig() const { return Abschnitt >= 10; }
+	bool Fertig() const { return Abschnitt >= 10; } bool Steht() const; /* auch das letzte Grossteil sitzt */ bool bSchnitt = false; /* das rote Band ist durch */ FKzZahl FeierLohn() const; bool Schneide(double Anteil_);
+	bool NeuDa(int32 K) const { return Turm >= K || Ausstellungen > 0; } int32 Stimmung() const { return Turm >= 4 ? (Turm - 4) % Kz::StimmZahl : -1; } int32 Lack = 0; TArray<int32> Dampf; /* Zellen */ FKzZahl PreisDampf() const; bool PasstDampf(int32 C) const; bool BaueDampf(int32 C); static constexpr int32 DampfWeit = 3; bool Edel(int32 K) const { return NeuDa(2) && K % 4 == 2; } FKzZahl EdelFund; /* zuletzt gefunden */
 	// Fabrik (KzFabrik.cpp). Masch[0] ist immer der Montageplatz. Band: 0 leer, 1-4 Richtung, 5 Weiche. L ist die hoechste Stufe je Art
 	TArray<FKzMaschine> Masch; uint8 Band[Kz::BX * Kz::BY] = {}; TArray<FKzLinie> Linien; uint32 NetzNr = 0; bool bProbe = false; mutable int32 VorJob = -1;
 	bool Frei(int32 B) const; int32 MaschineBei(int32 C) const; int32 Zahl(int32 T) const; bool PasstM(int32 T, int32 C, int32 Ohne = -1) const; bool PasstWeiche(int32 C) const; FKzZahl PreisNeu(int32 T) const; bool BaueM(int32 T, int32 C); bool Schieb(int32 A, int32 B); bool Reiss(int32 C); bool Weg(int32 A, int32 B, TArray<int32>& Z) const; FKzZahl PreisWeg(const TArray<int32>& Z) const; bool BaueBand(int32 A, int32 B); bool BaueWeiche(int32 C);
@@ -85,7 +87,7 @@ struct FKzStand
 	FKzZahl Soll() const { return FKzZahl(Kz::TurmTeile, 3.0 * Turm); }
 	// Mine und Ente (KzMine.cpp). Fuhre[Ort][Ware]: Ort 0 Baustelle, 1 Mine; Ware 0 Erz, 1 Kohle
 	int32 GSaat = 1; uint16 Tief[Kz::GN * Kz::GN] = {}; TArray<FKzKnolle> Knollen; FKzZahl Fuhre[2][2]; uint32 GNr = 0; void GartenNeu(int32 Saat); float GartenZ(float X, float Y) const; bool Grabe(float X, float Y, int32 Bei = -1); void Sacken(); bool Frei(const FKzKnolle& K) const { return K.N > 0 && GartenZ(K.X, K.Y) < K.Z + K.Gr * .45f; } FKzZahl Hacke(int32 K, FKzZahl Rest); FKzZahl HackKraft() const; FKzZahl KorbMax() const; FKzZahl AutoMax() const; bool Fahre(bool bZurMine); float GartenRest() const; FKzZahl Lade(FKzZahl* Korb); FKzZahl LadeAus();
-	int32 Gesetzt = 0; bool bKranFrei = false; bool bKranSelbst = false; bool KranAuto() const { return bKranFrei || (Ger[Kz::GKran] > 0 && !bKranSelbst); } int32 KranFertig() const; int32 KranBis() const; bool Setze(int32 Ende, bool bPunkt); int32 KranWartet() const; // Gesetzt: so viele Turmteile hat der Kran schon abgesetzt
+	int32 Tut = 0; /* Tutorial: 0 ohne, 1 laeuft, 2 geschafft */ int32 Gesetzt = 0; bool bKranFrei = false; bool bKranSelbst = false; bool KranAuto() const { return bKranFrei || (Ger[Kz::GKran] > 0 && !bKranSelbst); } int32 KranFertig() const; int32 KranBis() const; bool Setze(int32 Ende, bool bPunkt); int32 KranWartet() const; // Gesetzt: so viele Turmteile hat der Kran schon abgesetzt
 	static constexpr double Kurve = .6; FKzZahl TeileBei(double An) const { return Soll() * FMath::Pow(FMath::Clamp(An, 0., 1.), 1 / Kurve); } // am Anfang waechst der Turm sichtbar schneller
 	double Anteil() const { return Teile.M > 0 ? FMath::Clamp(FMath::Pow(10.0, (Teile.Log() - Soll().Log()) * Kurve), 0.0, 1.0) : 0; }
 	double RoheRate(int32 I) const;  // log10, ohne Rausch
@@ -114,7 +116,7 @@ struct FKzStand
 	void Mischen();
 	int32 NimmKarte(int32 J);
 	FString GoldNehmen();
-	double GoldAbstand() const { return 80 * FMath::Pow(.94, Up[Kz::VGold]); }
+	double GoldAbstand() const { return 80 * FMath::Pow(.94, Up[Kz::VGold]) * (Stimmung() == 2 ? .5 : 1); }
 	double BaumPreis(int32 I) const;
 	bool KaufeBaum(int32 I);
 	double MedGewinn() const;

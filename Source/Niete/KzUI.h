@@ -12,7 +12,7 @@ public:
 	float PanelAnteil() const { return Anteil; } int32 Reiter = 0;
 private:
 	TWeakObjectPtr<AKzSteuerung> P; TSharedPtr<SBox> Menue, Spalte, Karten; FString StandA, StandK; float Anteil = 0;
-	TSharedRef<SWidget> Anzeige(); TSharedRef<SWidget> Hand(); TSharedRef<SWidget> BaueSpalte(); TSharedRef<SWidget> BaueKarten(); TSharedRef<SWidget> BaueMenue(); TSharedRef<SWidget> Haupt(); TSharedRef<SWidget> Staende(); TSharedRef<SWidget> Einstellungen(); TSharedRef<SWidget> Pause(); TSharedRef<SWidget> Mehr(); TSharedRef<SWidget> Ueber(); TSharedRef<SWidget> Frage();
+	TSharedRef<SWidget> Anzeige(); TSharedRef<SWidget> Hand(); TSharedRef<SWidget> BaueSpalte(); TSharedRef<SWidget> BaueKarten(); TSharedRef<SWidget> BaueMenue(); TSharedRef<SWidget> Haupt(); TSharedRef<SWidget> Staende(); TSharedRef<SWidget> Einstellungen(); TSharedRef<SWidget> TastenBlatt(); TSharedRef<SWidget> Pause(); TSharedRef<SWidget> Mehr(); TSharedRef<SWidget> Ueber(); TSharedRef<SWidget> Frage();
 	TSharedRef<SWidget> Knopf(const FString& T, TFunction<void()> F, int32 Art = 0, float Gr = 18, float Breite = 0); TSharedRef<SWidget> Blatt(const FString& Titel, TSharedRef<SWidget> Inhalt, float Breite); TSharedRef<SWidget> Wahl(const FString& T, TFunction<FString()> Wert, TFunction<void(int32)> F); TSharedRef<SWidget> Regler(const FString& T, float* W);
 	TSharedRef<SWidget> Bild(class UTexture2D* T, float Gr, bool bDunkel = false); TMap<UTexture2D*, TSharedPtr<struct FSlateBrush>> Pinsel;
 };

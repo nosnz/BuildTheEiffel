@@ -7,11 +7,12 @@
 #include "KzNetz.h"
 #include "Engine/NetSerialization.h"
 #include "KzSpiel.generated.h"
-class AKzWelt; class UKzKlang; class SKzUI; class UTexture2D;
-enum class EKzSchirm : uint8 { Haupt, Staende, Einstellungen, Ueber, Spiel, Pause, Mehr };
+class AKzWelt; class UKzKlang; class UKzHoer; enum class EKzLaut : uint8; class SKzUI; class UTexture2D;
+enum class EKzSchirm : uint8 { Haupt, Staende, Einstellungen, Ueber, Spiel, Pause, Mehr, Tasten };
 struct FKzOptionen
 {
-	float Gesamt = .8f, Effekte = .7f, Musik = .5f, Skala = 1; float Maus = 1, Sicht = 80; bool bDrehen = false, bWackeln = true, bStumm = true, bWiss = false; int32 Sichern = 30, LetzterPlatz = -1; FString Name, Adresse;
+	float Gesamt = .8f, Effekte = .7f, Musik = .5f, Skala = 1; float Maus = 1, Sicht = 80; bool bDrehen = false, bWackeln = true, bStumm = true, bWiss = false; int32 Sichern = 30, LetzterPlatz = -1; FString Name, Adresse; int32 Englisch = -1; /* -1 = wie Windows */
+	enum { KVor, KLinks, KZurueck, KRechts, KRenn, KHoch, KArbeit, KAusbau, KBau, KPlan, KTausch, KAnsicht, KAbbau, KTafel, KWeiter, KZahl }; FKey Tasten[KZahl]; static const FKey* Standard(); FKzOptionen() { for (int32 I = 0; I < KZahl; ++I) Tasten[I] = Standard()[I]; }
 };
 struct FKzFloat { FString Text; FVector2D Ort; float T = 0; int32 Art = 0; };
 struct FKzPlatz { bool bDa = false, bKaputt = false; FKzStand S; };
@@ -24,14 +25,14 @@ public:
 	virtual void BeginPlay() override; virtual void EndPlay(const EEndPlayReason::Type R) override; virtual void PlayerTick(float Dt) override; virtual void SetupInputComponent() override;
 	FKzStand S; FKzOptionen O; EKzSchirm Schirm = EKzSchirm::Haupt, Herkunft = EKzSchirm::Haupt; int32 Platz = -1; FKzPlatz Plaetze[3];
 	TArray<FKzFloat> Floats; FString Meldung, MeldungKlein; float MeldungT = 0; FString SichernText; float SichernT = 0;
-	FString Frage, FrageJa; TFunction<void()> FrageTat; int32 UIStand = 0; // zaehlt hoch, wenn die Menues neu gebaut werden muessen
-	UPROPERTY() TObjectPtr<AKzWelt> Welt; UPROPERTY() TObjectPtr<UKzKlang> Klang; UPROPERTY() TArray<TObjectPtr<UTexture2D>> Bilder; UPROPERTY() TArray<TObjectPtr<UTexture2D>> BilderW; UPROPERTY() TArray<TObjectPtr<UTexture2D>> BilderI; UPROPERTY() TArray<TObjectPtr<UTexture2D>> BilderZ;
-	void Geh(EKzSchirm Z); void Zurueck(); void Starte(int32 P); void ZumHaupt(); void Beenden(); void Loesche(int32 P); void Fragen(const FString& T, const FString& Ja, TFunction<void()> Tat); void Antwort(bool bJa);
+	FString Frage, FrageJa, FrageNein; TFunction<void()> FrageTat, FrageNTat; void TutFrage(); bool TutWeg(FVector& Wo, FString& T) const; FString TutText() const; void TutEnde(); int32 UIStand = 0; // zaehlt hoch, wenn die Menues neu gebaut werden muessen
+	UPROPERTY() TObjectPtr<AKzWelt> Welt; UPROPERTY() TObjectPtr<UKzKlang> Klang; UPROPERTY() TObjectPtr<UKzHoer> Hoer; void Laut(EKzLaut Art, float L = 1, float H = 1); void LautBei(EKzLaut Art, const FVector& Meter, float L = 1, float H = 1); void Geraeusche(float Dt, float Eff, float Mus); void SchrittTon(float L); UPROPERTY() TArray<TObjectPtr<UTexture2D>> Bilder; UPROPERTY() TArray<TObjectPtr<UTexture2D>> BilderW; UPROPERTY() TArray<TObjectPtr<UTexture2D>> BilderI; UPROPERTY() TArray<TObjectPtr<UTexture2D>> BilderZ;
+	void Geh(EKzSchirm Z); void Zurueck(); void Starte(int32 P); void ZumHaupt(); void Beenden(); void Loesche(int32 P); void Fragen(const FString& T, const FString& Ja, TFunction<void()> Tat, const FString& Nein = TEXT("Abbrechen"), TFunction<void()> NTat = nullptr); void Antwort(bool bJa);
 	void KaufW(int32 I); int32 KaufZahl(int32 I) const; void HandAn(int32 I); void HandAus() { Hand = -1; } int32 Hand = -1; void KaufV(int32 V); void KaufB(int32 I); void Karte(int32 J); void Ausstellung(); void Melde(const FString& T, const FString& K = FString(), float Dauer = 3.5f);
 	void Ton(int32 Art, float H = 1, float L = 1); void OptionenAnwenden(); void OptionenSichern() const; bool Sichern(); void PlaetzeLesen(); static FString Ordner(); bool bTest = false;
 	FString Hinweis() const;
 	// Herumlaufen, alles in Metern
-	FVector Pos = FVector(104, 0, 0); FRotator Blick; float VZ = 0; bool bTafel = false, bAussen = false, bBoden = true; int32 Nah = -1; static constexpr int32 Aufzug = 9, Hantel = 7, Laufband = 8, Maschine = 10, Graben = 11, Hacken = 12, AutoHeck = 13, AutoTuer = 14, Pult = 15; /* Nah: 0 Feldschmiede, 1 Werkbank, 4 Montageplatz, 5 Erz, 6 Kohle, 7/8 Training, 9 Aufzug, 10 Maschine NahM */ int32 NahM = -1, BankW = 0, BauN = -1, BauA = -1, BauZiel = -1; bool bBauOk = false; FString BauGrund;
+	FVector Pos = FVector(104, 0, 0); FRotator Blick; float VZ = 0; bool bTafel = false, bAussen = false, bBoden = true; int32 Nah = -1; static constexpr int32 Aufzug = 9, Hantel = 7, Laufband = 8, Maschine = 10, Graben = 11, Hacken = 12, AutoHeck = 13, AutoTuer = 14, Pult = 15, Schere = 17; /* Nah: 0 Feldschmiede, 1 Werkbank, 4 Montageplatz, 5 Erz, 6 Kohle, 7/8 Training, 9 Aufzug, 10 Maschine NahM */ int32 NahM = -1, BankW = 0, BauN = -1, BauA = -1, BauZiel = -1; bool bBauOk = false; FString BauGrund;
 	void BauAn(int32 N); void BauTaste(); void BauKlick(); void BauBild(); void Rechts(); void Tausche(); void KaufM(int32 I); void KaufPlan(); int32 BankWare() const; int32 KaufZahlM(int32 I) const { return S.Menge > 0 ? S.Menge : FMath::Max(1, S.MaxKaufM(I)); }
 	// Mine und Ente (KzGarten.cpp), Kran (KzKran.cpp)
 	FKzZahl Korb[2]; float AutoT = -1; bool bAutoHin = false; int32 GrabK = -1; FVector GrabP = FVector::ZeroVector; bool InMine() const { return Pos.X > 4000; } float HandTakt() const; void MineSchritt(FVector2D& P, float& B); void MineNah(); void MineGriff(bool bErst); void Losfahren(); void AutoFahrt(float Dt); FString MineText(bool bZwei) const; bool MinePfeil(FVector& Wo, FString& T) const; void BotMine(float Dt); float Schwarz() const { return AutoT < 0 ? 0 : AutoT < .7f ? AutoT / .7f : AutoT < 1.4f ? 1 : FMath::Max(0.f, 1 - (AutoT - 1.4f) / .7f); }
@@ -40,7 +41,7 @@ public:
 	bool bKran = false, bKranLast = false; float PadHeb = 0; FRotator KranBl; int32 KranTurm = 0; void KranAn(bool b); void KranTat(); void KranLauf(float Dt); FString KranText(bool bZwei) const; int32 ZeugBild() const { return InMine() ? Kz::ZeugZahl + (Nah == Hacken) : ZeugHand; }
 	int32 ZeugHand = 0; bool bPad = false, bPadRennt = false; FVector2D PadL = FVector2D::ZeroVector, PadR = FVector2D::ZeroVector; float PadLT = 0; TSharedPtr<class FKzPad> Pad; friend class FKzPad; void PadStart(bool b); void PadAn(bool b); void PadTaste(FKey K, bool b); FString PadText(const FString& T) const; void NimmZeug(int32 I); void KaufZ(int32 I); void KaufG(int32 I); UPROPERTY() TArray<TObjectPtr<UTexture2D>> BilderG; void SetzPolier(bool b);
 	// Mehrspieler: der Gastgeber rechnet, Gaeste schicken ihm ihre Taten
-	enum ETu : uint8 { TuGriff, TuWerk, TuVerb, TuBaum, TuKarte, TuZeug, TuGold, TuWeiter, TuPolier, TuGeraet, TuBau, TuMasch, TuFuell, TuPlan, TuGrab, TuHack, TuLade, TuAus, TuFahr, TuKran, TuKranArt };
+	enum ETu : uint8 { TuGriff, TuWerk, TuVerb, TuBaum, TuKarte, TuZeug, TuGold, TuWeiter, TuPolier, TuGeraet, TuBau, TuMasch, TuFuell, TuPlan, TuGrab, TuHack, TuLade, TuAus, TuFahr, TuKran, TuKranArt, TuSchnitt, TuLack }; int32 NeueTaste = -1; /* wartet auf einen Tastendruck */ void TastenBinden(); void TasteSetzen(FKey K); FString TasteText(const FString& Marke) const; static FString KeyName(const FKey& K); void Sprache(int32 E); bool bFestTest = false; void BandSchnitt(); void Lackiere();
 	UFUNCTION(Server, Unreliable) void ServerOrt(FVector_NetQuantize10 P, float D, uint8 Z, int8 H); UFUNCTION(Server, Reliable) void ServerName(const FString& N); UFUNCTION(Server, Reliable) void ServerTu(uint8 Art, int32 A, int32 B);
 	bool Gast() const; bool Offen() const; bool Laeuftweiter() const { return Gast() || Offen(); } int32 MeineId() const; AKzSteuerung* Chef() const; bool Oeffnen(); void Beitrete(const FString& Adresse); void Senden(ETu Art, int32 A = 0, int32 B = 0); void Tue(ETu Art, int32 A, int32 B, AKzSteuerung* Wer);
 	UPROPERTY() TObjectPtr<AKzNetz> Netz; FKzMit Fern; FKzRuf Ruf; static FString NetzFehler; FString NetzInfo; bool bHosten = false, bVerbunden = false;

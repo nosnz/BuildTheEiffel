@@ -2,13 +2,14 @@
 
 Ein Incremental Game in Unreal Engine 5.9: Bau den Eiffelturm, Schraube für Schraube. Du fängst mit leeren Händen an, gräbst Erz und Kohle aus, fährst alles mit der Ente zur Baustelle und stellst nach und nach eine ganze Fabrik hin. Jeder nächste Turm ist zehnmal größer.
 
-*An endless first-person incremental game about building the Eiffel Tower. The game itself is in German.*
+*An endless first-person incremental game about building the Eiffel Tower. Playable in English and German.*
 
 ![Krankabine](Bilder/66_kabine.jpg)
 
 | | |
 | --- | --- |
 | ![Galerie](Bilder/77_galerie.jpg) | ![Turm auf den Sockeln](Bilder/81_sockel.jpg) |
+| ![Eröffnungsfeier](Bilder/89_feier.jpg) | ![Ente mit Anhänger](Bilder/92_ente.jpg) |
 
 ## Spielen
 
@@ -21,7 +22,10 @@ Lade `BuildTheEiffel-Setup.exe` unter [Releases](../../releases) herunter und st
 - **Kran:** Mit dem Aufzug auf die Galerie, in die Kabine setzen und die Großteile selbst auf den Turm heben.
 - **Paris:** Straßen, Seine und Häuser nach OpenStreetMap.
 - **Mehrspieler:** Bis zu acht Leute am selben Turm. Im gleichen Netzwerk automatisch, übers Internet mit freigegebenem UDP-Port 7777.
-- Hauptmenü, Einstellungen, Autospeichern, Tastatur und Controller.
+- **Spätere Türme:** Dampfmaschinen, Edelsteine, ein Luftschiff mit Fallschirmkisten und besondere Tage.
+- **Eröffnungsfeier:** Jeder fertige Turm endet mit rotem Band, Gästen und Feuerwerk.
+- **Ente:** Motor, Anhänger und acht Farben.
+- Deutsch und Englisch, Tutorial nach Wahl, frei belegbare Tasten, Autospeichern, Controller.
 
 ## Steuerung
 
@@ -32,6 +36,7 @@ Lade `BuildTheEiffel-Setup.exe` unter [Releases](../../releases) herunter und st
 | F | ausbauen |
 | B | Baumodus, dort X halten zum Abbauen |
 | P | nach Bauplan bauen |
+| R | Werkstück oder Farbe der Ente wechseln |
 | V | Ansicht wechseln |
 | Tab, Esc | Tafel, Pause |
 

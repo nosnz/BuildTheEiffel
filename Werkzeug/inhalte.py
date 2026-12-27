@@ -188,6 +188,14 @@ for datei in sorted(glob.glob('D:/BuildTheEiffel/Modelle/bilder/*.png')):
     for a,b in dict(filename=datei,destination_path=Z+'/Bilder',destination_name=n,automated=True,replace_existing=True,save=False).items(): t.set_editor_property(a,b)
     A.import_asset_tasks([t]); x=u.load_asset(Z+'/Bilder/'+n)
     x.set_editor_property('compression_settings',u.TextureCompressionSettings.TC_EDITOR_ICON); x.set_editor_property('lod_group',u.TextureGroup.TEXTUREGROUP_UI); x.set_editor_property('mip_gen_settings',u.TextureMipGenSettings.TMGS_NO_MIPMAPS); u.EditorAssetLibrary.save_loaded_asset(x,False); u.log('KZTEXTUR '+n)
+for datei in sorted(glob.glob('D:/BuildTheEiffel/Modelle/ton/*.wav')):
+    n=os.path.basename(datei)[:-4]; ziel='D:/BuildTheEiffel/Content/KZ/Ton/'+n+'.uasset'
+    if os.path.exists(ziel) and os.path.getmtime(ziel)>os.path.getmtime(datei): continue
+    t=u.AssetImportTask()
+    for a,b in dict(filename=datei,destination_path=Z+'/Ton',destination_name=n,automated=True,replace_existing=True,save=False).items(): t.set_editor_property(a,b)
+    A.import_asset_tasks([t]); x=u.load_asset(Z+'/Ton/'+n)
+    if not x: u.log_error('KZFEHLER Ton '+n); continue
+    x.set_editor_property('looping',n.startswith('schleife_')); u.EditorAssetLibrary.save_loaded_asset(x,False); u.log('KZTON '+n)
 if not u.EditorAssetLibrary.does_asset_exist(Z+'/Start'):
     s=u.get_editor_subsystem(u.LevelEditorSubsystem); s.new_level(Z+'/Start'); s.save_current_level()
 u.log('KZINHALTE fertig')

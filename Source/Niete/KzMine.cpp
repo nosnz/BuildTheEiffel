@@ -38,10 +38,10 @@ bool FKzStand::Grabe(float X, float Y, int32 Bei) // eine Schaufel. Bei: Tiefe d
 void FKzStand::Sacken() { for (FKzKnolle& K : Knollen) if (const float G = GartenZ(K.X, K.Y); K.N > 0 && G < K.Z - K.Gr * .55f) K.Z = G + K.Gr * .2f; } // freigegrabene Brocken fallen auf den Grund
 FKzZahl FKzStand::HackKraft() const { double F = 1; for (int32 I = 0; I < ZeugZahl; ++I) if (Zeug & (1 << I)) F = FMath::Max(F, Kz::Zeug[I].F[0]); return Griff(WErz) * F; }
 FKzZahl FKzStand::KorbMax() const { FKzStand* T = const_cast<FKzStand*>(this); const double A = Schwung, B = HandRausch; T->Schwung = T->HandRausch = 0; const FKzZahl G = Griff(WErz); T->Schwung = A; T->HandRausch = B; return G * 15; }
-FKzZahl FKzStand::AutoMax() const { return KorbMax() * (Nutzlast / .15 * FMath::Pow(1.4, (double)Ger[GAuto])); }
+FKzZahl FKzStand::AutoMax() const { return KorbMax() * (Nutzlast / .15 * FMath::Pow(1.4, (double)Ger[GAuto]) * (1 + .6 * Ger[GHaenger])); }
 FKzZahl FKzStand::Hacke(int32 I, FKzZahl Rest)
 {
-	if (!Knollen.IsValidIndex(I) || !Frei(Knollen[I]) || Rest.M <= 0) return FKzZahl(); ++Griffe; Schwung = FMath::Min(1.0, Schwung + .03); --Knollen[I].N; ++GNr; return Kl(HackKraft() * (1 + 2 * FMath::Clamp(Knollen[I].Z0 / -500., 0., 1.)), Rest); /* ganz unten ist das Erz dreimal so reich */
+	if (!Knollen.IsValidIndex(I) || !Frei(Knollen[I]) || Rest.M <= 0) return FKzZahl(); ++Griffe; Schwung = FMath::Min(1.0, Schwung + .03); --Knollen[I].N; ++GNr; if (!Knollen[I].N && Edel(I)) { EdelFund = (Rate(Engpass()) * 45 + Griff(WMontage) * 60) * Lohn(); Geld = Geld + EdelFund; } return Kl(HackKraft() * (1 + 2 * FMath::Clamp(Knollen[I].Z0 / -500., 0., 1.)), Rest); /* ganz unten ist das Erz dreimal so reich */
 }
 FKzZahl FKzStand::Lade(FKzZahl* Korb) // Korb in die Ente an der Mine
 {

@@ -1,5 +1,7 @@
 ﻿// Der Kran zum Selberfahren: schwenken, Katze fahren, heben, Grossteil anhaengen und auf dem Turm absetzen. Meter und Grad
+#include "KzSprache.h"
 #include "KzSpiel.h"
+#include "KzHoer.h"
 #include "KzWelt.h"
 #include "KzTurm.h"
 #include "KzKlang.h"
@@ -68,7 +70,7 @@ void AKzWelt::KabineZeig(bool bWeg, float G)
 	const float Lh = KH.bHaengt ? FMath::Clamp(KH.M.Hoch * KH.Sk / KranH * .36f, .012f, .16f) : 0; MonT[6]->SetVisibility(KH.bHaengt); if (KH.bHaengt) Setze(6, X, Y - .012f - Lh / 2, .04f, Lh, .2f);
 	const FVector2D M(.27, .075); auto Plan = [&](int32 I, const FVector2D& P, float Gr, float Vor) { const FVector2D Q = P.GetClampedToMaxSize(92) / 90 * .11; Setze(I, M.X + Q.Y, M.Y + Q.X, Gr, Gr, Vor); }; const float A = FMath::DegreesToRadians(KH.G); const FVector Ri(0, -FMath::Sin(A), FMath::Cos(A)); MonT[8]->SetRelativeTransform(FTransform(FQuat(FVector(1, 0, 0), -FMath::Atan2(Ri.Y, Ri.Z)), FVector(2.2, -M.X * 100, M.Y * 100) + Ri * 4.6, FVector(.003, .01, .125))); Plan(9, FVector2D(HakenP3()), .018f, .3f);
 	const bool bBl = bZielH && FMath::Frac(Uhr * 1.6f) < .72f; MonT[7]->SetVisibility(bBl); MonT[10]->SetVisibility(bBl); if (bBl) { Setze(7, Rx((float)ZielH.Size2D()), Hy((float)ZielH.Z), .026f, .026f, .15f); Plan(10, FVector2D(ZielH), .024f, .15f); }
-	static FString Alt; const FString N = FString::Printf(TEXT("Vor %d m    Haken %d m    Dreh %d"), FMath::RoundToInt(KH.R), FMath::RoundToInt(KH.Z), FMath::RoundToInt(KH.G)); if (N != Alt) { Alt = N; MonText->SetText(FText::FromString(N)); }
+	static FString Alt; const FString N = Kz::Sprich(FString::Printf(TEXT("Vor %d m    Haken %d m    Dreh %d"), FMath::RoundToInt(KH.R), FMath::RoundToInt(KH.Z), FMath::RoundToInt(KH.G))); if (N != Alt) { Alt = N; MonText->SetText(FText::FromString(N)); }
 }
 
 // ================================================================ Der Spieler am Kran
@@ -80,17 +82,17 @@ void AKzSteuerung::KranAn(bool b) // hinsetzen und aufstehen
 }
 void AKzSteuerung::KranTat()
 {
-	bool bPunkt = false; const int32 E = Welt->KranGreif(S, bPunkt); if (!E) { Ton((int32)EKzTon::Nein); return; } if (E < 0) { Ton((int32)EKzTon::Block, .5f, .8f); return; } const FKzZahl G0 = S.Geld; if (!S.Setze(E, bPunkt)) return; if (Gast()) Senden(TuKran, E, bPunkt); Ton((int32)EKzTon::Block, .8f); Ton((int32)EKzTon::Gold, bPunkt ? 1.2f : .9f, .6f); Melde(bPunkt ? TEXT("Punktlandung!") : TEXT("Sitzt!"), FString::Printf(TEXT("+%s Francs fürs Einsetzen"), *Kz::Fmt(S.Geld - G0)), 3);
+	bool bPunkt = false; const int32 E = Welt->KranGreif(S, bPunkt); if (!E) { Ton((int32)EKzTon::Nein); return; } if (E < 0) { Laut(EKzLaut::Haken); return; } const FKzZahl G0 = S.Geld; if (!S.Setze(E, bPunkt)) return; if (Gast()) Senden(TuKran, E, bPunkt); Laut(EKzLaut::Grossteil); Ton((int32)EKzTon::Gold, bPunkt ? 1.2f : .9f, .6f); Melde(bPunkt ? TEXT("Punktlandung!") : TEXT("Sitzt!"), FString::Printf(TEXT("+%s Francs fürs Einsetzen"), *Kz::Fmt(S.Geld - G0)), 3);
 }
 void AKzSteuerung::KranLauf(float Dt)
 {
-	if (EHalt > 0) { if (!IsInputKeyDown(EKeys::E)) { EHalt = 0; KranTat(); } else if ((EHalt += Dt) > .6f) { EHalt = 0; KranAn(false); return; } }
-	auto T = [this](FKey K) { return !bLauf && IsInputKeyDown(K) ? 1.f : 0.f; }; float D = T(EKeys::D) + T(EKeys::Right) - T(EKeys::A) - T(EKeys::Left), L = T(EKeys::W) + T(EKeys::Up) - T(EKeys::S) - T(EKeys::Down), H = T(EKeys::SpaceBar) - T(EKeys::LeftShift); if (bPad) { if (PadL.Size() > .2) { D += PadL.X; L += PadL.Y; } H += PadHeb - (PadLT > .2f ? PadLT : 0); }
-	const float G = Welt->KH.G; Welt->KranSteuer(FMath::Clamp(D, -1.f, 1.f), FMath::Clamp(L, -1.f, 1.f), FMath::Clamp(H, -1.f, 1.f), Dt); Blick.Yaw = FRotator::NormalizeAxis(Blick.Yaw + FMath::FindDeltaAngleDegrees(G, Welt->KH.G)); if (S.Turm != KranTurm) AnStart(); else if (S.Fertig()) { KranAn(false); LiftAn(false); } else { Welt->LiftZ = Welt->LiftOben(); Pos = Welt->StegOrt(1.15f, -5.05f); }
+	if (EHalt > 0) { if (!IsInputKeyDown(O.Tasten[O.KArbeit])) { EHalt = 0; KranTat(); } else if ((EHalt += Dt) > .6f) { EHalt = 0; KranAn(false); return; } }
+	auto T = [this](FKey K) { return !bLauf && IsInputKeyDown(K) ? 1.f : 0.f; }; float D = T(O.Tasten[O.KRechts]) + T(EKeys::Right) - T(O.Tasten[O.KLinks]) - T(EKeys::Left), L = T(O.Tasten[O.KVor]) + T(EKeys::Up) - T(O.Tasten[O.KZurueck]) - T(EKeys::Down), H = T(O.Tasten[O.KHoch]) - T(O.Tasten[O.KRenn]); if (bPad) { if (PadL.Size() > .2) { D += PadL.X; L += PadL.Y; } H += PadHeb - (PadLT > .2f ? PadLT : 0); }
+	const float G = Welt->KH.G; Welt->KranSteuer(FMath::Clamp(D, -1.f, 1.f), FMath::Clamp(L, -1.f, 1.f), FMath::Clamp(H, -1.f, 1.f), Dt); Blick.Yaw = FRotator::NormalizeAxis(Blick.Yaw + FMath::FindDeltaAngleDegrees(G, Welt->KH.G)); if (S.Turm != KranTurm) AnStart(); else if (S.Steht()) { KranAn(false); LiftAn(false); } else { Welt->LiftZ = Welt->LiftOben(); Pos = Welt->StegOrt(1.15f, -5.05f); }
 }
 FString AKzSteuerung::KranText(bool bZwei) const
 {
-	if (Nah == Pult && !bKran) return bZwei ? (S.Ger[Kz::GKran] > 0 ? FString(TEXT("Der Kranführer macht weiter, sobald du aussteigst")) : FString::Printf(TEXT("Fertige Großteile: %d"), S.KranWartet())) : FString(TEXT("[E]  mit dem Aufzug hoch zur Krankabine"));
-	if (bZwei) return bPad ? TEXT("Linker Stick  schwenken und Katze fahren   A  heben   LT  senken   Ansicht  Kamera   X  aufstehen") : TEXT("A und D  schwenken   W und S  Katze fahren   Leertaste  heben   Umschalt  senken   V  Kamera   E halten  aufstehen"); float W, H; const bool b = Welt->KranNah(S, W, H); if (W < 0) return TEXT("Kein Großteil fertig. Montier erst weiter."); if (b) return Welt->KH.bHaengt ? (W < 1 ? TEXT("[E]  absetzen: Punktlandung!") : TEXT("[E]  absetzen")) : TEXT("[E]  Großteil anhängen");
+	if (Nah == Pult && !bKran) return bZwei ? (S.Ger[Kz::GKran] > 0 ? FString(TEXT("Der Kranführer macht weiter, sobald du aussteigst")) : FString::Printf(TEXT("Fertige Großteile: %d"), S.KranWartet())) : FString(TEXT("[{E}]  mit dem Aufzug hoch zur Krankabine"));
+	if (bZwei) return bPad ? TEXT("Linker Stick  schwenken und Katze fahren   A  heben   LT  senken   Ansicht  Kamera   X  aufstehen") : TEXT("{A} und {D}  schwenken   {W} und {S}  Katze fahren   {LEER}  heben   {UM}  senken   {V}  Kamera   {E} halten  aufstehen"); float W, H; const bool b = Welt->KranNah(S, W, H); if (W < 0) return TEXT("Kein Großteil fertig. Montier erst weiter."); if (b) return Welt->KH.bHaengt ? (W < 1 ? TEXT("[{E}]  absetzen: Punktlandung!") : TEXT("[{E}]  absetzen")) : TEXT("[{E}]  Großteil anhängen");
 	return FString(Welt->KH.bHaengt ? TEXT("Zum leuchtenden Platz: ") : TEXT("Zum Großteil: ")) + FString::Printf(TEXT("noch %d m"), FMath::RoundToInt(W)) + (FMath::Abs(H) > 3 ? FString::Printf(TEXT(", %d m %s"), FMath::RoundToInt(FMath::Abs(H)), H > 0 ? TEXT("höher") : TEXT("tiefer")) : TEXT(""));
 }

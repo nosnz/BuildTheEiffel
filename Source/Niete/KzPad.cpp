@@ -1,5 +1,6 @@
 ﻿// Controller: Sticks und Tasten im Spiel, in Menues ein Zeiger, der mit dem Steuerkreuz von Knopf zu Knopf springt
 #include "KzSpiel.h"
+#include "KzSprache.h"
 #include "KzUI.h"
 #include "KzWelt.h"
 #include "KzKlang.h"
@@ -48,7 +49,7 @@ public:
 	}
 	virtual bool HandleKeyDownEvent(FSlateApplication& A, const FKeyEvent& E) override
 	{
-		if (!P.IsValid()) return false; if (!E.GetKey().IsGamepadKey()) { P->PadAn(false); return false; } if (!Darf(A)) return true; P->PadAn(true); if (P->Laeuft()) { if (!E.IsRepeat()) P->PadTaste(E.GetKey(), true); return true; }
+		if (!P.IsValid()) return false; if (P->NeueTaste >= 0) { if (E.GetKey() == EKeys::Gamepad_FaceButton_Right) P->NeueTaste = -1; else if (!E.IsRepeat()) P->TasteSetzen(E.GetKey()); return true; } if (!E.GetKey().IsGamepadKey()) { P->PadAn(false); return false; } if (!Darf(A)) return true; P->PadAn(true); if (P->Laeuft()) { if (!E.IsRepeat()) P->PadTaste(E.GetKey(), true); return true; }
 		const FKey K = E.GetKey(); AKzSteuerung* C = P.Get();
 		if (K == EKeys::Gamepad_DPad_Up) Spring(A, { 0, -1 }); else if (K == EKeys::Gamepad_DPad_Down) Spring(A, { 0, 1 }); else if (K == EKeys::Gamepad_DPad_Left) Spring(A, { -1, 0 }); else if (K == EKeys::Gamepad_DPad_Right) Spring(A, { 1, 0 });
 		else if (E.IsRepeat()) return true; else if (K == EKeys::Gamepad_FaceButton_Bottom) Klick(A, ZielT > 0 && Ziel.IsValid() ? Mitte(*Ziel.Pin()) : A.GetCursorPos()); else if (K == EKeys::Gamepad_FaceButton_Right) { if (C->Schirm != EKzSchirm::Haupt || !C->Frage.IsEmpty()) C->Taste(); }
@@ -70,7 +71,7 @@ void AKzSteuerung::PadStart(bool b)
 {
 	if (!FSlateApplication::IsInitialized()) return; FSlateApplication& A = FSlateApplication::Get(); if (b) { TSharedRef<FKzPad> N = MakeShared<FKzPad>(); N->P = this; Pad = N; A.RegisterInputPreProcessor(N); } else if (Pad) { A.UnregisterInputPreProcessor(Pad); Pad.Reset(); }
 }
-void AKzSteuerung::PadAn(bool b) { bPad = b; }
+void AKzSteuerung::PadAn(bool b) { if (bPad != b) { bPad = b; Kz::SpracheNeu(); } }
 void AKzSteuerung::PadTaste(FKey K, bool b)
 {
 	if (K == EKeys::Gamepad_FaceButton_Bottom) PadHeb = b && bKran; if (K == EKeys::Gamepad_FaceButton_Left) bPadX = b; if (!b) { if (K == EKeys::Gamepad_RightTrigger) MausLos(); return; }
@@ -78,8 +79,4 @@ void AKzSteuerung::PadTaste(FKey K, bool b)
 	else if (K == EKeys::Gamepad_LeftShoulder) Rad(-1); else if (K == EKeys::Gamepad_RightShoulder) Rad(1); else if (K == EKeys::Gamepad_LeftThumbstick) bPadRennt = !bPadRennt; else if (K == EKeys::Gamepad_FaceButton_Right) { if (BauN >= 0) Rechts(); else BauTaste(); }
 	else if (S.Wahl.Num()) { const int32 J = K == EKeys::Gamepad_DPad_Left ? 0 : K == EKeys::Gamepad_DPad_Up ? 1 : K == EKeys::Gamepad_DPad_Right ? 2 : K == EKeys::Gamepad_DPad_Down ? 3 : -1; if (J >= 0) Karte(J); } else if (K == EKeys::Gamepad_DPad_Down) Weiter(); else if (K == EKeys::Gamepad_DPad_Left) Tausche(); else if (K == EKeys::Gamepad_DPad_Right) KaufPlan();
 }
-FString AKzSteuerung::PadText(const FString& T) const // Tastennamen fuer den Controller
-{
-	if (!bPad) return T; FString X = T; static const TCHAR* E[][2] = { { TEXT("[E]"), TEXT("[RT]") }, { TEXT("[F]"), TEXT("[X]") }, { TEXT("[R]"), TEXT("[Steuerkreuz links]") }, { TEXT("Halte E gedrückt"), TEXT("Halte RT gedrückt") }, { TEXT("Drück F "), TEXT("Drück X ") }, { TEXT("Mit Tab "), TEXT("Mit Y ") }, { TEXT("mit der Eingabetaste"), TEXT("mit dem Steuerkreuz nach unten") }, { TEXT("Eingabetaste:"), TEXT("Steuerkreuz nach unten:") } };
-	for (auto& Q : E) X = X.Replace(Q[0], Q[1], ESearchCase::CaseSensitive); return X;
-}
+FString AKzSteuerung::PadText(const FString& T) const { return T; } // die Tastennamen setzt Kz::Sprich ein

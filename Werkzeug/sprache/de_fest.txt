@@ -1,0 +1,677 @@
+ Mio
+ Mrd
+ Bio
+ Brd
+ Trio
+ Trd
+ Quadrio
+ Quadrd
+ Quintio
+ Quintrd
+ Sextio
+ Sextrd
+ Septio
+ Septrd
+ Oktio
+ Oktrd
+ cm
+ km
+ Lichtjahre
+ Universen
+sehr lange
+%lld s
+%lld min %lld s
+%lld h %lld min
+ Tage
+Hochofen
+Eisen
+Eisen schmelzen
+Macht aus Erz und Kohle Eisen.
+Nietenpresse
+Nieten
+Nieten schmieden
+Presst Eisen zu Nieten. Jedes Bauteil braucht 140.
+Walzwerk
+Platten
+Platten hämmern
+Rollt glühendes Eisen zu Platten.
+Trägerwerkstatt
+Träger
+Träger bauen
+Macht aus Eisen das Rückgrat des Turms.
+Montage
+Bauteile
+Montieren
+Setzt 1 Träger, 2 Platten und 140 Nieten ein.
+Erzlieferung
+Erz
+Erz holen
+Bergleute graben für dich im Vorort und bringen das Erz mit ihren Enten. Passt nur auf eine Erzrampe.
+Kohlelieferung
+Kohle
+Kohle holen
+Bergleute graben für dich im Vorort und bringen die Kohle mit ihren Enten. Passt nur auf eine Kohlerampe.
+Dampf-
+Elektro-
+Turbo-
+Roboter-
+Laser-
+Quanten-
+Gravitations-
+Antimaterie-
+Sternen-
+Galaxien-
+Kosmos-%s %d
+ kg
+Fundamente
+Die vier Füße
+Die Bögen
+Pfeiler bis zur ersten Etage
+Erste Etage
+Pfeiler bis zur zweiten Etage
+Zweite Etage
+Unterer Schaft
+Oberer Schaft
+Dritte Etage und Spitze
+Der Eiffelturm
+Eiffelturm Nr. %d
+Kraft
+Jeder Handgriff schafft 30 % mehr.
+Patent
+Alle Werke arbeiten 40 % schneller.
+Bauvertrag
+20 % mehr Francs für jedes Bauteil.
+Schwung
+Wer am Stück arbeitet, wird um weitere 25 % schneller.
+Goldgräber
+Goldene Nieten kommen 6 % öfter.
+Geschwindigkeit
+Du arbeitest und läufst 7 % schneller.
+Förderbänder
+Schnellere Bänder: Jedes schafft achtmal so viel.
+Elektrokarren
+Fahren die Vorräte herum. Alle Lager werden 60 % größer.
+Sortierweichen
+Sortieren Ausschuss aus. Nieten, Platten und Träger 25 % schneller, Eisen 10 %.
+Kranführer
+Bedient den Kran für dich. Jede Stufe macht die Montage 30 % schneller.
+Druckluftschleuder
+Schießt dir Teile zu. Deine Montage von Hand schafft 50 % mehr.
+Drohnennest
+Drohnen bringen Nieten hinauf. Montage 20 % schneller.
+Stromaggregat
+Strom für die ganze Baustelle. Alles 15 % schneller.
+Stärkere Ente
+Bessere Federn: Die Ente trägt 40 % mehr Erz und Kohle.
+Stärkerer Motor
+Die Ente fährt schneller und zieht besser an.
+Anhänger
+Hängt hinten an der Ente. Jede Stufe bringt 60 % mehr Ladung.
+Lackiererei
+Acht Farben für die Ente. Stell dich an die Fahrertür und wechsle mit {R}.
+Die Bänder laufen schneller
+Der erste Karren rollt
+Kein Ausschuss mehr
+Der Kran fährt ab jetzt von allein
+Die Schleuder ist geladen
+Die Drohnen starten
+Der Strom ist da
+Mehr Platz auf der Ladefläche
+Die Ente schnurrt
+Der Anhänger ist angekuppelt
+Wechsle die Farbe mit {R} an der Fahrertür
+Überstunden
+Nachtschicht
+Lieblingswerk
+Schwielen
+Trinkgeld
+Mengenrabatt
+Goldhändchen
+Zeitsprung
+Alle Werke arbeiten 25 % schneller
+Alle Werke arbeiten 50 % schneller
+ arbeitet doppelt so schnell
+Deine Handgriffe schaffen halb so viel mehr
+25 % mehr Francs pro Bauteil
+Ausbau kostet 15 % weniger
+Goldene Nieten wirken 30 % stärker
+Sofort der Lohn von 5 Minuten Bauzeit
+Niethammer
+Gehört zur Ausrüstung und kann alles.
+Vorschlaghammer
+Doppelt so viel Erz, Kohle, Eisen und Platten.
+Nietzange
+Zweieinhalbmal so viele Nieten.
+Schraubenschlüssel
+Doppelt so viele Träger und doppelte Montage.
+Drucklufthammer
+Alles halb so viel mehr und schneller im Takt.
+Schneidbrenner
+Dreimal so viel Erz, Kohle, Eisen, Platten und Träger.
+Goldener Niethammer
+Alles dreimal so viel und schneller im Takt.
+Weltruhm
+Alle Werke dauerhaft dreimal so schnell.
+Gönner
+Dauerhaft doppelt so viele Francs.
+Vorsprung
+Jeder Neustart beginnt einen Turm weiter.
+Vorarbeiter
+Baut Werke und Verbesserungen von allein aus.
+Kartenspürsinn
+Eine Karte mehr zur Auswahl.
+Magnet
+Goldene Nieten sammeln sich selbst ein.
+Nachtwächter
+Abwesend 10 % mehr Leistung und 4 Stunden länger.
+Tag der langen Abendsonne
+Kühler Morgennebel
+Die Nachtbaustelle
+Rosa Morgenröte
+Goldener Herbst
+Schaulustige zahlen: 30 % mehr Francs bei diesem Turm.
+Die Maschinen bleiben kühl und laufen 25 % schneller.
+Im Dunkeln fällt Gold auf: Es kommt doppelt so oft.
+Ausgeschlafen: Deine Handgriffe schaffen halb so viel mehr.
+Alles läuft rund: 15 % schneller.
+Neu: Dampfmaschine
+Stell sie im Baumodus zwischen deine Maschinen. Alles in der Nähe läuft halb so schnell mehr.
+Neu: Edelsteine
+In der Mine funkeln jetzt manche Brocken. Hack sie ganz ab, dann gibt es Francs.
+Neu: Das Luftschiff
+Es wirft Kisten mit Fallschirm ab. Lauf hin und mach sie auf.
+Ameise
+Spielwürfel
+Münze
+Streichholz
+Tasse
+Flasche
+Katze
+Stuhl
+Mensch
+Auto
+Haus
+Baum
+Windrad
+Eiffelturm
+Burj Khalifa
+Zugspitze
+Mount Everest
+Großstadt
+Hurrikan
+Mond
+Erde
+Saturn
+Sonne
+Rigel
+Beteigeuze
+Sonnensystem
+Heliosphäre
+Lichtjahr
+Orionnebel
+Kugelsternhaufen
+Zwerggalaxie
+Milchstraße
+Andromeda
+Galaxienhaufen
+Kosmisches Netz
+Sichtbares Universum
+Universenschaum
+Multiversum
+Riesenmurmel
+Hosentasche eines Riesen
+Traum einer Schildkröte
+Große Schublade
+Alles, plus eins
+Noch ein Universum
+Sehr viel Nichts
+Karton für Unendlichkeiten
+ Nr. %d
+In der Kiste: 
+ Francs und 20 Sekunden Goldrausch
+Goldrausch! Alle Werke mal 
+ für 25 Sekunden
+Goldene Hände! Handgriffe mal 
+ für 15 Sekunden
+Ein Gönner zahlt 
+ Francs
+Teile
+Turm
+Werke
+Medaillen
+Dampf
+Kran
+Garten
+Förderband
+Weiche
+Verschieben
+Abreißen
+Dampfmaschine
+Verbindet Maschinen. Klick auf den Anfang, dann auf das Ziel, den Weg findet das Band selbst.
+Verteilt ein Band auf mehrere Bänder.
+Maschine anklicken, dann den neuen Platz.
+Alles Bezahlte kommt zurück.
+Alle Maschinen bis 6 Meter daneben laufen 50 % schneller. Zwei wirken zusammen.
+Bänder vom Hochofen
+Bänder zum Montageplatz
+Bänder von den Rampen
+Gespeichert
+Speichern fehlgeschlagen
+Gesamt
+Effekte
+Musik
+Verbunden
+Die Baustelle wird geladen ...
+Neues Werkzeug: 
+Neues Gerät: 
+Build the Eiffel beenden?
+Beenden
+Willkommen zurück!
+In %s wurden %s Bauteile montiert.
+Möchtest du ein Tutorial?\n\nEs führt dich einmal durch den ganzen Kreis: von der Mine über Schmiede und Werkbank bis zum Kran. Danach verschwinden die Wegpunkte. Ohne Tutorial gibt es keine.
+Mit Tutorial
+Ohne Tutorial
+Das war der ganze Kreis!
+Mine, Schmiede, Werkbank, Montage und Kran. Ab jetzt baust du ohne Wegpunkte.
+Hierhin
+Großteil
+Krankabine
+Kranaufzug
+Montageplatz
+Werkbank
+Feldschmiede
+Tutorial %d von 9:  %s
+Fahr die Straße entlang zurück zur Baustelle.
+Die Ente ist voll. Steig mit {E} ein und fahr zurück.
+Park neben dem Garten und steig mit {E} aus.
+Dein Korb ist voll. Lad ihn hinten in die Ente.
+Halte {E}: Schaufel die Erde weg und hack Erz und Kohle heraus.
+Heb das Großteil an, schwenk es zum leuchtenden Platz und setz es mit {E} ab.
+Fahr den Haken über das Großteil und häng es mit {E} an.
+Lauf an der Reling entlang zur Kabine und setz dich mit {E} ans Pult.
+Park die Ente auf der Baustelle und steig mit {E} aus.
+Halte {E} hinten an der Ente und lad sie aus.
+Ein Großteil ist fertig. Fahr mit dem Aufzug am Kran hoch.
+Fahr mit {WASD} auf die Straße, sie führt zur Mine.
+Du brauchst Erz und Kohle. Steig mit {E} in die Ente.
+Schmilz in der Feldschmiede Eisen, halte dazu {E}.
+Alles da! Setz das Bauteil am Montageplatz ein.
+Schmiede an der Werkbank Nieten.
+Hämmere an der Werkbank Platten.
+Bau an der Werkbank einen Träger.
+Neue Technik: 
+Mehr als doppelte Leistung
+%s, Stufe %d
+Meilenstein: mehr als doppelte Leistung
+ läuft von allein
+Das entscheidet der Gastgeber
+Nur er kann die Weltausstellung eröffnen.
+Weltausstellung eröffnen?\n\nDu fängst wieder beim ersten Eiffelturm an und bekommst %s Medaillen. Medaillen, dauerhafte Verbesserungen, Album und Rekord bleiben.
+Eröffnen
+Die Weltausstellung ist eröffnet!
+ Medaillen für dauerhafte Verbesserungen
+%d m tief    
+Die Seilwinde zieht dich hoch
+[{F}]  Korb in die Ente ziehen
+[{F}]  mit der Seilwinde nach oben
+Der Turm ist fertig! {ENTER}-Taste: den nächsten beginnen, zehnmal so groß.
+Der Turm ist eröffnet! Der nächste beginnt in %d s oder mit der {ENTER}-Taste.
+Eröffnungsfeier! Lauf zum Turm und schneide das rote Band durch, noch %d s.
+Eine goldene Niete! Lauf hin und schnapp sie dir.
+Genug Francs für deine erste Maschine: Drück {B} und stell eine Nietenpresse auf.
+Jedes Bauteil bringt Francs. Spar auf deine erste Maschine, die Nietenpresse.
+Trag Ware mit {E} zur Maschine und wieder heraus. Neue Maschinen und Bänder kommen mit jedem Bauteil dazu.
+Neu: Förderbänder! Drück {B}, wähl das Band, klick erst die Maschine und dann das Ziel an.
+Jetzt kannst du Lieferungen bestellen. Stell sie auf die Rampen am Eingang, dann kommen Erz und Kohle von allein.
+Die erste Etage steht. Der gelbe Aufzug am rechten Turmbein bringt dich hinauf.
+Vorrat ist voll
+Erz und Kohle fehlen
+Kein Eisen da
+Es fehlen Teile
+Bauteil
+ steht!
+Die Gäste kommen. Lauf zum Turm und schneide das rote Band durch.
+Der Eiffelturm steht!
+330 Meter waren erst der Anfang. Der nächste wird zehnmal so groß.
+Der nächste wird zehnmal so groß.
+Fertig: 
+Such dir eine Karte aus
+vom Magneten eingesammelt
+Höher als: 
+Neu im Album, alle Werke 1 % schneller
+Film/f%05d.png
+Bilder
+.png
+Stand
+Gast
+angekommen
+hat gearbeitet
+Ende
+Der Turm ist eröffnet!
+ Francs von den Gästen
+Der Bauplan ist fertig
+Jetzt kannst du frei weiterbauen.
+Kein Platz für den Bauplan
+Dort steht schon etwas. Bau von Hand weiter oder reiß es ab.
+ ist noch gesperrt
+Montier erst mehr Bauteile.
+Dafür brauchst du %s Francs.
+ steht
+nach Bauplan aufgestellt
+Ziel anklicken
+Kommt mit dem zweiten Turm
+Frei ab %d montierten Bauteilen
+Schau auf den Boden der Baustelle
+Passt nur auf eine freie Rampe
+Hier ist kein Platz
+Zu wenig Francs
+Anfang anklicken, am besten eine Maschine
+Hier kann kein Band anfangen
+Dorthin führt kein Weg
+Hier passt keine Weiche
+Klick nimmt die Maschine auf
+Schau auf eine Maschine
+Klick stellt sie hier ab
+hilft %d Maschinen
+hier hilft sie keiner Maschine
+Klick reißt ab, alles Bezahlte kommt zurück
+Schau auf eine Maschine oder ein Band
+%s Francs
+Abbauen: schau auf eine Maschine oder ein Band
+%s abbauen: %d %%
+ hat die Kiste geöffnet
+ hat die goldene Niete erwischt
+[{E}]  das rote Band durchschneiden
+[{E}]  Aufzug hinauf: %s
+Spitze
+2. Etage
+1. Etage
+[{E}]  Aufzug hinunter
+Der Aufzug fährt, sobald die erste Etage steht
+ ist voll austrainiert
+[{E}]  %s trainieren, Stufe %d: %s Francs
+  ·  es fehlt 
+  ·  Band zu langsam, unter Geräte ausbauen
+  ·  Ausgang voll
+\n[{E}]  mitnehmen
+\n[{E}]  einfüllen und mitnehmen
+[{E}]  halten: %s
+Es fehlen Nieten, Platten oder Träger
+Es fehlt Erz oder Kohle
+Es fehlt Eisen aus der Feldschmiede
+Die Gäste zahlen 
+[{F}]  Aufzug hinunter
+[{R}]  Werkstück: %s
+automatisch
+[{F}]  %s: %s Francs
+ausbauen auf Stufe %d
+Montagetrupp einstellen
+Korb hochgezogen
+ liegen jetzt in der Ente.
+Tiefer geht es hier nicht
+Dein Korb ist voll, ab damit in die Ente
+ Kohle
+ Erz
+Ein Edelstein!
+ Francs vom Juwelier
+Park die Ente erst auf der Baustelle
+Die Ente ist voll
+Dein Korb ist leer
+Der Vorrat ist voll
+Die Ente ist leer
+Geladen: 
+Ausgeladen: 
+Neuer Boden, neues Glück
+Der Vorort
+Park neben dem Garten mit dem Schuppen, dann steig aus und grab.
+Dein Garten im Vorort
+Der Garten wurde frisch aufgeschüttet, darunter liegt wieder Erz.
+Grab die Erde weg und hack Erz und Kohle heraus.
+0 kg
+[{E}]  halten: Erde wegschaufeln
+Noch %d Schläge drin
+[{E}]  halten: Kohle abhacken
+[{E}]  halten: Erz abhacken
+Dein Korb ist voll. Trag ihn zur Ladefläche der Ente.
+ von 
+[{E}]  in die Ente einsteigen
+Ladung: %s Erz, %s Kohle
+[{E}]  Korb einladen
+[{E}]  halten: Ente ausladen
+Die Ladefläche ist leer
+Zur Baustelle
+Hier parken
+Zur Mine
+Auf die Straße
+Auf der Baustelle parken
+Ente ausladen
+In die Ente steigen
+Einsteigen
+Korb einladen
+Hier liegt Kohle, grab
+Hier liegt Erz, grab
+Linker Stick  fahren und lenken   LT  bremsen   Ansicht  Kamera
+{W} und {S}  Gas und rückwärts   {A} und {D}  lenken   {LEER}  bremsen   {V}  Kamera   Linksklick  hupen
+[{F}]  aussteigen
+Am Ende der Straße geht es zurück zur Baustelle
+Park auf der Baustelle
+Fahr auf die Straße und dann geradeaus zur Mine
+Zur Kabine: um den Mast herum und durch die rote Tür
+Zurück nach unten geht es mit dem Aufzug
+[{E}]  an das Pult setzen
+[{E}]  mit dem Aufzug hinunter
+Galerie am Kran
+Vor %d m    Haken %d m    Dreh %d
+Punktlandung!
+Sitzt!
++%s Francs fürs Einsetzen
+Der Kranführer macht weiter, sobald du aussteigst
+Fertige Großteile: %d
+[{E}]  mit dem Aufzug hoch zur Krankabine
+Linker Stick  schwenken und Katze fahren   A  heben   LT  senken   Ansicht  Kamera   X  aufstehen
+{A} und {D}  schwenken   {W} und {S}  Katze fahren   {LEER}  heben   {UM}  senken   {V}  Kamera   {E} halten  aufstehen
+Kein Großteil fertig. Montier erst weiter.
+[{E}]  absetzen: Punktlandung!
+[{E}]  absetzen
+[{E}]  Großteil anhängen
+Zum leuchtenden Platz: 
+Zum Großteil: 
+noch %d m
+höher
+tiefer
+Verbindung nicht möglich. Läuft das Spiel des Gastgebers und stimmt die Adresse?
+Die Verbindung zum Gastgeber ist weg. Der Stand liegt sicher bei ihm.
+Verbindung nicht möglich.
+Deine Baustelle ist offen
+Freunde im selben Netzwerk sehen sie unter „Mehrspieler“.
+Öffnen hat nicht geklappt
+Port 7777 ist vielleicht schon belegt.
+Das ist keine gültige Adresse.
+Verbinde mit 
+Arbeiter
+ baut jetzt mit
+Ein Mitspieler ist gegangen
+Willkommen auf der Baustelle!
+Ihr teilt euch Lager, Francs und Turm.
+Korb: %s Erz, %s Kohle  (Platz %s)
+Ente: %s Erz, %s Kohle  (Platz %s)
+Mit der Ente in den Vorort
+Zurück zur Baustelle
+von 
+ Bauteilen
+Abschnitt fertig in etwa %s
+Gedränge auf der Baustelle: Mehr Montage hilft hier kaum noch.
+Linker Stick  laufen, drücken zum Rennen\nRechter Stick  umsehen\nRT  arbeiten\nX  ausbauen\nA  springen\nLB und RB  Werkzeug\nB  Maschinen bauen\nY  Tafel\nStart  Pause
+B  Bauen\nY  Tafel\nStart  Pause
+{WASD}  laufen\n{UM}  rennen\n{LEER}  springen\n1 bis 7  Werkzeug\n{B}  Maschinen bauen\n{V}  Ansicht wechseln\n{TAB}  Tafel\nEsc  Pause
+{B}  Bauen\n{TAB}  Tafel\nEsc  Pause
+Menü
+ Francs pro Bauteil
+Fabrik
+Geräte
+Werkzeug
+Verbessern
+Ausstellung
+Album
+ pro s
+ pro Griff
+Trägerwerk
+ab Turm 2
+ab %d Bauteilen
+ Fr.
+%d Fr. je Feld
+%d Fr.
+kostenlos
+     %s  nach Bauplan: %s, %s Francs
+Steuerkreuz rechts
+RT  bauen     LB und RB  wählen     X halten  abbauen     B  zurück
+Linksklick  bauen     Mausrad  wählen     {X} halten  abbauen     Rechtsklick  zurück
+Goldrausch: Werke mal %s, noch %d s
+Goldene Hände, noch %d s
+Werke, selten
+Ein Werk
+Handarbeit
+Francs
+Preise
+Gold
+Sofort
+Steuerkreuz %s  ·  %s
+links
+oben
+rechts
+unten
+Taste %d  ·  %s
+Abschnitt fertig! Nimm eine Karte mit dem Steuerkreuz
+Such dir eine Karte aus: Taste 1, 2 oder 3 (%d offen)
+Abschnitt fertig! Nimm eine Karte mit den Tasten 1, 2 oder 3
+Ausbau in Schritten von
+Max
+Bauplan: Platz ist belegt
+Bauplan, als Nächstes: 
+  ·  noch gesperrt
+Stellt Stück für Stück eine Musterfabrik auf. Mit {B} baust du frei.
+neu
+%d Stück, bis Stufe %d
+Stufe %d
+ Eisen
+noch gesperrt
+ Francs, aufstellen
+ für %d
+Band zu langsam
+Engpass
+wartet auf Material
+Ausgang voll
+Hier wird immer die schwächste Maschine einer Art ausgebaut. Alle 10 Stufen steigt die Leistung auf mehr als das Doppelte. Der Turm wächst nur so schnell wie die langsamste Art.
+ von %d
+Voll ausgebaut
+Deine Karten
+In der Hand
+Taste %d nimmt es in die Hand
+Mit den Tasten 1 bis 7 oder dem Mausrad wechselst du das Werkzeug. Gekaufte Werkzeuge bleiben auch nach einer Weltausstellung.
+Weltausstellung
+Fang wieder beim ersten Eiffelturm an und nimm Medaillen mit. Damit kaufst du Verbesserungen, die für immer bleiben. Je mehr Türme stehen, desto mehr Medaillen.
+%s Medaillen
+Eröffnen für %s Medaillen
+Ab %d fertigen Türmen (%d stehen)
+vorhanden
+ Medaillen
+Vorarbeiter macht Pause
+Vorarbeiter wieder losschicken
+Dein höchster Turm überragt schon %d Dinge. Jedes macht alle Werke 1 %% schneller.
+Noch unerreicht
+Spielzeit
+Fertige Türme insgesamt
+Handgriffe
+Goldene Nieten
+Weltausstellungen
+Build the
+Eiffel
+Bau den Eiffelturm. Und dann den nächsten.
+Weiterbauen
+Spielstände
+Spielen
+Mehrspieler
+Einstellungen
+So wird gebaut
+Baustelle %d
+%s, Rekord %s, Spielzeit %s
+Dieser Spielstand ist beschädigt.
+Noch leer
+Löschen
+Baustelle %d löschen?\n\nDer Spielstand ist danach weg und lässt sich nicht zurückholen.
+Neu anfangen
+Zurück
+Welche Baustelle öffnest du?
+An
+Aus
+Grafik
+Anzeige
+Vollbild
+Randlos
+Fenster
+Auflösung
+Qualität
+Niedrig
+Mittel
+Hoch
+Sehr hoch
+Maximal
+Eigene
+Bilder pro Sekunde
+höchstens %d
+Unbegrenzt
+VSync
+Größe der Oberfläche
+Ton
+Stumm im Hintergrund
+Spiel
+Automatisch speichern
+alle %d s
+Tempo beim Umsehen
+Sichtfeld
+%d Grad
+Kamera wackelt
+Große Zahlen
+1,50 Mrd
+Baut den Turm zusammen: bis zu acht Leute, ein Lager, eine Kasse.
+Dein Name
+Deine Baustelle für Freunde öffnen
+Baustelle aussuchen
+Offene Baustellen in deinem Netzwerk
+%s: %s, %d von 8 Leuten
+Suche läuft. Bisher ist keine Baustelle offen.
+Mit Adresse beitreten
+Adresse des Gastgebers, zum Beispiel 192.168.0.20
+Beitreten
+Übers Internet muss der Gastgeber den UDP-Port 7777 im Router freigeben, oder ihr nutzt beide dasselbe VPN.
+Du bist zu Gast. Die Baustelle läuft weiter, gespeichert wird beim Gastgeber.
+Die Baustelle ist offen und läuft weiter. Deine Adresse im Netzwerk: 
+Die Baustelle steht still. Dein Stand ist gespeichert.
+Für Freunde öffnen
+Tutorial beenden
+Zum Hauptbildschirm
+Spiel beenden
+Pause
+Von Hand
+Du fängst mit nichts an. Steig in die Ente, fahr über die Straße in den Vorort und park neben dem Garten, schaufel im Garten die Erde weg, hack Erz und Kohle heraus, lad alles ein und bring es zur Baustelle. Dann schmilz in der Feldschmiede Eisen und mach an der Werkbank Nieten, Platten und Träger. {R} wechselt dort das Werkstück. {WASD} läuft, {E} oder die linke Maustaste arbeitet, {UM} rennt, {V} wechselt die Ansicht.
+Ein Bauteil braucht 140 Nieten, 2 Platten und 1 Träger. Der echte Eiffelturm hat 18.038 davon, zusammen rund 7.300 Tonnen Eisen. Eingebaut wird am Montageplatz unter dem Bogen.
+Eigene Fabrik
+Mit {B} stellst du Maschinen dorthin, wo du willst: Hochofen, Nietenpresse, Walzwerk und Trägerwerkstatt. Förderbänder verbinden sie: erst die Maschine anklicken, dann das Ziel. Weichen verteilen ein Band auf mehrere. Verschieben und Abreißen kosten nichts. Später bestellst du Lieferungen, die auf den Rampen am Eingang ankommen. {P} baut das nächste Stück einer Musterfabrik.
+Ausbauen
+Mit {F} an einer Maschine steigt ihre Stufe. Stell dich vor eine Maschine, dann siehst du, was ihr fehlt. Ohne Band füllst und leerst du sie mit {E} von Hand.
+Karten und goldene Nieten
+Jeder fertige Abschnitt schenkt dir eine Karte. Taucht eine goldene Niete auf, lauf hinein oder ziel auf sie und klick.
+Controller
+Linker Stick läuft, rechter Stick schaut. RT arbeitet, X baut aus, B stellt Maschinen auf, A springt, Y öffnet die Tafel, LB und RB wechseln das Werkzeug, Start macht Pause. In Menüs wählst du mit Steuerkreuz und A.
+Geräte und Kran
+Unter {TAB} kaufst du schnellere Bänder, Karren, Sortierer, Schleuder, Drohnen und Strom. Die Großteile entstehen auf dem Bauplatz am Boden. Unten am Kran bringt dich ein Aufzug hoch in die Kabine, dort fährst du den Kran selbst: anhängen, hinaufheben, am leuchtenden Platz absetzen. Sitzt es genau, gibt es doppelten Lohn. Ein Kranführer übernimmt das, wenn du willst.
+Kraft und Geschwindigkeit
+An der Hantelbank wirst du stärker, auf dem Laufband schneller. Beides steht neben dem Eingang der Baustelle.
+Der Niethammer gehört dir von Anfang an. Unter {TAB} kaufst du bessere Werkzeuge und wechselst sie mit den Zahlentasten oder dem Mausrad.
+Zusammen bauen
+Unter Mehrspieler öffnest du deine Baustelle für bis zu sieben Freunde oder trittst einer bei.
+Paris
+Du kannst das Marsfeld, die Straßen, die Pont d’Iéna und den Trocadéro erkunden. Mit dem gelben Aufzug fährst du auf die fertigen Etagen des Turms.
+Ohne Ende
+Steht der Turm, wird der nächste zehnmal so hoch. Ab vier Türmen kannst du eine Weltausstellung eröffnen und mit dauerhaften Verbesserungen neu anfangen.
+Kartendaten: © OpenStreetMap-Mitwirkende, Open Database License (openstreetmap.org/copyright)

@@ -74,7 +74,7 @@ void AKzSteuerung::Tue(ETu Art, int32 A, int32 B, AKzSteuerung* Wer) // laeuft n
 	switch (Art)
 	{
 	case TuGriff: if (A >= 0 && A < 7 && B >= 0 && B < Kz::ZeugZahl && (S.Zeug & (1 << B))) { S.Handgriff(A, B); if (Netz) Netz->AlleGriff(Wer->MeineId(), A); } break;
-	case TuBau: { const int32 Q = A / 10000, V = A % 10000; if (A < 0 || B < 0 || B >= Kz::BX * Kz::BY || V >= Kz::BX * Kz::BY) break; if (Q < Kz::WerkZahl) S.BaueM(Q, B); else if (Q == Kz::BaBand) S.BaueBand(V, B); else if (Q == Kz::BaWeiche) S.BaueWeiche(B); else if (Q == Kz::BaSchieb) S.Schieb(V, B); else if (Q == Kz::BaWeg) S.Reiss(B); StandT = 0; } break;
+	case TuBau: { const int32 Q = A / 10000, V = A % 10000; if (A < 0 || B < 0 || B >= Kz::BX * Kz::BY || V >= Kz::BX * Kz::BY) break; if (Q < Kz::WerkZahl) S.BaueM(Q, B); else if (Q == Kz::BaBand) S.BaueBand(V, B); else if (Q == Kz::BaWeiche) S.BaueWeiche(B); else if (Q == Kz::BaSchieb) S.Schieb(V, B); else if (Q == Kz::BaWeg) S.Reiss(B); else if (Q == Kz::BaDampf) S.BaueDampf(B); StandT = 0; } break;
 	case TuMasch: if (A >= 0 && A < Kz::BX * Kz::BY && B > 0 && B <= 100000) S.KaufeM(S.MaschineBei(A), B); break;
 	case TuFuell: if (A >= 0 && A < Kz::BX * Kz::BY) S.Fuell(S.MaschineBei(A)); break;
 	case TuPlan: S.NachPlan(); StandT = 0; break;
@@ -84,11 +84,13 @@ void AKzSteuerung::Tue(ETu Art, int32 A, int32 B, AKzSteuerung* Wer) // laeuft n
 	case TuBaum: if (A >= 0 && A < Kz::BaumZahl) S.KaufeBaum(A); break;
 	case TuKarte: if (S.Wahl.IsValidIndex(A) && S.Wahl[A].K == B) { const FKzWahl W = S.Wahl[A]; S.NimmKarte(A); if (Netz) Netz->AlleMelde(Kz::KartenName[W.K], Wer->Fern.Name + TEXT(": ") + Kz::KartenText(W.K, W.A), 4); } break;
 	case TuZeug: if (S.KaufeZeug(A) && Netz) Netz->AlleMelde(FString(TEXT("Neues Werkzeug: ")) + Kz::Zeug[A].N, Kz::Zeug[A].T, 5); break;
-	case TuGold: if (Welt->GoldDa()) { Welt->GoldEnde(true); const FString T = S.GoldNehmen(); if (Netz) Netz->AlleMelde(T, Wer->Fern.Name + TEXT(" hat die goldene Niete erwischt"), 4); } break;
-	case TuWeiter: if (S.Fertig()) { S.bHalt = false; HaltT = 0; } break;
+	case TuGold: if (Welt->GoldDa()) { Welt->GoldEnde(true); const FString T = S.GoldNehmen(); if (Netz) Netz->AlleMelde(T, Wer->Fern.Name + (S.NeuDa(3) ? TEXT(" hat die Kiste geöffnet") : TEXT(" hat die goldene Niete erwischt")), 4); } break;
+	case TuSchnitt: if (S.Steht() && !S.bSchnitt) { const FKzZahl X = S.FeierLohn(); S.Schneide(1); HaltT = S.Turm ? 18 : 50; StandT = 0; if (Netz) Netz->AlleMelde(TEXT("Der Turm ist eröffnet!"), Kz::Fmt(X) + TEXT(" Francs von den Gästen"), 6); } break;
+	case TuLack: if (S.Ger[Kz::GLack]) { S.Lack = FMath::Clamp(A, 0, Kz::LackZahl - 1); StandT = 0; } break;
+	case TuWeiter: if (S.Steht()) { S.Schneide(.5); S.bHalt = false; HaltT = 0; } break;
 	case TuPolier: S.bPolier = A > 0; break;
 	case TuGrab: S.Grabe(((A & 4095) - 2000) / 100.f, B / 100.f, FMath::Clamp(A >> 12, 0, Kz::GTief)); break;
-	case TuHack: if (S.Knollen.IsValidIndex(A)) { const int32 W = S.Knollen[A].W; Wer->Korb[W] = Wer->Korb[W] + S.Hacke(A, S.KorbMax() - (Wer->Korb[0] + Wer->Korb[1])); } break;
+	case TuHack: if (S.Knollen.IsValidIndex(A)) { const int32 W = S.Knollen[A].W; Wer->Korb[W] = Wer->Korb[W] + S.Hacke(A, S.KorbMax() - (Wer->Korb[0] + Wer->Korb[1])); S.EdelFund = FKzZahl(); } break;
 	case TuLade: S.Lade(Wer->Korb); break;
 	case TuAus: S.LadeAus(); break;
 	case TuFahr: S.Fahre(A > 0); StandT = 0; break;

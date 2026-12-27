@@ -1,4 +1,5 @@
 ﻿#include "KzSpiel.h"
+#include "KzSprache.h"
 #include "RenderTimer.h"
 #include "DynamicRHI.h"
 #include "RHIStats.h"
@@ -6,6 +7,7 @@
 #include "KzParis.h"
 #include "KzTurm.h"
 #include "KzKlang.h"
+#include "KzHoer.h"
 #include "KzUI.h"
 #include "Engine/Engine.h"
 #include "Engine/World.h"
@@ -54,24 +56,25 @@ void AKzSteuerung::PlaetzeLesen()
 void AKzSteuerung::OptionenLesen()
 {
 	TArray<FString> Z; if (!FFileHelper::LoadFileToStringArray(Z, *(Ordner() / TEXT("Optionen.txt")))) return;
-	for (const FString& L : Z) { FString N, W; if (!L.Split(TEXT(" "), &N, &W)) continue; const float F = FCString::Atof(*W); if (N == TEXT("Gesamt")) O.Gesamt = FMath::Clamp(F, 0.f, 1.f); else if (N == TEXT("Effekte")) O.Effekte = FMath::Clamp(F, 0.f, 1.f); else if (N == TEXT("Musik")) O.Musik = FMath::Clamp(F, 0.f, 1.f); else if (N == TEXT("Skala")) O.Skala = FMath::Clamp(F, .7f, 1.4f); else if (N == TEXT("Name")) O.Name = W.Left(16); else if (N == TEXT("Adresse")) O.Adresse = W; else if (N == TEXT("Maus")) O.Maus = FMath::Clamp(F, .2f, 3.f); else if (N == TEXT("Sicht")) O.Sicht = FMath::Clamp(F, 60.f, 110.f); else if (N == TEXT("Drehen")) O.bDrehen = F > 0; else if (N == TEXT("Wackeln")) O.bWackeln = F > 0; else if (N == TEXT("Stumm")) O.bStumm = F > 0; else if (N == TEXT("Wiss")) O.bWiss = F > 0; else if (N == TEXT("Sichern")) O.Sichern = FMath::Clamp((int32)F, 10, 300); else if (N == TEXT("Platz")) O.LetzterPlatz = FMath::Clamp((int32)F, -1, 2); }
+	for (const FString& L : Z) { FString N, W; if (!L.Split(TEXT(" "), &N, &W)) continue; const float F = FCString::Atof(*W); if (N == TEXT("Gesamt")) O.Gesamt = FMath::Clamp(F, 0.f, 1.f); else if (N == TEXT("Effekte")) O.Effekte = FMath::Clamp(F, 0.f, 1.f); else if (N == TEXT("Musik")) O.Musik = FMath::Clamp(F, 0.f, 1.f); else if (N == TEXT("Skala")) O.Skala = FMath::Clamp(F, .7f, 1.4f); else if (N == TEXT("Name")) O.Name = W.Left(16); else if (N == TEXT("Adresse")) O.Adresse = W; else if (N == TEXT("Maus")) O.Maus = FMath::Clamp(F, .2f, 3.f); else if (N == TEXT("Sicht")) O.Sicht = FMath::Clamp(F, 60.f, 110.f); else if (N == TEXT("Drehen")) O.bDrehen = F > 0; else if (N == TEXT("Wackeln")) O.bWackeln = F > 0; else if (N == TEXT("Stumm")) O.bStumm = F > 0; else if (N == TEXT("Wiss")) O.bWiss = F > 0; else if (N == TEXT("Sichern")) O.Sichern = FMath::Clamp((int32)F, 10, 300); else if (N == TEXT("Englisch")) O.Englisch = FMath::Clamp((int32)F, -1, 1); else if (N.Len() > 2 && N.StartsWith(TEXT("K_"))) { const int32 I = FCString::Atoi(*N + 2); const FKey K(*W); if (I >= 0 && I < O.KZahl && K.IsValid()) O.Tasten[I] = K; } else if (N == TEXT("Platz")) O.LetzterPlatz = FMath::Clamp((int32)F, -1, 2); }
 }
 void AKzSteuerung::OptionenSichern() const
 {
-	FFileHelper::SaveStringToFile(FString::Printf(TEXT("Name %s\nAdresse %s\nMaus %.2f\nSicht %.0f\nGesamt %.3f\nEffekte %.3f\nMusik %.3f\nSkala %.2f\nDrehen %d\nWackeln %d\nStumm %d\nWiss %d\nSichern %d\nPlatz %d\n"), *O.Name, *O.Adresse, O.Maus, O.Sicht, O.Gesamt, O.Effekte, O.Musik, O.Skala, O.bDrehen, O.bWackeln, O.bStumm, O.bWiss, O.Sichern, O.LetzterPlatz), *(Ordner() / TEXT("Optionen.txt")), FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM);
+	FString Kt = FString::Printf(TEXT("Englisch %d\n"), O.Englisch); for (int32 I = 0; I < O.KZahl; ++I) Kt += FString::Printf(TEXT("K_%d %s\n"), I, *O.Tasten[I].ToString()); FFileHelper::SaveStringToFile(Kt + FString::Printf(TEXT("Name %s\nAdresse %s\nMaus %.2f\nSicht %.0f\nGesamt %.3f\nEffekte %.3f\nMusik %.3f\nSkala %.2f\nDrehen %d\nWackeln %d\nStumm %d\nWiss %d\nSichern %d\nPlatz %d\n"), *O.Name, *O.Adresse, O.Maus, O.Sicht, O.Gesamt, O.Effekte, O.Musik, O.Skala, O.bDrehen, O.bWackeln, O.bStumm, O.bWiss, O.Sichern, O.LetzterPlatz), *(Ordner() / TEXT("Optionen.txt")), FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM);
 }
 void AKzSteuerung::OptionenAnwenden() { Kz::bWissenschaftlich = O.bWiss; if (Welt) { Welt->bDrehen = O.bDrehen; Welt->bWackeln = O.bWackeln; Welt->Weite = O.Sicht; } }
 
 // ---------------------------------------------------------------- Start und Ende
 void AKzSteuerung::BeginPlay()
 {
-	Super::BeginPlay(); if (GetNetMode() != NM_Client && !IsLocalController()) return; NetzStart(); bGastTest = FParse::Param(FCommandLine::Get(), TEXT("KzGast")); bHostTest = FParse::Param(FCommandLine::Get(), TEXT("KzHost")); bFilm = FParse::Param(FCommandLine::Get(), TEXT("KzFilm")); bTest = bFilm || FParse::Param(FCommandLine::Get(), TEXT("KzBilder")); bLauf = FParse::Param(FCommandLine::Get(), TEXT("KzLauf")); bTasten = FParse::Param(FCommandLine::Get(), TEXT("KzTasten")); const bool bErst = !FPaths::FileExists(Ordner() / TEXT("Optionen.txt")); OptionenLesen(); if (O.Name.IsEmpty()) { static const TCHAR* N[] = { TEXT("Gustave"), TEXT("Marcel"), TEXT("Émile"), TEXT("Henri"), TEXT("Lucien"), TEXT("Armand"), TEXT("Jules"), TEXT("Fernand") }; O.Name = N[FMath::RandRange(0, 7)]; } PlaetzeLesen();
-	Welt = GetWorld()->SpawnActor<AKzWelt>(); SetViewTarget(Welt); Klang = NewObject<UKzKlang>(this); Klang->RegisterComponent(); Klang->Start(); OptionenAnwenden();
-	Welt->BeimAufprall = [this](float L) { if (TonT <= 0 && Schirm == EKzSchirm::Spiel) { Ton((int32)EKzTon::Block, FMath::FRandRange(1.1f, 1.5f) * (1 + .35f * (float)S.Schwung), L); TonT = .06f; } };
+	Super::BeginPlay(); if (GetNetMode() != NM_Client && !IsLocalController()) return; NetzStart(); bGastTest = FParse::Param(FCommandLine::Get(), TEXT("KzGast")); bHostTest = FParse::Param(FCommandLine::Get(), TEXT("KzHost")); bFilm = FParse::Param(FCommandLine::Get(), TEXT("KzFilm")); bTest = bFilm || FParse::Param(FCommandLine::Get(), TEXT("KzBilder")); bLauf = FParse::Param(FCommandLine::Get(), TEXT("KzLauf")); bTasten = FParse::Param(FCommandLine::Get(), TEXT("KzTasten")); const bool bErst = !FPaths::FileExists(Ordner() / TEXT("Optionen.txt")); OptionenLesen(); if (bTest || bTasten) for (int32 I = 0; I < O.KZahl; ++I) O.Tasten[I] = O.Standard()[I]; TastenBinden(); Kz::TasteName = [W = TWeakObjectPtr<AKzSteuerung>(this)](const FString& M) { return W.IsValid() ? W->TasteText(M) : M; }; Kz::bFehltMelden = bTest || bTasten; Sprache(FParse::Param(FCommandLine::Get(), TEXT("KzEnglisch")) ? 1 : bTest || bTasten ? 0 : O.Englisch); if (O.Name.IsEmpty()) { static const TCHAR* N[] = { TEXT("Gustave"), TEXT("Marcel"), TEXT("Émile"), TEXT("Henri"), TEXT("Lucien"), TEXT("Armand"), TEXT("Jules"), TEXT("Fernand") }; O.Name = N[FMath::RandRange(0, 7)]; } PlaetzeLesen();
+	Welt = GetWorld()->SpawnActor<AKzWelt>(); SetViewTarget(Welt); Klang = NewObject<UKzKlang>(this); Klang->RegisterComponent(); Klang->Start(); Hoer = NewObject<UKzHoer>(this); Hoer->Los(Welt); OptionenAnwenden();
+	Welt->BeimAufprall = [this](float L) { if (TonT <= 0 && Schirm == EKzSchirm::Spiel) { LautBei(EKzLaut::Hammer, AKzWelt::AktOrt(4) + FVector(0, 0, 2), L * .55f, FMath::FRandRange(1.15f, 1.35f)); TonT = .06f; } };
+	Welt->BeimFest = [this](int32 Art, const FVector& M) { if (Schirm == EKzSchirm::Spiel) LautBei(Art ? EKzLaut::Knall : EKzLaut::Rakete, M, Art ? 1.3f : .7f); };
 	Welt->BeiNeuemTurm = [this]() { if (Schirm == EKzSchirm::Spiel) Ton((int32)EKzTon::Stufe); };
 	for (int32 I = 0; I < Kz::ZeugZahl; ++I) BilderZ.Add(LoadObject<UTexture2D>(nullptr, *FString::Printf(TEXT("/Game/KZ/Bilder/B_Z%d.B_Z%d"), I, I)));
 	for (int32 I = 0; I < Kz::GeraetZahl; ++I) BilderG.Add(LoadObject<UTexture2D>(nullptr, *FString::Printf(TEXT("/Game/KZ/Bilder/B_G%d.B_G%d"), I, I)));
-	for (int32 I = 0; I < 5; ++I) { BilderW.Add(LoadObject<UTexture2D>(nullptr, *FString::Printf(TEXT("/Game/KZ/Bilder/B_W%d.B_W%d"), I, I))); BilderI.Add(I < 4 ? LoadObject<UTexture2D>(nullptr, *FString::Printf(TEXT("/Game/KZ/Bilder/B_I%d.B_I%d"), I, I)) : BilderW[4].Get()); } for (int32 I = 4; I < 6; ++I) BilderI.Add(LoadObject<UTexture2D>(nullptr, *FString::Printf(TEXT("/Game/KZ/Bilder/B_I%d.B_I%d"), I, I))); for (int32 I = 0; I < 4; ++I) BilderW.Add(LoadObject<UTexture2D>(nullptr, *FString::Printf(TEXT("/Game/KZ/Bilder/B_B%d.B_B%d"), I, I))); for (int32 I = 0; I < Kz::DingeFest + Kz::DingeJenseits; ++I) Bilder.Add(LoadObject<UTexture2D>(nullptr, *FString::Printf(TEXT("/Game/KZ/Bilder/B_D%d.B_D%d"), I, I)));
+	for (int32 I = 0; I < 5; ++I) { BilderW.Add(LoadObject<UTexture2D>(nullptr, *FString::Printf(TEXT("/Game/KZ/Bilder/B_W%d.B_W%d"), I, I))); BilderI.Add(I < 4 ? LoadObject<UTexture2D>(nullptr, *FString::Printf(TEXT("/Game/KZ/Bilder/B_I%d.B_I%d"), I, I)) : BilderW[4].Get()); } for (int32 I = 4; I < 6; ++I) BilderI.Add(LoadObject<UTexture2D>(nullptr, *FString::Printf(TEXT("/Game/KZ/Bilder/B_I%d.B_I%d"), I, I))); for (int32 I = 0; I < 5; ++I) BilderW.Add(LoadObject<UTexture2D>(nullptr, *FString::Printf(TEXT("/Game/KZ/Bilder/B_B%d.B_B%d"), I, I))); for (int32 I = 0; I < Kz::DingeFest + Kz::DingeJenseits; ++I) Bilder.Add(LoadObject<UTexture2D>(nullptr, *FString::Printf(TEXT("/Game/KZ/Bilder/B_D%d.B_D%d"), I, I)));
 	{ const int32 Q[7] = { 60, 63, 66, 69, 72, 60, 60 }; Demo.MusterAus(Q); } Demo.Teile = FKzZahl(Kz::TurmTeile * .55); Demo.Rekord = 4.3; Welt->Neu(Demo);
 	SAssignNew(UI, SKzUI).C(this); UIHuelle = SNew(SDPIScaler).DPIScale_Lambda([this] { return O.Skala; })[UI.ToSharedRef()]; if (GetWorld()->GetGameViewport()) GetWorld()->GetGameViewport()->AddViewportWidgetContent(UIHuelle.ToSharedRef(), 5);
 	PadStart(true); FInputModeGameAndUI M; M.SetHideCursorDuringCapture(false); M.SetLockMouseToViewportBehavior(EMouseLockMode::DoNotLock); SetInputMode(M); LetzteZeit = FPlatformTime::Seconds(); if (Gast()) { Platz = 9; AnStart(); Geh(EKzSchirm::Spiel); Melde(TEXT("Verbunden"), TEXT("Die Baustelle wird geladen ..."), 6); } else if (!NetzFehler.IsEmpty()) Geh(EKzSchirm::Mehr);
@@ -83,8 +86,30 @@ void AKzSteuerung::EndPlay(const EEndPlayReason::Type R)
 }
 void AKzSteuerung::SetupInputComponent()
 {
-	Super::SetupInputComponent(); auto An = [this](FKey K, auto F) { InputComponent->BindKey(K, IE_Pressed, this, F); }; auto Los = [this](FKey K) { InputComponent->BindKey(K, IE_Released, this, &AKzSteuerung::MausLos); };
-	An(EKeys::LeftMouseButton, &AKzSteuerung::Maus); Los(EKeys::LeftMouseButton); An(EKeys::E, &AKzSteuerung::Arbeit); Los(EKeys::E); An(EKeys::F, &AKzSteuerung::Bauen); An(EKeys::V, &AKzSteuerung::Ansicht); An(EKeys::B, &AKzSteuerung::BauTaste); An(EKeys::R, &AKzSteuerung::Tausche); An(EKeys::P, &AKzSteuerung::KaufPlan); An(EKeys::RightMouseButton, &AKzSteuerung::Rechts); An(EKeys::Enter, &AKzSteuerung::Weiter); An(EKeys::SpaceBar, &AKzSteuerung::Sprung); An(EKeys::Tab, &AKzSteuerung::Tafel); An(EKeys::Escape, &AKzSteuerung::Taste);
+	Super::SetupInputComponent(); TastenBinden();
+}
+const FKey* FKzOptionen::Standard() { static const FKey F[KZahl] = { EKeys::W, EKeys::A, EKeys::S, EKeys::D, EKeys::LeftShift, EKeys::SpaceBar, EKeys::E, EKeys::F, EKeys::B, EKeys::P, EKeys::R, EKeys::V, EKeys::X, EKeys::Tab, EKeys::Enter }; return F; }
+void AKzSteuerung::TasteSetzen(FKey K) // belegte Tasten tauschen ihren Platz
+{
+	const int32 N = NeueTaste; if (N < 0) return; if (K == EKeys::Escape) { NeueTaste = -1; return; } static const TArray<FKey> Fest = { EKeys::One, EKeys::Two, EKeys::Three, EKeys::Four, EKeys::Five, EKeys::Six, EKeys::Seven, EKeys::Eight, EKeys::Nine, EKeys::Zero, EKeys::Up, EKeys::Down, EKeys::Left, EKeys::Right, EKeys::LeftCommand, EKeys::RightCommand }; if (!K.IsValid() || K.IsGamepadKey() || K.IsMouseButton() || Fest.Contains(K)) { Ton((int32)EKzTon::Nein); return; }
+	for (FKey& Q : O.Tasten) if (Q == K) Q = O.Tasten[N]; O.Tasten[N] = K; NeueTaste = -1; Ton((int32)EKzTon::Klick); TastenBinden(); Kz::SpracheNeu(); OptionenSichern();
+}
+FString AKzSteuerung::KeyName(const FKey& K)
+{
+	static const TMap<FKey, FString> N = { { EKeys::SpaceBar, TEXT("Leertaste") }, { EKeys::LeftShift, TEXT("Umschalt") }, { EKeys::RightShift, TEXT("Umschalt rechts") }, { EKeys::LeftControl, TEXT("Strg links") }, { EKeys::RightControl, TEXT("Strg rechts") }, { EKeys::LeftAlt, TEXT("Alt links") }, { EKeys::Enter, TEXT("Eingabe") }, { EKeys::BackSpace, TEXT("Rücktaste") }, { EKeys::Tab, TEXT("Tab") } };
+	if (const FString* F = N.Find(K)) return Kz::Sprich(*F); const FString T = K.ToString(); return T.Len() <= 3 ? T : K.GetDisplayName().ToString();
+}
+FString AKzSteuerung::TasteText(const FString& M) const
+{
+	struct FT { const TCHAR* M; int32 K; const TCHAR* Pad; }; static const FT L[] = { { TEXT("W"), FKzOptionen::KVor, TEXT("W") }, { TEXT("A"), FKzOptionen::KLinks, TEXT("A") }, { TEXT("S"), FKzOptionen::KZurueck, TEXT("S") }, { TEXT("D"), FKzOptionen::KRechts, TEXT("D") }, { TEXT("UM"), FKzOptionen::KRenn, TEXT("LT") }, { TEXT("LEER"), FKzOptionen::KHoch, TEXT("A") }, { TEXT("E"), FKzOptionen::KArbeit, TEXT("RT") }, { TEXT("F"), FKzOptionen::KAusbau, TEXT("X") }, { TEXT("B"), FKzOptionen::KBau, TEXT("B") }, { TEXT("P"), FKzOptionen::KPlan, TEXT("Steuerkreuz rechts") }, { TEXT("R"), FKzOptionen::KTausch, TEXT("Steuerkreuz links") }, { TEXT("V"), FKzOptionen::KAnsicht, TEXT("Ansicht") }, { TEXT("X"), FKzOptionen::KAbbau, TEXT("X") }, { TEXT("TAB"), FKzOptionen::KTafel, TEXT("Y") }, { TEXT("ENTER"), FKzOptionen::KWeiter, TEXT("Steuerkreuz-unten") } };
+	if (M == TEXT("WASD")) { if (bPad) return Kz::Sprich(TEXT("dem linken Stick")); FString T; bool bKurz = true; for (int32 I = 0; I < 4; ++I) { const FString Q = KeyName(O.Tasten[I]); bKurz &= Q.Len() == 1; T += (I ? TEXT(" ") : TEXT("")) + Q; } return bKurz ? T.Replace(TEXT(" "), TEXT("")) : T; }
+	for (const FT& Q : L) if (M == Q.M) return bPad ? Kz::Sprich(Q.Pad) : KeyName(O.Tasten[Q.K]); return M;
+}
+void AKzSteuerung::Sprache(int32 E) { O.Englisch = E; Kz::bEnglisch = E < 0 ? Kz::SystemEnglisch() : E > 0; Kz::SpracheNeu(); ++UIStand; }
+void AKzSteuerung::TastenBinden()
+{
+	if (!InputComponent) return; InputComponent->KeyBindings.Reset(); auto An = [this](FKey K, auto F) { InputComponent->BindKey(K, IE_Pressed, this, F); }; auto Los = [this](FKey K) { InputComponent->BindKey(K, IE_Released, this, &AKzSteuerung::MausLos); };
+	An(EKeys::LeftMouseButton, &AKzSteuerung::Maus); Los(EKeys::LeftMouseButton); An(O.Tasten[O.KArbeit], &AKzSteuerung::Arbeit); Los(O.Tasten[O.KArbeit]); An(O.Tasten[O.KAusbau], &AKzSteuerung::Bauen); An(O.Tasten[O.KAnsicht], &AKzSteuerung::Ansicht); An(O.Tasten[O.KBau], &AKzSteuerung::BauTaste); An(O.Tasten[O.KTausch], &AKzSteuerung::Tausche); An(O.Tasten[O.KPlan], &AKzSteuerung::KaufPlan); An(EKeys::RightMouseButton, &AKzSteuerung::Rechts); An(O.Tasten[O.KWeiter], &AKzSteuerung::Weiter); An(O.Tasten[O.KHoch], &AKzSteuerung::Sprung); An(O.Tasten[O.KTafel], &AKzSteuerung::Tafel); An(EKeys::Escape, &AKzSteuerung::Taste);
 	An(EKeys::One, &AKzSteuerung::Wahl<0>); An(EKeys::Two, &AKzSteuerung::Wahl<1>); An(EKeys::Three, &AKzSteuerung::Wahl<2>); An(EKeys::Four, &AKzSteuerung::Wahl<3>); An(EKeys::Five, &AKzSteuerung::Wahl<4>); An(EKeys::Six, &AKzSteuerung::Wahl<5>); An(EKeys::Seven, &AKzSteuerung::Wahl<6>); An(EKeys::Eight, &AKzSteuerung::Wahl<7>); An(EKeys::Nine, &AKzSteuerung::Wahl<8>); An(EKeys::Zero, &AKzSteuerung::Wahl<9>); An(EKeys::MouseScrollUp, &AKzSteuerung::RadHoch); An(EKeys::MouseScrollDown, &AKzSteuerung::RadRunter);
 }
 void AKzSteuerung::NimmZeug(int32 I) { if (I < 0 || I >= Kz::ZeugZahl) return; if (!(S.Zeug & (1 << I))) { Ton((int32)EKzTon::Nein); return; } if (ZeugHand != I) { ZeugHand = I; Ton((int32)EKzTon::Klick, .8f); if (Welt) Welt->SchlagT = .08f; } }
@@ -99,6 +124,35 @@ void AKzSteuerung::KaufG(int32 I)
 }
 void AKzSteuerung::SetzPolier(bool b) { S.bPolier = b; if (Gast()) Senden(TuPolier, b); }
 void AKzSteuerung::Ton(int32 Art, float H, float L) { if (Klang) Klang->Spiele((EKzTon)Art, H, L); }
+void AKzSteuerung::Laut(EKzLaut Art, float L, float H) { if (Hoer) Hoer->Laut(Art, L, H); }
+void AKzSteuerung::LautBei(EKzLaut Art, const FVector& M, float L, float H) { const FVector Q = M * 100; if (Hoer) Hoer->Laut(Art, L, H, &Q); }
+void AKzSteuerung::SchrittTon(float L) // woraus der Boden gerade ist
+{
+	const bool bMet = bSteg || Pos.Z > 30; FVector2D Z; const bool bBand = !bMet && !InMine() && Welt->BandBei(FVector2D(Pos), Z), bPlatz = Pos.X > 60 && Pos.X < 135 && FMath::Abs(Pos.Y) < 48; const FVector2D G(Pos - AKzWelt::MineO());
+	Laut(bMet || bBand ? EKzLaut::Metall : InMine() ? (G.X < 8 && Pos.Z > -.1 ? EKzLaut::Gras : EKzLaut::Sand) : bPlatz || Welt->StadtStufe() != 0 ? EKzLaut::Sand : FMath::Abs(Pos.Y) < 60 ? EKzLaut::Sand : EKzLaut::Gras, L);
+}
+void AKzSteuerung::Geraeusche(float Dt, float Eff, float Mus) // Dauertoene: was laeuft und wie nah es ist
+{
+	if (!Hoer) return; const bool bDa = Platz >= 0 && Schirm == EKzSchirm::Spiel; if (bDa)
+	{
+		const bool bM = InMine(); const float Tief = bM ? FMath::Clamp((float)Pos.Z / -12, 0.f, 1.f) : 0, Ho = FMath::Clamp((float)(Pos.Z - 8) / 90, 0.f, 1.f);
+		if (bFahrt) { const float V = FMath::Abs(FahrV); const FVector P = Pos * 100; Hoer->Dauer(EKzDauer::Motor, .45f + .35f * FMath::Min(1.f, V / 12), .75f + V * .06f + .04f * FMath::Clamp(FahrV, -1.f, 1.f), &P); }
+		if (Welt->FeierT >= 0 && !bM) { const FVector P = AKzWelt::FeierOrt() * 100; Hoer->Dauer(EKzDauer::Menge, S.bSchnitt ? 1.f : .6f, 1, &P); }
+		if (!bM) // naechster laufender Ofen, naechstes Werk, naechstes Band
+		{
+			static FVector Ort[3]; static bool bAn[3]; static float Uhr = 0; if ((Uhr -= Dt) <= 0)
+			{
+				Uhr = .3f; float Be[3] = { 6e3f, 6e3f, 6e3f }; bAn[0] = bAn[1] = bAn[2] = false; auto Pr = [&](int32 A, const FVector& O_) { const float D = FVector::DistSquared(O_, Pos); if (D < Be[A]) { Be[A] = D; Ort[A] = O_ * 100; bAn[A] = true; } };
+				for (const FKzMaschine& M : S.Masch) if (M.T != Kz::WMontage && M.Ist.M > 0 && M.L > 0 && M.Stau != 1) Pr(M.T == Kz::WOfen ? 0 : 1, FVector(Kz::ZellOrt(M.Y * Kz::BX + M.X), 2)); for (int32 C : S.Dampf) Pr(1, FVector(Kz::ZellOrt(C), 1)); if (Hand == 0) Pr(0, AKzWelt::AktOrt(0));
+				for (const FKzLinie& L : S.Linien) if (L.An > .2f) for (int32 I = 0; I < L.Zellen.Num(); I += 2) Pr(2, FVector(Kz::ZellOrt(L.Zellen[I].C), .5));
+			}
+			if (bAn[0]) Hoer->Dauer(EKzDauer::Ofen, .7f, 1, &Ort[0]); if (bAn[1]) Hoer->Dauer(EKzDauer::Werk, .5f, 1, &Ort[1]); if (bAn[2]) Hoer->Dauer(EKzDauer::Band, .35f, 1, &Ort[2]);
+			if (bKran || LiftT >= 0) { const auto& K = Welt->KH; const float V = LiftT >= 0 ? .7f : FMath::Clamp(FMath::Abs(K.vG) / 12 + FMath::Abs(K.vR) / 10 + FMath::Abs(K.vZ) / 10, 0.f, 1.f); const FVector P = Pos * 100; Hoer->Dauer(EKzDauer::Kran, .12f + .55f * V, .8f + .3f * V, &P); }
+		}
+		Hoer->Dauer(EKzDauer::Wind, .06f + .7f * Ho, .9f + .25f * Ho); Hoer->Dauer(EKzDauer::Voegel, (bM ? .4f : .16f) * (1 - Tief) * (1 - Ho)); if (!bM && Welt->StadtStufe() == 0) Hoer->Dauer(EKzDauer::Stadt, .22f * (1 - .6f * Ho)); if (Tief > 0) Hoer->Dauer(EKzDauer::Schacht, .6f * Tief);
+	}
+	else Hoer->Dauer(EKzDauer::Voegel, .12f); Hoer->Tick(Dt, Eff, Mus * (Schirm == EKzSchirm::Spiel ? 1 : .85f));
+}
 void AKzSteuerung::Melde(const FString& T, const FString& K, float Dauer) { Meldung = T; MeldungKlein = K; MeldungT = Dauer; }
 
 // ---------------------------------------------------------------- Bildschirme
@@ -109,7 +163,7 @@ void AKzSteuerung::Geh(EKzSchirm Z)
 void AKzSteuerung::Zurueck()
 {
 	if (!Frage.IsEmpty()) { Antwort(false); return; }
-	switch (Schirm) { case EKzSchirm::Einstellungen: OptionenSichern(); Geh(Herkunft); break; case EKzSchirm::Staende: case EKzSchirm::Ueber: case EKzSchirm::Mehr: Geh(EKzSchirm::Haupt); break; case EKzSchirm::Spiel: if (bTafel) bTafel = false; else if (bKran) KranAn(false); else if (BauN >= 0) BauAn(-1); else Geh(EKzSchirm::Pause); break; case EKzSchirm::Pause: Geh(EKzSchirm::Spiel); break; default: Fragen(TEXT("Build the Eiffel beenden?"), TEXT("Beenden"), [this] { Beenden(); }); }
+	switch (Schirm) { case EKzSchirm::Tasten: { const EKzSchirm H = Herkunft; NeueTaste = -1; Geh(EKzSchirm::Einstellungen); Herkunft = H; break; } case EKzSchirm::Einstellungen: OptionenSichern(); Geh(Herkunft); break; case EKzSchirm::Staende: case EKzSchirm::Ueber: case EKzSchirm::Mehr: Geh(EKzSchirm::Haupt); break; case EKzSchirm::Spiel: if (bTafel) bTafel = false; else if (bKran) KranAn(false); else if (BauN >= 0) BauAn(-1); else Geh(EKzSchirm::Pause); break; case EKzSchirm::Pause: Geh(EKzSchirm::Spiel); break; default: Fragen(TEXT("Build the Eiffel beenden?"), TEXT("Beenden"), [this] { Beenden(); }); }
 }
 void AKzSteuerung::Taste() { Ton((int32)EKzTon::Klick); Zurueck(); }
 void AKzSteuerung::Starte(int32 P)
@@ -117,12 +171,34 @@ void AKzSteuerung::Starte(int32 P)
 	PlaetzeLesen(); const bool bAlt = Plaetze[P].bDa; S = bAlt ? Plaetze[P].S : FKzStand(); S.Netz(); S.bKranSelbst = false; Korb[0] = Korb[1] = FKzZahl(); Platz = P; O.LetzterPlatz = P; OptionenSichern(); Floats.Reset(); MeldungT = 0; GoldT = 60; double T = 0; FKzZahl X;
 	const double Weg = bAlt && S.Zeit > 0 ? (double)(FDateTime::UtcNow().ToUnixTimestamp() - S.Zeit) : 0; const bool bWeg = S.Abwesend(Weg, T, X);
 	AnStart(); DingStand = Kz::DingeUnter(S.Rekord); Welt->Neu(S); ZeugHand = 0; Geh(EKzSchirm::Spiel); Sichern(); if (bHosten) { bHosten = false; Oeffnen(); } if (bWeg) Melde(TEXT("Willkommen zurück!"), FString::Printf(TEXT("In %s wurden %s Bauteile montiert."), *Kz::Zeit(T), *Kz::Fmt(X)), 8);
+	if ((!bAlt || S.Spielzeit < 5) && !bTest && !bLauf && !bHostTest) TutFrage();
 }
 void AKzSteuerung::ZumHaupt() { Sichern(); if (Laeuftweiter()) { Platz = -1; Ruf.Aus(); UGameplayStatics::OpenLevel(this, TEXT("/Game/KZ/Start")); return; } Platz = -1; Welt->Neu(Demo); PlaetzeLesen(); Floats.Reset(); MeldungT = 0; Geh(EKzSchirm::Haupt); }
 void AKzSteuerung::Beenden() { UKismetSystemLibrary::QuitGame(this, this, EQuitPreference::Quit, false); }
 void AKzSteuerung::Loesche(int32 P) { for (const TCHAR* E : { TEXT(""), TEXT(".alt"), TEXT(".neu") }) IFileManager::Get().Delete(*(PlatzDatei(P) + E)); if (O.LetzterPlatz == P) O.LetzterPlatz = -1; PlaetzeLesen(); ++UIStand; }
-void AKzSteuerung::Fragen(const FString& T, const FString& Ja, TFunction<void()> Tat) { Frage = T; FrageJa = Ja; FrageTat = Tat; Hand = -1; ++UIStand; }
-void AKzSteuerung::Antwort(bool bJa) { TFunction<void()> T = MoveTemp(FrageTat); FrageTat = nullptr; Frage.Empty(); ++UIStand; if (bJa && T) T(); }
+void AKzSteuerung::Fragen(const FString& T, const FString& Ja, TFunction<void()> Tat, const FString& Nein, TFunction<void()> NTat) { Frage = T; FrageJa = Ja; FrageTat = Tat; FrageNein = Nein; FrageNTat = NTat; Hand = -1; ++UIStand; }
+void AKzSteuerung::Antwort(bool bJa) { TFunction<void()> T = bJa ? MoveTemp(FrageTat) : MoveTemp(FrageNTat); FrageTat = FrageNTat = nullptr; Frage.Empty(); ++UIStand; if (T) T(); }
+// ---------------------------------------------------------------- Tutorial: einmal der ganze Kreis, nur dann gibt es Wegpunkte
+void AKzSteuerung::TutFrage()
+{
+	Fragen(TEXT("Möchtest du ein Tutorial?\n\nEs führt dich einmal durch den ganzen Kreis: von der Mine über Schmiede und Werkbank bis zum Kran. Danach verschwinden die Wegpunkte. Ohne Tutorial gibt es keine."), TEXT("Mit Tutorial"), [this] { S.Tut = 1; Sichern(); }, TEXT("Ohne Tutorial"), [this] { S.Tut = 0; Sichern(); });
+}
+void AKzSteuerung::TutEnde() { S.Tut = 2; Melde(TEXT("Das war der ganze Kreis!"), TEXT("Mine, Schmiede, Werkbank, Montage und Kran. Ab jetzt baust du ohne Wegpunkte."), 10); Ton((int32)EKzTon::Karte); Sichern(); }
+bool AKzSteuerung::TutWeg(FVector& Wo, FString& T) const // Meter; immer genau ein Ziel
+{
+	if (S.Tut != 1 || BauN >= 0 || AutoT >= 0 || LiftT >= 0) return false; if (bKran) { float W, H; Welt->KranNah(S, W, H); if (W < 4) return false; Wo = Welt->KranZiel(S); T = Welt->KH.bHaengt ? TEXT("Hierhin") : TEXT("Großteil"); return true; }
+	if (bSteg) { if (StegNah() == 1) return false; Wo = Welt->StegOrt(0, -4.f) + FVector(0, 0, 1.9); T = TEXT("Krankabine"); return true; } if (Pos.Z > 30) return false; if (InMine() || bFahrt || S.Fuhre[0][0].M > 0 || S.Fuhre[0][1].M > 0) return MinePfeil(Wo, T);
+	if (!S.KranAuto() && S.KranWartet() > 0) { Wo = AKzWelt::PultOrt() + FVector(0, 0, 3); T = TEXT("Kranaufzug"); return true; } int32 V = S.Vorschlag(); if (V > 4) return MinePfeil(Wo, T); if (V < 0) return false; if (V == 2 || V == 3) V = 1; Wo = AKzWelt::AktOrt(V) + FVector(0, 0, V == 4 ? 5.2 : V ? 2.7 : 5); T = V == 4 ? TEXT("Montageplatz") : V ? TEXT("Werkbank") : TEXT("Feldschmiede"); return true;
+}
+FString AKzSteuerung::TutText() const
+{
+	auto Sch = [](int32 N, const TCHAR* T) { return FString::Printf(TEXT("Tutorial %d von 9:  %s"), N, T); }; if (AutoT >= 0) return FString(); const bool bLa = S.Fuhre[0][0].M > 0 || S.Fuhre[0][1].M > 0;
+	if (InMine()) { const FKzZahl La = S.Fuhre[1][0] + S.Fuhre[1][1]; if (La >= S.AutoMax() * (bFahrt ? .5 : .93)) return Sch(4, bFahrt ? TEXT("Fahr die Straße entlang zurück zur Baustelle.") : TEXT("Die Ente ist voll. Steig mit {E} ein und fahr zurück.")); if (bFahrt) return Sch(1, TEXT("Park neben dem Garten und steig mit {E} aus.")); return Korb[0] + Korb[1] >= S.KorbMax() * .93 ? Sch(3, TEXT("Dein Korb ist voll. Lad ihn hinten in die Ente.")) : Sch(2, TEXT("Halte {E}: Schaufel die Erde weg und hack Erz und Kohle heraus.")); }
+	if (bKran) return Sch(9, Welt->KH.bHaengt ? TEXT("Heb das Großteil an, schwenk es zum leuchtenden Platz und setz es mit {E} ab.") : TEXT("Fahr den Haken über das Großteil und häng es mit {E} an.")); if (bSteg) return Sch(9, TEXT("Lauf an der Reling entlang zur Kabine und setz dich mit {E} ans Pult.")); if (LiftT >= 0) return FString();
+	if (bLa) return Sch(5, bFahrt ? TEXT("Park die Ente auf der Baustelle und steig mit {E} aus.") : TEXT("Halte {E} hinten an der Ente und lad sie aus.")); if (!S.KranAuto() && S.KranWartet() > 0) return Sch(9, TEXT("Ein Großteil ist fertig. Fahr mit dem Aufzug am Kran hoch.")); const int32 V = S.Vorschlag();
+	if (bFahrt || V > 4 || V < 0) return Sch(1, bFahrt ? TEXT("Fahr mit {WASD} auf die Straße, sie führt zur Mine.") : TEXT("Du brauchst Erz und Kohle. Steig mit {E} in die Ente."));
+	return V == 0 ? Sch(6, TEXT("Schmilz in der Feldschmiede Eisen, halte dazu {E}.")) : V == 4 ? Sch(8, TEXT("Alles da! Setz das Bauteil am Montageplatz ein.")) : Sch(7, V == 1 ? TEXT("Schmiede an der Werkbank Nieten.") : V == 2 ? TEXT("Hämmere an der Werkbank Platten.") : TEXT("Bau an der Werkbank einen Träger."));
+}
 
 // ---------------------------------------------------------------- Kaufen
 int32 AKzSteuerung::KaufZahl(int32 I) const { return S.Menge > 0 ? S.Menge : FMath::Max(1, S.MaxKauf(I)); }
@@ -142,13 +218,12 @@ void AKzSteuerung::Ausstellung()
 }
 FString AKzSteuerung::Hinweis() const
 {
-	if (Schirm == EKzSchirm::Spiel && InMine() && AutoT < 0 && Pos.Z < -1.8) { const FString M = FString::Printf(TEXT("%d m tief    "), FMath::RoundToInt32(-Pos.Z)); if (bSeil) return M + TEXT("Die Seilwinde zieht dich hoch"); return M + ((Korb[0].M > 0 || Korb[1].M > 0) && S.AutoMax() - (S.Fuhre[1][0] + S.Fuhre[1][1]) >= FKzZahl(1e-6) ? TEXT("[F]  Korb in die Ente ziehen") : TEXT("[F]  mit der Seilwinde nach oben")); }
-	if (Schirm == EKzSchirm::Spiel && S.Fertig()) return Pos.Z > 40 ? FString(TEXT("Der Turm ist fertig! Eingabetaste: den nächsten beginnen, zehnmal so groß.")) : FString::Printf(TEXT("Der Turm ist fertig! Der nächste beginnt in %d s oder mit der Eingabetaste."), FMath::Max(0, FMath::CeilToInt32(HaltT)));
-	if (Schirm != EKzSchirm::Spiel || S.Ausstellungen || S.Turm || BauN >= 0) return FString(); const double T = S.Teile.Num(); if (Welt->GoldDa() && S.GoldGes < 2) return TEXT("Eine goldene Niete! Lauf hin und schnapp sie dir.");
-	static const TCHAR* Tun[7] = { TEXT("Schmilz in der Feldschmiede Eisen aus Erz und Kohle."), TEXT("Schmiede an der Werkbank Nieten."), TEXT("Hämmere an der Werkbank Platten."), TEXT("Bau an der Werkbank einen Träger."), TEXT("Alles da! Setz das Bauteil am Montageplatz ein."), TEXT(""), TEXT("") }; if (bKran || bSteg || bFahrt || LiftT >= 0) return FString(); if (InMine() || AutoT >= 0) { if (Nah >= Graben) return FString(); const FKzZahl K = Korb[0] + Korb[1]; return K >= S.KorbMax() * .93 ? TEXT("Dein Korb ist voll. Lad ihn hinten in die Ente.") : TEXT("Schaufel die Erde weg, bis Erz oder Kohle frei liegt, und hack es heraus."); } if (!S.KranAuto() && S.KranWartet() > 0 && (S.KranWartet() > 1 || S.Gesetzt < 40)) return TEXT("Ein Großteil ist fertig. Fahr mit dem Aufzug am Kran hoch in die Kabine und setz es selbst auf den Turm.");
-	if (T < 3) { if (S.Griffe < 1) return TEXT("Du fängst mit leeren Händen an. Steig in die Ente und fahr zur Mine im Vorort."); if (S.Vorschlag() > 4) return S.Fuhre[0][0].M > 0 || S.Fuhre[0][1].M > 0 ? TEXT("Lad die Ente hinten aus.") : TEXT("Du brauchst Erz und Kohle. Fahr mit der Ente zur Mine."); return Tun[FMath::Clamp(S.Vorschlag(), 0, 6)]; }
-	int32 M = S.Masch.Num() - 1, Ba = 0; for (uint8 Q : S.Band) Ba += Q > 0; if (!M) return S.Geld >= S.PreisNeu(Kz::WNiete) ? TEXT("Genug Francs für deine erste Maschine: Drück B und stell eine Nietenpresse auf.") : TEXT("Jedes Bauteil bringt Francs. Spar auf deine erste Maschine, die Nietenpresse.");
-	if (!Ba && !S.Frei(Kz::BaBand)) return TEXT("Trag Ware mit E zur Maschine und wieder heraus. Neue Maschinen und Bänder kommen mit jedem Bauteil dazu."); if (!Ba) return TEXT("Neu: Förderbänder! Drück B, wähl das Band, klick erst die Maschine und dann das Ziel an.");
+	if (Schirm == EKzSchirm::Spiel && InMine() && AutoT < 0 && Pos.Z < -1.8) { const FString M = FString::Printf(TEXT("%d m tief    "), FMath::RoundToInt32(-Pos.Z)); if (bSeil) return M + TEXT("Die Seilwinde zieht dich hoch"); return M + ((Korb[0].M > 0 || Korb[1].M > 0) && S.AutoMax() - (S.Fuhre[1][0] + S.Fuhre[1][1]) >= FKzZahl(1e-6) ? TEXT("[{F}]  Korb in die Ente ziehen") : TEXT("[{F}]  mit der Seilwinde nach oben")); }
+	if (Schirm == EKzSchirm::Spiel && S.Steht()) { const int32 Se = FMath::Max(0, FMath::CeilToInt32(HaltT)); if (Pos.Z > 40) return FString(TEXT("Der Turm ist fertig! {ENTER}-Taste: den nächsten beginnen, zehnmal so groß.")); return S.bSchnitt ? FString::Printf(TEXT("Der Turm ist eröffnet! Der nächste beginnt in %d s oder mit der {ENTER}-Taste."), Se) : FString::Printf(TEXT("Eröffnungsfeier! Lauf zum Turm und schneide das rote Band durch, noch %d s."), Se); }
+	if (Schirm != EKzSchirm::Spiel || S.Ausstellungen || S.Turm || BauN >= 0) return FString(); if (S.Tut == 1) return TutText(); if (Welt->GoldDa() && S.GoldGes < 2) return TEXT("Eine goldene Niete! Lauf hin und schnapp sie dir.");
+	if (S.Tut != 2 || bKran || bSteg || bFahrt || LiftT >= 0 || InMine() || AutoT >= 0) return FString(); // nach dem Tutorial noch kurze Tipps zu den Maschinen, ohne Tutorial nichts
+	int32 M = S.Masch.Num() - 1, Ba = 0; for (uint8 Q : S.Band) Ba += Q > 0; if (!M) return S.Geld >= S.PreisNeu(Kz::WNiete) ? TEXT("Genug Francs für deine erste Maschine: Drück {B} und stell eine Nietenpresse auf.") : TEXT("Jedes Bauteil bringt Francs. Spar auf deine erste Maschine, die Nietenpresse.");
+	if (!Ba && !S.Frei(Kz::BaBand)) return TEXT("Trag Ware mit {E} zur Maschine und wieder heraus. Neue Maschinen und Bänder kommen mit jedem Bauteil dazu."); if (!Ba) return TEXT("Neu: Förderbänder! Drück {B}, wähl das Band, klick erst die Maschine und dann das Ziel an.");
 	if (!S.Zahl(Kz::WErz) && S.Frei(Kz::WKohle)) return TEXT("Jetzt kannst du Lieferungen bestellen. Stell sie auf die Rampen am Eingang, dann kommen Erz und Kohle von allein."); if (S.Abschnitt < 5 && EtageDa(0) && Pos.Z < 5) return TEXT("Die erste Etage steht. Der gelbe Aufzug am rechten Turmbein bringt dich hinauf."); return FString();
 }
 
@@ -157,21 +232,21 @@ void AKzSteuerung::HandAn(int32 I) { if (Schirm != EKzSchirm::Spiel || !Frage.Is
 void AKzSteuerung::Griff(bool bErst)
 {
 	if (Hand >= Graben) { MineGriff(bErst); return; } if (Hand == Maschine) { // Ware von Hand tragen: Fertiges mitnehmen, Zutaten einfuellen
-		if (!S.Masch.IsValidIndex(NahM)) return; const int32 C = S.Masch[NahM].Y * Kz::BX + S.Masch[NahM].X; const bool b = S.Fuell(NahM); if (b && Gast()) Senden(TuFuell, C); if (b) { Welt->SchlagT = 0; Welt->MaschPuls(NahM); Ton((int32)EKzTon::Block, .8f, .5f); } else if (bErst) Ton((int32)EKzTon::Nein); return;
+		if (!S.Masch.IsValidIndex(NahM)) return; const int32 C = S.Masch[NahM].Y * Kz::BX + S.Masch[NahM].X; const bool b = S.Fuell(NahM); if (b && Gast()) Senden(TuFuell, C); if (b) { Welt->SchlagT = 0; Welt->MaschPuls(NahM); Laut(EKzLaut::Laden, .8f); } else if (bErst) Ton((int32)EKzTon::Nein); return;
 	}
 	const int32 I = Hand == 1 ? BankWare() : Hand; if (I < 0 || I > 6) return; const FKzZahl W = S.Handgriff(I, ZeugHand); if (Gast()) Senden(TuGriff, I, ZeugHand); else if (Netz) Netz->AlleGriff(MeineId(), I); Welt->SchlagT = 0; if (bPad && O.bWackeln) PlayDynamicForceFeedback(.22f, .06f, true, true, false, false); int32 Gx = 0, Gy = 0; GetViewportSize(Gx, Gy); const float X = Gx * .5f, Y = Gy * .43f; const bool bMaus = true; FKzFloat F; F.Ort = FVector2D(X + FMath::FRandRange(-40.f, 40.f), Y - 30 + FMath::FRandRange(-12.f, 12.f));
 	if (W.M <= 0 || W.E < -5) { if (bErst) Ton((int32)EKzTon::Nein); if (bErst && bMaus) { F.Text = S.Stau[I] == 2 ? TEXT("Vorrat ist voll") : I == 0 ? TEXT("Erz und Kohle fehlen") : I < 4 ? TEXT("Kein Eisen da") : TEXT("Es fehlen Teile"); F.Art = 2; Floats.Add(F); } return; }
-	Welt->Griff(I); if (I != 4) Ton((int32)EKzTon::Block, I > 4 ? .5f : .62f + .16f * I, .55f); F.Text = TEXT("+") + Kz::WareText(I, W) + TEXT(" ") + (I == 4 ? (W >= FKzZahl(1.5) ? TEXT("Bauteile") : TEXT("Bauteil")) : Kz::Werk[I].Ware); F.Art = S.HandRausch > 0; if (Floats.Num() > 20) Floats.RemoveAt(0); if (bMaus) Floats.Add(F);
+	Welt->Griff(I); Laut(I > 4 ? EKzLaut::Schaufel : EKzLaut::Hammer, .8f, I > 4 ? 1 : .82f + .1f * I); F.Text = TEXT("+") + Kz::WareText(I, W) + TEXT(" ") + (I == 4 ? (W >= FKzZahl(1.5) ? TEXT("Bauteile") : TEXT("Bauteil")) : Kz::Werk[I].Ware); F.Art = S.HandRausch > 0; if (Floats.Num() > 20) Floats.RemoveAt(0); if (bMaus) Floats.Add(F);
 }
 void AKzSteuerung::Spielen(double Dt)
 {
 	if (Dt > 60 && Gast()) Dt = 0; if (Dt > 60) { double T; FKzZahl X; if (S.Abwesend(Dt, T, X)) Melde(TEXT("Willkommen zurück!"), FString::Printf(TEXT("In %s wurden %s Bauteile montiert."), *Kz::Zeit(T), *Kz::Fmt(X)), 8); Dt = 0; }
-	int32 E = 0; const int32 Ab = S.Abschnitt, Tu = S.Turm; const bool bVor = S.Fertig(); if (!bVor) HaltT = Tu == 0 ? 120 : Tu < 3 ? 45 : 0; else HaltT -= (float)Dt;
-	S.bHalt = !bLauf && !bTest && (HaltT > 0 || Pos.Z > 40 || (Netz && Netz->Leute.ContainsByPredicate([](const FKzMit& M) { return M.Ort.Z > 40; }))); // der fertige Turm bleibt stehen, solange man oben ist oder ihn noch anschaut
+	int32 E = 0; const int32 Ab = S.Abschnitt, Tu = S.Turm; const bool bVor = S.Steht(); if (!bVor) HaltT = Tu == 0 ? 120 : 45; else if ((HaltT -= (float)Dt) <= 0 && Pos.Z < 40 && !Gast() && !bLauf && !bTest) S.Schneide(.5);
+	S.bHalt = bFestTest || !bLauf && !bTest && (HaltT > 0 || Pos.Z > 40 || (Netz && Netz->Leute.ContainsByPredicate([](const FKzMit& M) { return M.Ort.Z > 40; }))); // der fertige Turm bleibt stehen, solange man oben ist oder ihn noch anschaut
 	for (double R = Dt; R > 1e-9; R -= .25) E |= S.Tick(FMath::Min(R, .25));
 	const float D = (float)Dt; GriffT -= D; if (Hand >= 0 && GriffT <= 0) { Griff(false); GriffT = HandTakt(); } E |= S.Pruefe(); if (Gast()) return; if (E && Netz) StandT = 0;
-	if (!bVor && S.Fertig()) { Melde(Kz::TurmName(Tu) + TEXT(" steht!"), TEXT("Fahr mit dem Aufzug zur Spitze und schau dir Paris an."), 8); Welt->Feier(); if (Netz) Netz->AlleFeiern(false); Ton((int32)EKzTon::Stufe); Sichern(); }
-	else if (E & 2) { Melde(Tu == 0 ? FString(TEXT("Der Eiffelturm steht!")) : Kz::TurmName(Tu) + TEXT(" steht!"), TEXT("330 Meter waren erst der Anfang. Der nächste wird zehnmal so groß."), 7); if (Tu) MeldungKlein = TEXT("Der nächste wird zehnmal so groß."); Sichern(); } else if (E & 1) { Melde(FString(TEXT("Fertig: ")) + Kz::AbschnittName[FMath::Clamp(Ab, 0, 9)], TEXT("Such dir eine Karte aus")); Ton((int32)EKzTon::Karte); }
+	if (!bVor && S.Steht()) { Laut(EKzLaut::Jubel, .7f); Melde(Kz::TurmName(Tu) + TEXT(" steht!"), TEXT("Die Gäste kommen. Lauf zum Turm und schneide das rote Band durch."), 8); Welt->Feier(); if (Netz) Netz->AlleFeiern(false); Ton((int32)EKzTon::Stufe); Sichern(); }
+	else if (E & 2) { Melde(Tu == 0 ? FString(TEXT("Der Eiffelturm steht!")) : Kz::TurmName(Tu) + TEXT(" steht!"), TEXT("330 Meter waren erst der Anfang. Der nächste wird zehnmal so groß."), 7); if (Tu) MeldungKlein = TEXT("Der nächste wird zehnmal so groß."); FString Nn, Nt; Kz::NeuText(S.Turm, Nn, Nt); if (Netz) Netz->AlleMelde(Nn, Nt, 12); else Melde(Nn, Nt, 12); Sichern(); } else if (E & 1) { Melde(FString(TEXT("Fertig: ")) + Kz::AbschnittName[FMath::Clamp(Ab, 0, 9)], TEXT("Such dir eine Karte aus")); Ton((int32)EKzTon::Karte); }
 	if (!Welt->GoldDa()) { GoldT -= D; if (GoldT <= 0 && S.L[0] + S.L[1] + S.L[2] + S.L[3] + S.L[4] > 1) { Welt->GoldStart(); GoldT = (float)S.GoldAbstand() * FMath::FRandRange(.8f, 1.2f); Ton((int32)EKzTon::Gold, 1, .35f); } }
 	else if (S.Baum[Kz::BMagnet] && FMath::FRand() < D * .4f) { Welt->GoldEnde(true); Ton((int32)EKzTon::Gold); Melde(S.GoldNehmen(), TEXT("vom Magneten eingesammelt"), 4); }
 	if (S.Baum[Kz::BAuto] && S.bPolier && (PolierT -= D) <= 0) { S.Polier(); PolierT = 2; }
@@ -188,10 +263,10 @@ void AKzSteuerung::PlayerTick(float Dt)
 	if (bWeiter)
 	{
 		if (bLauf) { Echt = Dt; } Spielen(Echt); }
-	Zeiger(); if (Platz >= 0) Laufen(Laeuft() ? FMath::Min(Dt, .1f) : 0); Welt->bLauf = Platz >= 0; if (Platz >= 0) Abgleich(Dt); else Welt->Figuren.Reset(); if (Schirm != EKzSchirm::Spiel) Hand = -1;
+	Zeiger(); if (Platz >= 0) Laufen(Laeuft() ? FMath::Min(Dt, .1f) : 0); if (Platz >= 0 && S.Tut == 1 && S.Gesetzt > 0 && !Gast()) TutEnde(); Welt->bLauf = Platz >= 0; if (Platz >= 0) Abgleich(Dt); else Welt->Figuren.Reset(); if (Schirm != EKzSchirm::Spiel) Hand = -1;
 	if (Platz >= 0) Welt->Zeige(S, bWeiter ? Dt : 0); else { Demo.Teile = Demo.Teile + FKzZahl(Dt * 25); if (Demo.Anteil() > .97) Demo.Teile = FKzZahl(Kz::TurmTeile * .3); for (uint8& St : Demo.Stau) St = 0; for (FKzLinie& Q : Demo.Linien) { Q.An = 1; Q.Lauf += Dt; } for (FKzMaschine& M : Demo.Masch) M.Ist = Demo.RateM(M); Welt->Zeige(Demo, Dt); }
 	for (int32 I = Floats.Num() - 1; I >= 0; --I) if ((Floats[I].T += Dt) > 1) Floats.RemoveAt(I); MeldungT -= Dt; SichernT -= Dt;
-	const float G = O.Gesamt * (bVorn || !O.bStumm ? 1 : 0); Klang->Effekte = G * O.Effekte * 1.2f; Klang->Musik = G * O.Musik * 1.3f; Klang->Tonart = Platz >= 0 ? Welt->AnzTurm : 0;
+	const float G = O.Gesamt * (bVorn || !O.bStumm ? 1 : 0); Klang->Effekte = G * O.Effekte * .9f; Klang->Musik = 0; Geraeusche(Dt, G * O.Effekte * 1.2f, G * O.Musik * .9f);
 	if (UGameUserSettings* U = GEngine->GetGameUserSettings(); U && !bTest && !bLauf) { const float Ziel = bVorn ? U->GetFrameRateLimit() : 20; if (FMath::Abs(GEngine->GetMaxFPS() - Ziel) > .5f) GEngine->SetMaxFPS(Ziel); }
 	if (bTest || bLauf) Testen(Dt); if (bTasten) Tasten(Dt); if (bGastTest || bHostTest) NetzTest(Dt);
 }
@@ -206,7 +281,7 @@ void AKzSteuerung::Testen(float Dt)
 			if (!S.KranAuto() && S.KranWartet() > 0) for (int32 E : AKzWelt::ModulGrenzen()) if (E > S.Gesetzt) { S.Setze(E, false); break; } if (InMine() || AutoT >= 0 || S.Vorschlag() > 4) BotMine(Dt); else {
 			const int32 V = FMath::Max(0, S.Vorschlag()), St = V == 2 || V == 3 ? 1 : V; static FVector Alt; static float Fest = 0; const FVector2D Z(AKzWelt::AktOrt(St)); const FVector2D D = Z - FVector2D(Pos.X, Pos.Y); Geh2 = Nah == St ? FVector::ZeroVector : FVector(D.GetSafeNormal(), 0); BankW = V > 0 && V < 4 ? V : 0;
 			if (Nah != St && FVector::Dist2D(Alt, Pos) < .5f) { if ((Fest += Dt) > 2) { Pos = FVector(Z + FVector2D(St > 4 ? -2.8 : 0, St == 0 ? 3 : St == 1 ? -3 : 0), .1); Fest = 0; } } else { Fest = 0; Alt = Pos; } if (Nah == St) { if (Hand != St) HandAn(St); } else if (Hand >= 0) HandAus(); }
-			if (FMath::FRand() < Dt * .3f) { S.NachPlan(); FKzZahl P; if (S.PlanNaechstes(P) == -1) for (int32 I = 0; I < 8 && S.Kaufe(S.Engpass(), 1); ++I) {} for (int32 I = 0; I < Kz::GeraetZahl; ++I) if (S.Geld * .3 >= S.GerPreis(I)) S.KaufeGeraet(I); for (int32 I = 0; I < Kz::VerbZahl; ++I) if (S.Geld * .3 >= S.VerbPreis(I)) S.KaufeVerb(I); } if (Welt->GoldDa() && !InMine() && AutoT < 0 && FMath::FRand() < Dt * .2f) Pos = Welt->GoldOrt() / 100 - FVector(0, 0, 1.5f);
+			if (FMath::FRand() < Dt * .3f) { S.NachPlan(); FKzZahl P; if (S.PlanNaechstes(P) == -1) for (int32 I = 0; I < 8 && S.Kaufe(S.Engpass(), 1); ++I) {} for (int32 I = 0; I < Kz::GLack; ++I) if (S.Geld * .3 >= S.GerPreis(I)) S.KaufeGeraet(I); for (int32 I = 0; I < Kz::VerbZahl; ++I) if (S.Geld * .3 >= S.VerbPreis(I)) S.KaufeVerb(I); } if (Welt->GoldDa() && !InMine() && AutoT < 0 && FMath::FRand() < Dt * .2f) Pos = Welt->GoldOrt() / 100 - FVector(0, 0, 1.5f);
 		}
 		if (TestT > 60 * TestN) { UE_LOG(LogTemp, Display, TEXT("KZLAUF min %d Turm %d Abschnitt %d Hoehe %s Francs %s Werke %d %d %d %d %d Bohrer %d %d Maschinen %d Montage %s/s Ort %s"), TestN, S.Turm, S.Abschnitt, *Kz::Laenge(S.Rekord), *Kz::Fmt(S.Geld), S.L[0], S.L[1], S.L[2], S.L[3], S.L[4], S.L[5], S.L[6], S.Masch.Num(), *Kz::Fmt(S.Fluss(), true), *Pos.ToCompactString()); ++TestN; }
 		if (TestN > 30) { Sichern(); PlaetzeLesen(); UE_LOG(LogTemp, Display, TEXT("KZLAUF FERTIG Spielstand %s"), Plaetze[0].bDa && Plaetze[0].S.Packen() == S.Packen() ? TEXT("gleich") : TEXT("UNGLEICH")); FPlatformMisc::RequestExit(false); bLauf = false; } return;
@@ -263,6 +338,12 @@ void AKzSteuerung::Testen(float Dt)
 		{ TEXT("66_kabine"), [this, Stand] { Stand(0, .30, 0); S.Gesetzt = 0; S.Wahl.Reset(); S.Offen = 0; for (int32 E : AKzWelt::ModulGrenzen()) if (E < S.KranFertig()) S.Gesetzt = E; Welt->Neu(S); KranTurm = S.Turm; KranAn(true); Blick = FRotator(-10, 0, 0); }, 4 },
 		{ TEXT("77_galerie"), [this, Stand] { Stand(0, .30, 0); S.Gesetzt = 0; S.Wahl.Reset(); S.Offen = 0; for (int32 E : AKzWelt::ModulGrenzen()) if (E < S.KranFertig()) S.Gesetzt = E; Welt->Neu(S); Welt->KH.G = 0; KranTurm = S.Turm; KranAn(true); KranAn(false); Pos = Welt->StegOrt(3.4f, .2f); Blick = FRotator(-6, -118, 0); }, 3 }, { TEXT("78_innen"), [this] { Pos = Welt->StegOrt(-.25f, -4.6f); Blick = FRotator(-14, -14, 0); }, 1.5f }, { TEXT("79_glas"), [this] { KranAn(true); Welt->KH.R = 24; Blick = FRotator(-48, 12, 0); }, 2 }, { TEXT("80_aussen"), [this] { Pos = Welt->StegOrt(3.4f, .2f); KranAn(false); bAussen = true; Pos = Welt->StegOrt(0, -3); Blick = FRotator(-20, 60, 0); }, 1.5f },
 		{ TEXT("81_sockel"), [this, Stand] { bAussen = false; Stand(0, .2, 0); Pos = FVector(92, -92, 0); Blick = FRotator(4, 135, 0); }, 3 }, { TEXT("82_etage"), [this, Stand] { Stand(0, .75, 0); Pos = FVector(110, -110, 40); VZ = 14; Blick = FRotator(8, 135, 0); }, .9f }, { TEXT("83_abbau"), [this, Stand] { Stand(0, .01, 0); S.BaueM(Kz::WOfen, 21 * Kz::BX + 18); Pos = FVector(108, 0, .1); Blick = FRotator(-5, 125, 0); BauAn(0); bPadX = true; }, .6f }, { TEXT("84_leer"), [this] { bPadX = false; BauAn(-1); }, .2f },
+		{ TEXT("85_frage"), [this, Stand] { Stand(0, 0, 0); TutFrage(); }, 1.5f }, { TEXT("86_tutorial"), [this] { Antwort(true); Pos = FVector(112, 3, 0); Blick = FRotator(-4, 20, 0); }, 1.5f }, { TEXT("87_schmiede"), [this] { S.Lager[4] = S.Lager[5] = FKzZahl(9); Pos = FVector(112, 0, 0); Blick = FRotator(2, 215, 0); }, 1.5f }, { TEXT("88_ohne"), [this, Stand] { Stand(0, .2, 30); Pos = FVector(118, 0, 0); Blick = FRotator(2, 180, 0); }, 2 },
+		{ TEXT("97_tasten"), [this] { Geh(EKzSchirm::Haupt); Geh(EKzSchirm::Einstellungen); Geh(EKzSchirm::Tasten); }, 1 },
+		{ TEXT("89_feier"), [this, Stand] { bFestTest = true; Stand(0, 1, 30); S.Abschnitt = 10; S.Offen = 0; S.Wahl.Reset(); S.Turm = 0; S.bHalt = true; S.Teile = S.Soll(); S.Gesetzt = FKzTurm::Get().Teile.Num(); Welt->Neu(S); Pos = FVector(61, 1.5, 0); Blick = FRotator(6, 184, 0); }, 9 }, { TEXT("90_feuerwerk"), [this] { S.bSchnitt = true; Pos = FVector(128, 2, 0); Blick = FRotator(22, 180, 0); }, 6 },
+		{ TEXT("91_dampf"), [this, Stand] { bFestTest = false; Stand(1, .4, 20); S.Ger[Kz::GHaenger] = 1; S.Lack = 1; for (int32 C : { 17 * Kz::BX + 12, 25 * Kz::BX + 12 }) S.Dampf.Add(C); S.Netz(); Pos = FVector(Kz::ZellOrt(17 * Kz::BX + 12), 0) + FVector(4.4, 0, 0); Blick = FRotator(-6, 180, 0); }, 3 }, { TEXT("92_ente"), [this] { Pos = AKzWelt::WagenO[0] + FVector(3.2, 5.6, 0); Blick = FRotator(-8, 232, 0); }, 2 },
+		{ TEXT("93_schiff"), [this, Stand] { Stand(3, .3, 20); S.Offen = 0; S.Wahl.Reset(); Welt->GoldSetze(FVector(96, 6, 1.5) * 100); Pos = FVector(124, 4, 0); Blick = FRotator(24, 178, 0); }, 8.5f }, { TEXT("94_nacht"), [this, Stand] { Stand(6, .5, 30); S.Offen = 0; S.Wahl.Reset(); Pos = FVector(126, 0, 0); Blick = FRotator(8, 180, 0); }, 6 }, { TEXT("95_nebel"), [this, Stand] { Stand(5, .5, 30); S.Offen = 0; S.Wahl.Reset(); Pos = FVector(126, 0, 0); Blick = FRotator(8, 180, 0); }, 7 },
+		{ TEXT("96_edel"), [this, Stand] { Stand(2, 0, 0); S.Offen = 0; S.Wahl.Reset(); const FKzKnolle& K = S.Knollen[2]; for (int32 N = 0; N < 80 && !S.Frei(K); ++N) S.Grabe(K.X, K.Y); for (int32 N = 0; N < 3; ++N) S.Grabe(K.X, K.Y); Pos = AKzWelt::MineO() + FVector(K.X + 2.6, K.Y, S.GartenZ(K.X + 2.6f, K.Y)); Blick = (AKzWelt::MineO() + FVector(K.X, K.Y, K.Z) - Pos - FVector(0, 0, 1.12)).Rotation(); }, 3 },
 		{ TEXT("67_last"), [this] { bool b; const FVector Zo = AKzWelt::SlotOrt(S.Gesetzt); auto& K = Welt->KH; K.G = FMath::RadiansToDegrees(FMath::Atan2(Zo.Y, Zo.X)); K.R = Zo.Size2D(); S.Wahl.Reset(); S.Offen = 0; K.Z = 3; for (int32 I = 0; I < 40 && !Welt->KH.bHaengt; ++I, K.Z += 1) Welt->KranGreif(S, b); K.Z = 55; K.Sk = 1; const FVector T = K.M.Pv * AKzWelt::W / 100; K.G = FMath::RadiansToDegrees(FMath::Atan2(T.Y, T.X)) + 9; K.R = T.Size2D() + 8; bKranLast = true; Blick = FRotator(-24, K.G + 150, 0); }, 1.5f },
 		{ TEXT("51_schmiede"), [this, Stand] { if (bKran) KranAn(false); Stand(0, 0, 0); S.Geld = FKzZahl(); S.Lager[4] = S.Lager[5] = FKzZahl(9); Pos = FVector(114, -12.4f, 0); Blick = FRotator(-5, 270, 0); }, 1.2f }, { TEXT("52_bank"), [this, Stand] { Stand(0, 0, 0); S.Lager[0] = FKzZahl(5); Pos = FVector(114, 12.6f, 0); Blick = FRotator(-8, 90, 0); }, 1.2f },
 		{ TEXT("53_bauen"), [this, Stand] { Stand(0, .01, 0); S.Geld = FKzZahl(5000); Pos = FVector(112, 0, 0); Blick = FRotator(-7, 180, 0); BauAn(0); }, 1.2f }, { TEXT("54_bandbau"), [this, Stand] { Stand(0, .01, 0); S.Geld = FKzZahl(90000); S.BaueM(Kz::WOfen, 21 * Kz::BX + 18); S.BaueM(Kz::WNiete, 15 * Kz::BX + 12); Pos = FVector(112, 6, 0); Blick = (FVector(Kz::ZellOrt(15 * Kz::BX + 12), .1) - Pos - FVector(0, 0, 1.12)).Rotation(); BauAn(4); BauA = 21 * Kz::BX + 18; }, 1.2f }, { TEXT("55_bohrer"), [this, Stand] { Stand(0, .2, 30); Pos = FVector(113, -24, 0); Blick = FRotator(8, 305, 0); }, 2 }, { TEXT("56_werke"), [this, Stand] { Stand(0, .2, 30, false, 0); bTafel = true; ++UIStand; }, 2 }, { TEXT("57_oben"), [this, Stand] { Stand(0, .2, 30); Pos = FVector(128, 0, 45); Blick = FRotator(-50, 180, 0); VZ = 30; }, .4f },

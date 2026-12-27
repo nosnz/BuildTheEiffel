@@ -1,0 +1,677 @@
+1| M
+2| B
+3| T
+4| Qa
+5| Qi
+6| Sx
+7| Sp
+8| Oc
+9| No
+10| Dc
+11| Ud
+12| Dd
+13| Td
+14| Qad
+15| Qid
+16| Sxd
+17| cm
+18| km
+19| light-years
+20| universes
+21|a very long time
+22|%lld s
+23|%lld min %lld s
+24|%lld h %lld min
+25| days
+26|Furnace
+27|Iron
+28|Smelt iron
+29|Turns ore and coal into iron.
+30|Rivet press
+31|Rivets
+32|Forge rivets
+33|Presses iron into rivets. Every section needs 140.
+34|Rolling mill
+35|Plates
+36|Hammer plates
+37|Rolls glowing iron into plates.
+38|Girder workshop
+39|Girders
+40|Build girders
+41|Turns iron into the backbone of the tower.
+42|Assembly
+43|Sections
+44|Assemble
+45|Uses 1 girder, 2 plates and 140 rivets.
+46|Ore delivery
+47|Ore
+48|Fetch ore
+49|Miners dig for you in the suburb and bring the ore in their 2CVs. Only fits on an ore ramp.
+50|Coal delivery
+51|Coal
+52|Fetch coal
+53|Miners dig for you in the suburb and bring the coal in their 2CVs. Only fits on a coal ramp.
+54|Steam 
+55|Electric 
+56|Turbo 
+57|Robot 
+58|Laser 
+59|Quantum 
+60|Gravity 
+61|Antimatter 
+62|Star 
+63|Galaxy 
+64|Cosmos %s %d
+65| kg
+66|Foundations
+67|The four feet
+68|The arches
+69|Pillars to the first floor
+70|First floor
+71|Pillars to the second floor
+72|Second floor
+73|Lower shaft
+74|Upper shaft
+75|Third floor and tip
+76|The Eiffel Tower
+77|Eiffel Tower No. %d
+78|Strength
+79|Every hand move does 30% more.
+80|Patent
+81|All machines work 40% faster.
+82|Building contract
+83|20% more francs for every section.
+84|Momentum
+85|Keep working without a break and you get another 25% faster.
+86|Gold digger
+87|Golden rivets appear 6% more often.
+88|Speed
+89|You work and run 7% faster.
+90|Conveyor belts
+91|Faster belts: each one carries eight times as much.
+92|Electric carts
+93|Move the supplies around. All stores get 60% bigger.
+94|Sorting gates
+95|Sort out the scrap. Rivets, plates and girders 25% faster, iron 10%.
+96|Crane operator
+97|Runs the crane for you. Every level makes assembly 30% faster.
+98|Air launcher
+99|Shoots parts to you. Your assembly by hand does 50% more.
+100|Drone nest
+101|Drones carry rivets up. Assembly 20% faster.
+102|Power generator
+103|Power for the whole site. Everything 15% faster.
+104|Stronger 2CV
+105|Better springs: the 2CV carries 40% more ore and coal.
+106|Stronger engine
+107|The 2CV drives faster and pulls away better.
+108|Trailer
+109|Hooks onto the back of the 2CV. Every level adds 60% more cargo.
+110|Paint shop
+111|Eight colours for the 2CV. Stand at the driver's door and switch with {R}.
+112|The belts run faster
+113|The first cart is rolling
+114|No more scrap
+115|The crane now runs by itself
+116|The launcher is loaded
+117|The drones take off
+118|The power is on
+119|More room in the back
+120|The 2CV purrs
+121|The trailer is hitched
+122|Switch the colour with {R} at the driver's door
+123|Overtime
+124|Night shift
+125|Top machine
+126|Calluses
+127|Tips
+128|Bulk discount
+129|Golden touch
+130|Time jump
+131|All machines work 25% faster
+132|All machines work 50% faster
+133| works twice as fast
+134|Your hand moves do half as much again
+135|25% more francs per section
+136|Upgrades cost 15% less
+137|Golden rivets are 30% stronger
+138|Instant pay for 5 minutes of building
+139|Rivet hammer
+140|Part of your kit and can do everything.
+141|Sledgehammer
+142|Twice as much ore, coal, iron and plates.
+143|Rivet tongs
+144|Two and a half times as many rivets.
+145|Spanner
+146|Twice as many girders and double assembly.
+147|Air hammer
+148|Half as much again of everything, and faster strokes.
+149|Cutting torch
+150|Three times as much ore, coal, iron, plates and girders.
+151|Golden rivet hammer
+152|Three times as much of everything, and faster strokes.
+153|World fame
+154|All machines three times as fast, for good.
+155|Patron
+156|Twice as many francs, for good.
+157|Head start
+158|Every restart begins one tower further.
+159|Foreman
+160|Buys machine levels and upgrades by itself.
+161|Card sense
+162|One more card to choose from.
+163|Magnet
+164|Golden rivets collect themselves.
+165|Night watchman
+166|10% more output while you are away, for 4 more hours.
+167|Day of the long evening sun
+168|Cool morning mist
+169|The night shift site
+170|Rosy dawn
+171|Golden autumn
+172|Onlookers pay: 30% more francs for this tower.
+173|The machines stay cool and run 25% faster.
+174|Gold stands out in the dark: it comes twice as often.
+175|Well rested: your hand moves do half as much again.
+176|Everything runs smoothly: 15% faster.
+177|New: steam engine
+178|Place it between your machines in build mode. Everything nearby runs half as fast again.
+179|New: gems
+180|Some lumps in the mine now sparkle. Chip them away completely to earn francs.
+181|New: the airship
+182|It drops crates by parachute. Run over and open them.
+183|Ant
+184|Dice
+185|Coin
+186|Match
+187|Cup
+188|Bottle
+189|Cat
+190|Chair
+191|Human
+192|Car
+193|House
+194|Tree
+195|Wind turbine
+196|Eiffel Tower
+197|Burj Khalifa
+198|Zugspitze
+199|Mount Everest
+200|Big city
+201|Hurricane
+202|Moon
+203|Earth
+204|Saturn
+205|Sun
+206|Rigel
+207|Betelgeuse
+208|Solar system
+209|Heliosphere
+210|Light-year
+211|Orion Nebula
+212|Globular cluster
+213|Dwarf galaxy
+214|Milky Way
+215|Andromeda
+216|Galaxy cluster
+217|Cosmic web
+218|Observable universe
+219|Foam of universes
+220|Multiverse
+221|Giant marble
+222|A giant's trouser pocket
+223|A turtle's dream
+224|Big drawer
+225|Everything, plus one
+226|Another universe
+227|A great deal of nothing
+228|Box for infinities
+229| No. %d
+230|In the crate: 
+231| francs and a 20-second gold rush
+232|Gold rush! All machines times 
+233| for 25 seconds
+234|Golden hands! Hand moves times 
+235| for 15 seconds
+236|A patron pays 
+237| francs
+238|Parts
+239|Tower
+240|Machines
+241|Medals
+242|Steam
+243|Crane
+244|Garden
+245|Conveyor belt
+246|Splitter
+247|Move
+248|Demolish
+249|Steam engine
+250|Connects machines. Click the start, then the target, and the belt finds its own way.
+251|Splits one belt into several.
+252|Click a machine, then its new place.
+253|You get everything back that you paid.
+254|All machines within 6 metres run 50% faster. Two of them add up.
+255|Belts from the furnace
+256|Belts to the assembly area
+257|Belts from the ramps
+258|Saved
+259|Saving failed
+260|Overall
+261|Effects
+262|Music
+263|Connected
+264|Loading the building site ...
+265|New tool: 
+266|New equipment: 
+267|Quit Build the Eiffel?
+268|Quit
+269|Welcome back!
+270|In %s, %s sections were assembled.
+271|Would you like a tutorial?\n\nIt takes you once around the whole loop: from the mine to the forge and workbench and up to the crane. After that the waypoints disappear. Without the tutorial there are none.
+272|With tutorial
+273|Without tutorial
+274|That was the whole loop!
+275|Mine, forge, workbench, assembly and crane. From now on you build without waypoints.
+276|Here
+277|Big part
+278|Crane cabin
+279|Crane lift
+280|Assembly area
+281|Workbench
+282|Field forge
+283|Tutorial %d of 9:  %s
+284|Drive back along the road to the building site.
+285|The 2CV is full. Get in with {E} and drive back.
+286|Park next to the garden and get out with {E}.
+287|Your basket is full. Load it into the back of the 2CV.
+288|Hold {E}: shovel the earth away and chip out ore and coal.
+289|Lift the big part, swing it to the glowing spot and set it down with {E}.
+290|Move the hook over the big part and attach it with {E}.
+291|Walk along the railing to the cabin and sit down at the controls with {E}.
+292|Park the 2CV on the building site and get out with {E}.
+293|Hold {E} at the back of the 2CV to unload it.
+294|A big part is ready. Take the lift up the crane.
+295|Drive onto the road with {WASD}, it leads to the mine.
+296|You need ore and coal. Get into the 2CV with {E}.
+297|Smelt iron in the field forge by holding {E}.
+298|All there! Fit the section at the assembly area.
+299|Forge rivets at the workbench.
+300|Hammer plates at the workbench.
+301|Build a girder at the workbench.
+302|New technology: 
+303|More than twice the output
+304|%s, level %d
+305|Milestone: more than twice the output
+306| now runs by itself
+307|That is up to the host
+308|Only the host can open the world's fair.
+309|Open the world's fair?\n\nYou start again with the first Eiffel Tower and get %s medals. Medals, permanent upgrades, album and record stay.
+310|Open
+311|The world's fair is open!
+312| medals for permanent upgrades
+313|%d m deep    
+314|The winch pulls you up
+315|[{F}]  pull the basket into the 2CV
+316|[{F}]  ride the winch to the top
+317|The tower is finished! {ENTER} key: start the next one, ten times as big.
+318|The tower is open! The next one starts in %d s or with the {ENTER} key.
+319|Opening ceremony! Run to the tower and cut the red ribbon, %d s left.
+320|A golden rivet! Run over and grab it.
+321|Enough francs for your first machine: press {B} and place a rivet press.
+322|Every section earns francs. Save up for your first machine, the rivet press.
+323|Carry goods to the machine with {E} and take them out again. New machines and belts come with every section.
+324|New: conveyor belts! Press {B}, choose the belt, click the machine first and then the target.
+325|You can now order deliveries. Place them on the ramps at the entrance and ore and coal come by themselves.
+326|The first floor stands. The yellow lift at the right leg of the tower takes you up.
+327|The store is full
+328|Ore and coal are missing
+329|No iron
+330|Parts are missing
+331|Section
+332| is complete!
+333|The guests are coming. Run to the tower and cut the red ribbon.
+334|The Eiffel Tower stands!
+335|330 metres were only the beginning. The next one will be ten times as big.
+336|The next one will be ten times as big.
+337|Finished: 
+338|Choose a card
+339|collected by the magnet
+340|Taller than: 
+341|New in the album, all machines 1% faster
+342|Film/f%05d.png
+343|Bilder
+344|.png
+345|Save
+346|Guest
+347|arrived
+348|has worked
+349|End
+350|The tower is open!
+351| francs from the guests
+352|The blueprint is complete
+353|Now you can build freely.
+354|No room for the blueprint
+355|Something is already there. Build on by hand or tear it down.
+356| is still locked
+357|Assemble more sections first.
+358|You need %s francs for that.
+359| is in place
+360|placed from the blueprint
+361|Click the target
+362|Comes with the second tower
+363|Unlocks at %d assembled sections
+364|Look at the ground of the building site
+365|Only fits on a free ramp
+366|No room here
+367|Not enough francs
+368|Click the start, best a machine
+369|No belt can start here
+370|There is no way to get there
+371|No splitter fits here
+372|Click to pick up the machine
+373|Look at a machine
+374|Click to put it down here
+375|helps %d machines
+376|helps no machine here
+377|Click to demolish, you get everything back
+378|Look at a machine or a belt
+379|%s francs
+380|Demolish: look at a machine or a belt
+381|Demolish %s: %d %%
+382| has opened the crate
+383| has caught the golden rivet
+384|[{E}]  cut the red ribbon
+385|[{E}]  lift up: %s
+386|Tip
+387|2nd floor
+388|1st floor
+389|[{E}]  lift down
+390|The lift runs as soon as the first floor stands
+391| is fully trained
+392|[{E}]  train %s, level %d: %s francs
+393|  ·  missing: 
+394|  ·  Belt too slow, upgrade it under Gear
+395|  ·  Output full
+396|\n[{E}]  take
+397|\n[{E}]  fill and take
+398|[{E}]  hold: %s
+399|Rivets, plates or girders are missing
+400|Ore or coal is missing
+401|Iron from the field forge is missing
+402|The guests pay 
+403|[{F}]  lift down
+404|[{R}]  workpiece: %s
+405|automatic
+406|[{F}]  %s: %s francs
+407|upgrade to level %d
+408|hire an assembly crew
+409|Basket pulled up
+410| are now in the 2CV.
+411|You can't go any deeper here
+412|Your basket is full, off to the 2CV
+413| coal
+414| ore
+415|A gem!
+416| francs from the jeweller
+417|Park the 2CV on the building site first
+418|The 2CV is full
+419|Your basket is empty
+420|The store is full
+421|The 2CV is empty
+422|Loaded: 
+423|Unloaded: 
+424|New ground, new luck
+425|The suburb
+426|Park next to the garden with the shed, then get out and dig.
+427|Your garden in the suburb
+428|The garden has been filled up again, with fresh ore underneath.
+429|Dig the earth away and chip out ore and coal.
+430|0 kg
+431|[{E}]  hold: shovel earth
+432|%d strokes left in it
+433|[{E}]  hold: chip coal
+434|[{E}]  hold: chip ore
+435|Your basket is full. Carry it to the back of the 2CV.
+436| of 
+437|[{E}]  get into the 2CV
+438|Cargo: %s ore, %s coal
+439|[{E}]  load the basket
+440|[{E}]  hold: unload the 2CV
+441|The cargo bed is empty
+442|To the building site
+443|Park here
+444|To the mine
+445|Onto the road
+446|Park on the building site
+447|Unload the 2CV
+448|Get into the 2CV
+449|Get in
+450|Load the basket
+451|Coal here, dig
+452|Ore here, dig
+453|Left stick  drive and steer   LT  brake   View  camera
+454|{W} and {S}  drive and reverse   {A} and {D}  steer   {LEER}  brake   {V}  camera   Left click  horn
+455|[{F}]  get out
+456|At the end of the road you return to the building site
+457|Park on the building site
+458|Drive onto the road, then straight on to the mine
+459|To the cabin: around the mast and through the red door
+460|The lift takes you back down
+461|[{E}]  sit down at the controls
+462|[{E}]  take the lift down
+463|Crane gallery
+464|Out %d m    Hook %d m    Turn %d
+465|Perfect landing!
+466|It fits!
+467|+%s francs for fitting it
+468|The crane operator takes over when you leave
+469|Big parts ready: %d
+470|[{E}]  take the lift up to the crane cabin
+471|Left stick  swing and move the trolley   A  raise   LT  lower   View  camera   X  stand up
+472|{A} and {D}  swing   {W} and {S}  move the trolley   {LEER}  raise   {UM}  lower   {V}  camera   hold {E}  stand up
+473|No big part ready. Assemble more first.
+474|[{E}]  set down: perfect landing!
+475|[{E}]  set down
+476|[{E}]  attach the big part
+477|To the glowing spot: 
+478|To the big part: 
+479|%d m to go
+480|higher
+481|lower
+482|Can't connect. Is the host's game running and is the address right?
+483|The connection to the host is gone. The save is safe with them.
+484|Can't connect.
+485|Your building site is open
+486|Friends on the same network can see it under “Multiplayer”.
+487|Opening it didn't work
+488|Port 7777 may already be in use.
+489|That is not a valid address.
+490|Connecting to 
+491|Worker
+492| has joined the site
+493|A player has left
+494|Welcome to the building site!
+495|You share stores, francs and tower.
+496|Basket: %s ore, %s coal  (room %s)
+497|2CV: %s ore, %s coal  (room %s)
+498|By 2CV to the suburb
+499|Back to the building site
+500|of 
+501| sections
+502|Stage finished in about %s
+503|The site is crowded: more assembly hardly helps here.
+504|Left stick  walk, press to run\nRight stick  look around\nRT  work\nX  upgrade\nA  jump\nLB and RB  tool\nB  build machines\nY  board\nStart  pause
+505|B  build\nY  board\nStart  pause
+506|{WASD}  walk\n{UM}  run\n{LEER}  jump\n1 to 7  tool\n{B}  build machines\n{V}  change view\n{TAB}  board\nEsc  pause
+507|{B}  build\n{TAB}  board\nEsc  pause
+508|Menu
+509| francs per section
+510|Factory
+511|Gear
+512|Tools
+513|Upgrades
+514|Fair
+515|Album
+516| per s
+517| per move
+518|Girder shop
+519|from tower 2
+520|from %d sections
+521| fr.
+522|%d fr. per tile
+523|%d fr.
+524|free
+525|     %s  from blueprint: %s, %s francs
+526|D-pad right
+527|RT  build     LB and RB  choose     hold X  demolish     B  back
+528|Left click  build     Mouse wheel  choose     hold {X}  demolish     Right click  back
+529|Gold rush: machines times %s, %d s left
+530|Golden hands, %d s left
+531|Machines, rare
+532|One machine
+533|Handwork
+534|Francs
+535|Prices
+536|Gold
+537|Instant
+538|D-pad %s  ·  %s
+539|left
+540|up
+541|right
+542|down
+543|Key %d  ·  %s
+544|Stage finished! Take a card with the D-pad
+545|Choose a card: key 1, 2 or 3 (%d open)
+546|Stage finished! Take a card with key 1, 2 or 3
+547|Upgrade in steps of
+548|Max
+549|Blueprint: the spot is taken
+550|Blueprint, next: 
+551|  ·  still locked
+552|Places a model factory piece by piece. Press {B} to build freely.
+553|new
+554|%d placed, up to level %d
+555|Level %d
+556| iron
+557|still locked
+558| francs, place it
+559| for %d
+560|Belt too slow
+561|Bottleneck
+562|waiting for material
+563|Output full
+564|This always upgrades the weakest machine of a kind. Every 10 levels the output more than doubles. The tower only grows as fast as the slowest kind.
+565| of %d
+566|Fully upgraded
+567|Your cards
+568|In your hand
+569|Key %d takes it in hand
+570|Switch tools with keys 1 to 7 or the mouse wheel. Tools you bought stay even after a world's fair.
+571|World's fair
+572|Start again with the first Eiffel Tower and take medals with you. They buy upgrades that stay for good. The more towers stand, the more medals.
+573|%s medals
+574|Open for %s medals
+575|From %d finished towers (%d standing)
+576|owned
+577| medals
+578|Give the foreman a break
+579|Send the foreman back to work
+580|Your tallest tower already rises above %d things. Each one makes all machines 1 %% faster.
+581|Not reached yet
+582|Time played
+583|Towers finished in total
+584|Hand moves
+585|Golden rivets
+586|World's fairs
+587|Build the
+588|Eiffel
+589|Build the Eiffel Tower. And then the next one.
+590|Continue
+591|Saves
+592|Play
+593|Multiplayer
+594|Settings
+595|How to build
+596|Site %d
+597|%s, record %s, time played %s
+598|This save is damaged.
+599|Still empty
+600|Delete
+601|Delete site %d?\n\nThe save will be gone and can't be recovered.
+602|Start over
+603|Back
+604|Which site do you want to open?
+605|On
+606|Off
+607|Graphics
+608|Display
+609|Full screen
+610|Borderless
+611|Window
+612|Resolution
+613|Quality
+614|Low
+615|Medium
+616|High
+617|Very high
+618|Maximum
+619|Custom
+620|Frames per second
+621|up to %d
+622|Unlimited
+623|VSync
+624|Interface size
+625|Sound
+626|Mute in background
+627|Game
+628|Autosave
+629|every %d s
+630|Look speed
+631|Field of view
+632|%d degrees
+633|Camera shake
+634|Large numbers
+635|1.50 B
+636|Build the tower together: up to eight people, one store, one till.
+637|Your name
+638|Open your site to friends
+639|Choose a site
+640|Open sites on your network
+641|%s: %s, %d of 8 people
+642|Searching. No open site yet.
+643|Join by address
+644|The host's address, for example 192.168.0.20
+645|Join
+646|Over the internet the host has to open UDP port 7777 in the router, or you both use the same VPN.
+647|You are a guest. The site keeps running and is saved by the host.
+648|The site is open and keeps running. Your address on the network: 
+649|The site is at a standstill. Your progress is saved.
+650|Open to friends
+651|End tutorial
+652|To the main screen
+653|Quit game
+654|Pause
+655|By hand
+656|You start with nothing. Get into the 2CV, drive along the road to the suburb and park next to the garden, shovel the earth away, chip out ore and coal, load everything up and bring it to the building site. Then smelt iron in the field forge and make rivets, plates and girders at the workbench. {R} switches the workpiece there. {WASD} walks, {E} or the left mouse button works, {UM} runs, {V} changes the view.
+657|A section needs 140 rivets, 2 plates and 1 girder. The real Eiffel Tower has 18,038 of them, about 7,300 tonnes of iron in all. You fit them at the assembly area under the arch.
+658|Your own factory
+659|With {B} you place machines wherever you like: furnace, rivet press, rolling mill and girder workshop. Conveyor belts connect them: click the machine first, then the target. Splitters share one belt between several. Moving and demolishing cost nothing. Later you order deliveries that arrive on the ramps at the entrance. {P} builds the next piece of a model factory.
+660|Upgrading
+661|{F} at a machine raises its level. Stand in front of a machine to see what it is missing. Without a belt you fill and empty it by hand with {E}.
+662|Cards and golden rivets
+663|Every finished stage gives you a card. When a golden rivet appears, run into it or aim at it and click.
+664|Controller
+665|Left stick walks, right stick looks. RT works, X upgrades, B places machines, A jumps, Y opens the board, LB and RB switch tools, Start pauses. In menus use the D-pad and A.
+666|Gear and crane
+667|Under {TAB} you buy faster belts, carts, sorters, a launcher, drones and power. The big parts are built on the ground. At the foot of the crane a lift takes you up to the cabin, where you run the crane yourself: attach, lift, set down at the glowing spot. If it fits exactly, you get double pay. A crane operator can take over if you like.
+668|Strength and speed
+669|The weight bench makes you stronger, the treadmill faster. Both stand next to the entrance of the site.
+670|The rivet hammer is yours from the start. Under {TAB} you buy better tools and switch them with the number keys or the mouse wheel.
+671|Building together
+672|Under Multiplayer you open your site to up to seven friends or join one.
+673|Paris
+674|You can explore the Champ de Mars, the streets, the Pont d’Iéna and the Trocadéro. The yellow lift takes you to the finished floors of the tower.
+675|No end
+676|Once the tower stands, the next one is ten times as tall. From four towers on you can open a world's fair and start again with permanent upgrades.
+677|Map data: © OpenStreetMap contributors, Open Database License (openstreetmap.org/copyright)
