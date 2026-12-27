@@ -100,7 +100,7 @@ struct FKzStand
 	FKzZahl Griff(int32 I) const;    // ein Handgriff
 	FKzZahl Platz() const;           // Lagergroesse
 	FKzZahl Arbeite(int32 I, FKzZahl X);
-	FKzZahl Handgriff(int32 I, int32 Z = 0) { ++Griffe; Schwung = FMath::Min(1.0, Schwung + .03); return Arbeite(I, Griff(I) * Kz::Zeug[Z].F[I < 5 ? I : 0]); }
+	FKzZahl Handgriff(int32 I, int32 Z = 0) { ++Griffe; Schwung = FMath::Min(1.0, Schwung + .03); return Arbeite(I, Griff(I) * (Kz::Zeug[Z].F[I < 5 ? I : 0] * 1.6 * HandF())); }
 	bool KaufeZeug(int32 I) { if (I < 0 || I >= Kz::ZeugZahl || (Zeug & (1 << I)) || !(Geld >= FKzZahl(Kz::Zeug[I].Preis))) return false; Geld = Geld - FKzZahl(Kz::Zeug[I].Preis); Zeug |= 1 << I; return true; }
 	int32 Vorschlag() const;         // sinnvollster Handgriff: 0 schmelzen, 1-3 Werkbank, 4 montieren, 5 Erz, 6 Kohle
 	bool Geht(int32 I) const;
@@ -111,6 +111,7 @@ struct FKzStand
 	bool KaufeVerb(int32 V);
 	FKzZahl GerPreis(int32 G) const;
 	bool KaufeGeraet(int32 G);
+	double HandTempo() const { return FMath::Min(1.6, Tempo()); } double HandF() const { return Tempo() / HandTempo(); }
 	double Tempo() const { return 1 + .07 * Up[Kz::VTempo]; } // Handgriffe und Beine
 	int32 Pruefe();                  // Bits: 1 = Abschnitt fertig, 2 = Turm fertig
 	void Mischen();

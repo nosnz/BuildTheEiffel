@@ -386,6 +386,42 @@ for g,b in bruecken: o+=struct.pack('<ii',len(g),int(b*10))+b''.join(dm(p) for p
 o+=struct.pack('<iii',GN,GS,G0)+b''.join(struct.pack('<%dh'%GN,*[int(z*100+.5) for z in zeile]) for zeile in GH)
 os.makedirs('D:/BuildTheEiffel/Content/Karte',exist_ok=True); open('D:/BuildTheEiffel/Content/Karte/paris.bin','wb').write(o)
 print('KARTE Baeume',len(baum),'Fern',len(fern),'Lampen',len(lampe),'Baenke',len(bank),'Kanten',len(fest),'Autos',[len(r) for r in auto][:5],'Fuss',len(fuss),'Boot',boot[0],boot[-1],len(o))
+# Leben auf den Gehwegen (1.8): Kiosk, Litfasssaeule, Cafe, Kuebel, Marktstand, Raeder, Muelltonnen. Eigene Zufallszahlen, damit der Rest gleich bleibt
+Q=random.Random(18); STR=strassen; strassen=[x for x in STR if any(math.hypot(*p)<900 for p in x[0])]; Zd=defaultdict(list); Zf=defaultdict(list)
+for l,r in((baum,1.1),(lampe,.5),(bank,1.0),(busch,.6)):
+    for p in l: Zd[int(p[0]//10),int(p[1]//10)].append((p[0],p[1],r))
+for a,b in fest:
+    n=max(1,int(math.dist(a,b)/4))
+    for i in range(n+1): q=(a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n); Zf[int(q[0]//10),int(q[1]//10)].append((a,b))
+def rand_ab(p):
+    m=99
+    for i in(-1,0,1):
+        for j in(-1,0,1):
+            for a,b in Zf[int(p[0]//10)+i,int(p[1]//10)+j]:
+                dx,dy=b[0]-a[0],b[1]-a[1]; s=max(0,min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/max(dx*dx+dy*dy,1e-6))); m=min(m,math.hypot(a[0]+dx*s-p[0],a[1]+dy*s-p[1]))
+    return m
+def leer(p,r): return all(math.hypot(x-p[0],y-p[1])>r+q for i in(-1,0,1) for j in(-1,0,1) for x,y,q in Zd[int(p[0]//10)+i,int(p[1]//10)+j])
+GRO={0:1.55,1:.8,2:2.9,3:.8,4:1.6,5:1.1,6:.6}; leben=[]
+def setze(n,p,w): leben.append((n,p[0],p[1],w)); Zd[int(p[0]//10),int(p[1]//10)].append((p[0],p[1],GRO[n]))
+for g,b,h in strassen:
+    rest_=0
+    for i in range(len(g)-1):
+        L=math.dist(g[i],g[i+1]); d=((g[i+1][0]-g[i][0])/L,(g[i+1][1]-g[i][1])/L); s=rest_
+        while s<L:
+            for se in(-1,1):
+                n=Q.choices((0,1,2,3,4,5,6),(5,8,26,24,5,16,16))[0]; ab=b/2+GRO[n]*(.62 if n in(2,4) else 1)+.55; p=(g[i][0]+d[0]*s-d[1]*se*ab,g[i][1]+d[1]*s+d[0]*se*ab); w=math.degrees(math.atan2(-d[0]*se,d[1]*se))
+                if math.hypot(*p)>850 or (-75<p[0]<175 and abs(p[1])<85) or (-335<p[0]<-150) or not frei(p) or strasse(p,GRO[n]*(.6 if n in(2,4) else .9)) or not leer(p,GRO[n]): continue
+                e=rand_ab(p)
+                if e<GRO[n]*(.55 if n==2 else .9)+.15 or (n==2 and e>6): continue
+                if n==2 and any(strasse((p[0]+d[0]*t,p[1]+d[1]*t),.7) or rand_ab((p[0]+d[0]*t,p[1]+d[1]*t))<.9 for t in(-2.6,2.6)): continue
+                setze(n,p,w)
+            s+=Q.uniform(7,15)
+        rest_=s-L
+for i,p in enumerate(bank):
+    q=(p[0],p[1]+1.7)
+    if i%3==0 and leer(q,.4) and frei(q) and not strasse(q,.4): setze(6,q,90 if p[1]>0 else -90)
+open('D:/BuildTheEiffel/Content/Karte/leben.bin','wb').write(struct.pack('<i',len(leben))+b''.join(struct.pack('<hhhh',n,round(x*10),round(-y*10),round(-w*10)%3600) for n,x,y,w in leben)); strassen=STR
+print('KARTE Leben',len(leben),[sum(1 for l in leben if l[0]==k) for k in range(7)])
 # ferne Dachlandschaft
 F=N()
 for i in range(3):

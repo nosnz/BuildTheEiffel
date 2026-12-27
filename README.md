@@ -9,6 +9,7 @@ Ein Incremental Game in Unreal Engine 5.9: Bau den Eiffelturm, Schraube für Sch
 | | |
 | --- | --- |
 | ![Galerie](Bilder/77_galerie.jpg) | ![Turm auf den Sockeln](Bilder/81_sockel.jpg) |
+| ![Vorort mit der Mine](Bilder/61_vorort.jpg) | ![Baustelle](Bilder/13_lager.jpg) |
 | ![Eröffnungsfeier](Bilder/89_feier.jpg) | ![Ente mit Anhänger](Bilder/92_ente.jpg) |
 
 ## Spielen
@@ -47,3 +48,5 @@ Gebraucht werden Unreal Engine 5.9, Visual Studio mit C++, Blender und Python mi
 ## Hinweise
 
 Kartendaten © [OpenStreetMap](https://www.openstreetmap.org/copyright)-Mitwirkende, verfügbar unter der ODbL. Die abgeleiteten Kartendaten liegen in `Content/Karte` und `Modelle/osm`.
+
+Oberflächen, Himmel und Blätter stammen von [Poly Haven](https://polyhaven.com) und [ambientCG](https://ambientcg.com) (beide CC0). `Modelle/netz_skripte` lädt sie, `Modelle/packen.py` und `Modelle/zweige.py` machen Spieltexturen daraus. Die Schrift ist [Barlow](https://github.com/jpt/barlow) unter der SIL Open Font License, der Lizenztext liegt in `Content/Schrift`.

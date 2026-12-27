@@ -101,13 +101,13 @@ FString KartenText(int32 K, int32 A)
 	case KLohn: return TEXT("25 % mehr Francs pro Bauteil"); case KRabatt: return TEXT("Ausbau kostet 15 % weniger"); case KGold: return TEXT("Goldene Nieten wirken 30 % stärker"); default: return TEXT("Sofort der Lohn von 5 Minuten Bauzeit"); }
 }
 const FZeug Zeug[ZeugZahl] = {
-	{ TEXT("Niethammer"), TEXT("Gehört zur Ausrüstung und kann alles."), 0, { 1, 1, 1, 1, 1 }, .5f },
-	{ TEXT("Vorschlaghammer"), TEXT("Doppelt so viel Erz, Kohle, Eisen und Platten."), 150, { 2, 1, 2, 1, 1 }, .5f },
-	{ TEXT("Nietzange"), TEXT("Zweieinhalbmal so viele Nieten."), 600, { 1, 2.5, 1, 1, 1 }, .5f },
-	{ TEXT("Schraubenschlüssel"), TEXT("Doppelt so viele Träger und doppelte Montage."), 3000, { 1, 1, 1, 2, 2 }, .5f },
-	{ TEXT("Drucklufthammer"), TEXT("Alles halb so viel mehr und schneller im Takt."), 60000, { 1.5, 1.5, 1.5, 1.5, 1.5 }, .36f },
-	{ TEXT("Schneidbrenner"), TEXT("Dreimal so viel Erz, Kohle, Eisen, Platten und Träger."), 2e6, { 3, 1, 3, 3, 1 }, .5f },
-	{ TEXT("Goldener Niethammer"), TEXT("Alles dreimal so viel und schneller im Takt."), 5e9, { 3, 3, 3, 3, 3 }, .36f } };
+	{ TEXT("Niethammer"), TEXT("Gehört zur Ausrüstung und kann alles."), 0, { 1, 1, 1, 1, 1 }, .8f },
+	{ TEXT("Vorschlaghammer"), TEXT("Doppelt so viel Erz, Kohle, Eisen und Platten."), 150, { 2, 1, 2, 1, 1 }, .8f },
+	{ TEXT("Nietzange"), TEXT("Zweieinhalbmal so viele Nieten."), 600, { 1, 2.5, 1, 1, 1 }, .8f },
+	{ TEXT("Schraubenschlüssel"), TEXT("Doppelt so viele Träger und doppelte Montage."), 3000, { 1, 1, 1, 2, 2 }, .8f },
+	{ TEXT("Drucklufthammer"), TEXT("Alles halb so viel mehr und schneller im Takt."), 60000, { 1.5, 1.5, 1.5, 1.5, 1.5 }, .58f },
+	{ TEXT("Schneidbrenner"), TEXT("Dreimal so viel Erz, Kohle, Eisen, Platten und Träger."), 2e6, { 3, 1, 3, 3, 1 }, .8f },
+	{ TEXT("Goldener Niethammer"), TEXT("Alles dreimal so viel und schneller im Takt."), 5e9, { 3, 3, 3, 3, 3 }, .58f } };
 const FVerb Baum[BaumZahl] = {
 	{ TEXT("Weltruhm"), TEXT("Alle Werke dauerhaft dreimal so schnell."), 2, 1.5, 0 }, { TEXT("Gönner"), TEXT("Dauerhaft doppelt so viele Francs."), 3, 1.6, 0 }, { TEXT("Vorsprung"), TEXT("Jeder Neustart beginnt einen Turm weiter."), 4, 2.2, 0 },
 	{ TEXT("Vorarbeiter"), TEXT("Baut Werke und Verbesserungen von allein aus."), 4, 1, 1 }, { TEXT("Kartenspürsinn"), TEXT("Eine Karte mehr zur Auswahl."), 6, 3, 2 }, { TEXT("Magnet"), TEXT("Goldene Nieten sammeln sich selbst ein."), 10, 1, 1 },

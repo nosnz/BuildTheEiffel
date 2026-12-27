@@ -41,7 +41,7 @@ FKzZahl FKzStand::KorbMax() const { FKzStand* T = const_cast<FKzStand*>(this); c
 FKzZahl FKzStand::AutoMax() const { return KorbMax() * (Nutzlast / .15 * FMath::Pow(1.4, (double)Ger[GAuto]) * (1 + .6 * Ger[GHaenger])); }
 FKzZahl FKzStand::Hacke(int32 I, FKzZahl Rest)
 {
-	if (!Knollen.IsValidIndex(I) || !Frei(Knollen[I]) || Rest.M <= 0) return FKzZahl(); ++Griffe; Schwung = FMath::Min(1.0, Schwung + .03); --Knollen[I].N; ++GNr; if (!Knollen[I].N && Edel(I)) { EdelFund = (Rate(Engpass()) * 45 + Griff(WMontage) * 60) * Lohn(); Geld = Geld + EdelFund; } return Kl(HackKraft() * (1 + 2 * FMath::Clamp(Knollen[I].Z0 / -500., 0., 1.)), Rest); /* ganz unten ist das Erz dreimal so reich */
+	if (!Knollen.IsValidIndex(I) || !Frei(Knollen[I]) || Rest.M <= 0) return FKzZahl(); ++Griffe; Schwung = FMath::Min(1.0, Schwung + .03); --Knollen[I].N; ++GNr; if (!Knollen[I].N && Edel(I)) { EdelFund = (Rate(Engpass()) * 45 + Griff(WMontage) * 60) * Lohn(); Geld = Geld + EdelFund; } return Kl(HackKraft() * HandF() * (1 + 2 * FMath::Clamp(Knollen[I].Z0 / -500., 0., 1.)), Rest); /* ganz unten ist das Erz dreimal so reich */
 }
 FKzZahl FKzStand::Lade(FKzZahl* Korb) // Korb in die Ente an der Mine
 {

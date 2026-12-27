@@ -11,3 +11,6 @@ Modelle/__pycache__/
 *.log
 *.blend1
 Modelle/ton/
+Modelle/netz/
+Modelle/texturen/*.png
+Online.txt

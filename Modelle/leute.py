@@ -1,6 +1,7 @@
 # Franzoesische Bauarbeiter um 1887: Beret, Schnurrbart, Weste, rote Leibbinde, Halstuch. Meter, Blick nach +X
 q=open('D:/BuildTheEiffel/Modelle/modelle.py',encoding='utf8').read(); exec(q[:q.index('# ---------------------------------------------------------------- Block')])
 HA,HEMD,WESTE,HOSE,BINDE,STIEFEL,BART,BERET=[hx(x) for x in 'EDB48E F7F4EC 3B3F4C 41608C B8322B 4A3324 4A2E1C 232A3D'.split()]
+LEDER,LEDERD=hx('BE8D55'),hx('A87A48')
 def tuch(m): # weiss, wird je Spieler gefaerbt
     m.ring((0,0,1.335),.135,.055,WEISS,flach=.8,seg=24); m.ball((.15,.0,1.30),.05,WEISS,(.8,1,.8),2)
     for s in(1,-1): m.ball((.165,s*.045,1.215),.05,WEISS,(.45,.6,1.7),2,rot=(s*.35,0,0))
@@ -17,7 +18,7 @@ def rumpf(m):
     m.ball((-.05,0,1.57),.165,BART,(.85,1.02,.85),2)
     m.ball((-.015,.035,1.675),.225,BERET,(1,1.06,.36),3,rot=(.16,0,0)); m.ring((0,0,1.625),.158,.018,BERET,seg=24); m.zyl((-.01,.03,1.765),.011,.05,BERET,seg=6,bev=0)
 def hand(m,c,s=1,g=1): # runder Knubbel ohne Finger
-    x,y,z=c; m.ball((x,y,z-.012*g),.074*g,HA,(1,.92,1.12),3)
+    x,y,z=c; m.ball((x,y,z-.012*g),.074*g,LEDER,(1,.92,1.12),3); m.zyl((x,y,z+.055*g),.055*g,.05*g,LEDER,r2=.066*g,seg=16,bev=.004)
 def arm(m,s=1):
     m.ball((0,0,-.01),.085,HEMD,(1,.95,1.05),2); m.stab((0,0,0),(0,0,-.25),.066,HEMD,14); m.ring((0,0,-.27),.052,.030,HEMD,seg=16); m.stab((0,0,-.26),(0,0,-.43),.045,HA,12); hand(m,(0,0,-.49),s)
 def bein(m):
@@ -60,10 +61,26 @@ for s_ in(1,-1):
     g=M(); arm(g,s_); karm(g); g.bm.transform(lage((0,s_*.345,.72),(0,-1.35-(.45 if s_>0 else 0),0))); me=bpy.data.meshes.new('t'); g.bm.to_mesh(me); m.bm.from_mesh(me)
     g=M(); bein(g); kbein(g); g.bm.transform(lage((0,s_*.135,.425),(0,s_*.1,0))); me=bpy.data.meshes.new('t'); g.bm.to_mesh(me); m.bm.from_mesh(me)
 fertig('SM_F_Ganz',m)
+# Gast und Passant: Mantel (wird je Person gefaerbt), Hose, Kopf, Haare, Hut. Groesste Ausdehnung 1
+def gast(m):
+    MA,HO,SCH=WEISS,hx('4A4B52'),hx('2E2622')
+    for s in(1,-1):
+        m.stab((0,s*.085,.10),(0,s*.095,.78),.075,HO,12); m.ball((.045,s*.085,.055),.075,SCH,(1.5,.85,.62),2)
+        m.stab((0,s*.215,1.22),(.03,s*.275,.86),.055,MA,12); m.ball((0,s*.205,1.23),.075,MA,sub=2); m.ball((.035,s*.28,.80),.055,HA,(1,.8,1.15),2)
+    m.dreh([(.0,.62),(.235,.62),(.225,.80),(.190,.98),(.205,1.14),(.195,1.25),(.13,1.33),(.0,1.35)],MA,24); m.ring((0,0,1.325),.085,.030,hx('D9CFBB'),seg=20); m.ring((0,0,.96),.192,.016,hx('3A302A'),seg=24)
+    for z in(1.06,1.15): m.ball((.198,0,z),.013,hx('3A302A'),sub=1)
+    m.zyl((0,0,1.37),.055,.10,HA,seg=12,bev=0); m.ball((.005,0,1.50),.135,HA,(.95,.9,1.08),3); m.ball((.135,0,1.485),.026,hx('E39A77'),sub=1); m.ball((-.03,0,1.535),.135,BART,(.95,1.0,.95),2)
+    for s in(1,-1): m.ball((.118,s*.045,1.525),.014,DUNKEL,(.6,1,1.3),1); m.ball((0,s*.125,1.49),.026,HA,(.7,.45,1),1)
+    m.zyl((-.005,0,1.60),.195,.018,MA,seg=24,bev=.004); m.zyl((-.005,0,1.66),.125,.12,MA,r2=.112,seg=20,bev=.012); m.ring((-.005,0,1.618),.124,.010,hx('3A302A'),seg=24)
+m=M(); gast(m); fertig('SM_F_Gast',m,True)
 # Haende aus eigener Sicht: Handgelenk im Ursprung, Unterarm nach hinten, kleine runde Knubbel
-def ich(mitHammer):
-    m=M(); m.stab((-.30,0,-.05),(-.10,0,-.01),.060,HEMD,18); m.ring((-.12,0,-.015),.050,.026,HEMD,'X',seg=22); m.stab((-.13,0,-.016),(-.02,0,0),.042,HA,16)
-    m.ball((.035,.004 if mitHammer else 0,.004),.064,HA,(1.12,.98,.94),4)
+def ich(mitHammer): # Arbeitshandschuh aus Leder: Faeustling mit Stulpe, Naht und umgekrempeltem Aermel
+    m=M(); f=lambda p:1+.045*noise.noise(p*3.1+Vector((3,0,0)))+.02*noise.noise(p*8)
+    m.dreh([(.0,-1.02),(.082,-1.0),(.080,-.80),(.074,-.62),(.076,-.48),(.069,-.36),(.071,-.26),(.066,-.22),(.071,-.185),(.066,-.160),(.074,-.150),(.077,-.135),(.074,-.118),(.060,-.115)],HEMD,28); m.bm.transform(Matrix.Rotation(pi/2,4,'Y')) # Ursprung am Handgelenk, Arm laeuft nach -X
+    m.dreh([(.060,-.135),(.063,-.10),(.057,-.07),(.053,-.045),(.052,-.02)],LEDERD,28); b=[v for v in m.bm.verts if abs(v.co.x)<.08 and v.co.z<-.02]
+    for v in b: x,y,z=v.co; v.co=(z,y,-x)
+    for z_,r_ in((-.128,.0635),): m.ring((z_,0,0),r_,.0035,hx('6E4A2E'),'X',seg=28)
+    y0=.004 if mitHammer else 0; m.ball((.035,y0,.004),.067,LEDER,(1.30,1.0,.80),4,form=f)
     return m
 fertig('SM_F_HandR',ich(True)); fertig('SM_F_HandL',ich(False))
 i=q.index('# ---------------------------------------------------------------- Ausgabe'); j=q.index("print('FARBE'"); exec(q[i:j]); print('LEUTE',{o.name:sum(len(p.vertices)-2 for p in o.data.polygons) for o in L})

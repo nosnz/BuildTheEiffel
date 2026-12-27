@@ -1,4 +1,4 @@
-﻿#define Fassung "1.7"
+﻿#define Fassung "1.8"
 [Setup]
 AppId={{5E0B6E4C-8E0D-4B2B-9C55-1889330A0705}
 AppName=Build the Eiffel
