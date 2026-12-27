@@ -1,0 +1,67 @@
+{
+ "FileVersion": 3,
+ "EngineAssociation": "5.9",
+ "Category": "",
+ "Description": "Build the Eiffel",
+ "Modules": [
+  {
+   "Name": "Niete",
+   "Type": "Runtime",
+   "LoadingPhase": "Default"
+  }
+ ],
+ "Plugins": [
+  {
+   "Name": "XInputDevice",
+   "Enabled": true
+  },
+  {
+   "Name": "PythonScriptPlugin",
+   "Enabled": true,
+   "TargetAllowList": [
+    "Editor"
+   ]
+  },
+  {
+   "Name": "EditorScriptingUtilities",
+   "Enabled": true,
+   "TargetAllowList": [
+    "Editor"
+   ]
+  },
+  {
+   "Name": "Interchange",
+   "Enabled": true,
+   "TargetAllowList": [
+    "Editor"
+   ]
+  },
+  {
+   "Name": "InterchangeAssets",
+   "Enabled": true,
+   "TargetAllowList": [
+    "Editor"
+   ]
+  },
+  {
+   "Name": "InterchangeEditor",
+   "Enabled": true,
+   "TargetAllowList": [
+    "Editor"
+   ]
+  },
+  {
+   "Name": "OnlineSubsystemUtils",
+   "Enabled": true
+  },
+  {
+   "Name": "ProceduralMeshComponent",
+   "Enabled": true
+  },
+  {
+   "Name": "Cascade",
+   "Enabled": true
+  }
+ ],
+ "DisableEnginePluginsByDefault": true
+}

@@ -1,0 +1,12 @@
+Binaries/
+Build/
+DerivedDataCache/
+Intermediate/
+Saved/
+Fertig/
+Modelle/fbx/
+Modelle/blatt*.png
+Modelle/stadt_*.png
+Modelle/__pycache__/
+*.log
+*.blend1
