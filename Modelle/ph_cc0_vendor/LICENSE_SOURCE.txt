@@ -1,0 +1,5 @@
+Poly Haven CC0 model assets - source only, not modifications.
+https://polyhaven.com/en/license
+https://creativecommons.org/publicdomain/zero/1.0/
+Original works by Poly Haven contributors. Official asset IDs and metadata in each folder, URLs and downloaded-file MD5 in download_manifest.json. Use within Build the Eiffel; preserve this provenance.
+Downloaded UTC 2026-12-29T15:13:49.8934239Z.

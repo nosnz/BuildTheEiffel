@@ -50,8 +50,17 @@ def rest(m):
 W1,W2=hx('F0F0F0'),hx('C4C4C4')
 m=M(); blech(m,W1,W2); fertig('SM_G_VBlech',m); m=M(); rest(m); fertig('SM_G_VRest',m); m=M(); blech(m,ENTE,ENTE2); rest(m); fertig('SM_G_VEnte',m)
 def tuer(m,C,C2): m.box((-.014,.348,1.145),(.028,.690,1.30),C,.008); m.box((-.032,.348,.80),(.012,.56,.46),C2,.01); m.box((-.032,.348,1.40),(.012,.46,.44),C2,.01)
-m=M(); tuer(m,W1,W2); fertig('SM_G_VTuerB',m)
-m=M(); m.box((-.022,.348,1.40),(.044,.38,.36),GLAS,.012); m.box((-.045,.63,1.02),(.03,.03,.16),CHROM,.008); [m.zyl((-.02,.0,z),.022,.12,EISEN,seg=10) for z in(.65,1.6)]; fertig('SM_G_VTuerR',m)
+def tuer_rahmen(m): m.box((-.022,.348,1.40),(.044,.38,.36),GLAS,.012); m.box((-.045,.63,1.02),(.03,.03,.16),CHROM,.008); [m.zyl((-.02,.0,z),.022,.12,EISEN,seg=10) for z in(.65,1.6)]
+def spiegel_tuer(m):
+    # Bake the Y reflection into the mesh and restore outward winding. UE instances then all have positive determinant.
+    m.bm.transform(Matrix.Diagonal((1,-1,1,1))); bmesh.ops.reverse_faces(m.bm,faces=m.bm.faces[:]); m.bm.normal_update()
+for sf in ('','L'):
+    m=M(); tuer(m,W1,W2)
+    if sf: spiegel_tuer(m)
+    fertig('SM_G_VTuerB'+sf,m)
+    m=M(); tuer_rahmen(m)
+    if sf: spiegel_tuer(m)
+    fertig('SM_G_VTuerR'+sf,m)
 m=M() # ein Rad, Nabe im Ursprung, aussen ist +Y
 m.ring((0,0,0),.235,.055,GUMMI,'Y',flach=1.1,seg=40); [m.box((cos(a)*.283,0,sin(a)*.283),(.018,.10,.022),DUNKEL,.003,(0,-a,0)) for a in[i*pi/18 for i in range(36)]]; m.zyl((0,.005,0),.19,.075,CREME,'Y',seg=30); m.ring((0,.042,0),.165,.012,hx('C8352C'),'Y',seg=30)
 m.zyl((0,.050,0),.070,.045,CHROM,'Y',seg=18); [m.zyl((cos(a)*.115,.045,sin(a)*.115),.024,.02,DUNKEL,'Y',seg=12,bev=0) for a in[i*pi/3 for i in range(6)]]; m.stab((-.02,.075,0),(.05,.075,0),.010,hx('C8352C')); fertig('SM_G_VRad',m)
@@ -70,7 +79,7 @@ def ganz(x,y,g,auf=0,st=0,h=False):
     for a,sx,yy in((1.24,1,.74),(1.24,-1,.74),(-1.22,1,.80),(-1.22,-1,.80)): p=T@Vector((a,sx*yy,.29)); r.append(('G_VRad',p,(0,0,g+(0 if sx>0 else pi)+(st if a>0 else 0))))
     for sx in(1,-1):
         p=T@Vector((x0-.005,sx*.70,0))
-        for n in('G_VTuerB','G_VTuerR'): r.append((n,p,(0,0,g+(pi+auf if sx>0 else -auf)),(-1,1,1) if sx>0 else(1,1,1)))
+        for n in('G_VTuerB','G_VTuerR'): r.append((n+('L' if sx>0 else ''),p,(0,0,g+(auf if sx>0 else -auf))))
     if h: r.append(('G_VHaenger',T@Vector((-1.95,0,0)),(0,0,g))); r+=[('G_VRad',T@Vector((-3.65,sx*.82,.29)),(0,0,g+(0 if sx>0 else pi))) for sx in(1,-1)]
     return r
 def cp(n,p,r=(0,0,0),f=1): o=bpy.data.objects.new('k',N['SM_'+n].data); sc.collection.objects.link(o); o.location=p; o.rotation_euler=r; o.scale=(f,f,f) if not isinstance(f,tuple) else f; return o

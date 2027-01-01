@@ -14,3 +14,9 @@ Modelle/ton/
 Modelle/netz/
 Modelle/texturen/*.png
 Online.txt
+Content/Online/
+__pycache__/
+*.zip
+ReleaseDocs/
+Modelle/vendor_zuk/original/
+Modelle/vendor_zuk/*.blend

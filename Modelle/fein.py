@@ -74,10 +74,10 @@ for r,z in((1.10,.34),(1.085,.98),(.985,1.62),(.83,2.28),(.69,2.86)):
     m.ring((0,0,z),r,.045,EISEN,flach=1.7,seg=36)
     for i in range(18): a=i*2*pi/18; m.ball((cos(a)*(r+.045),sin(a)*(r+.045),z),.022,EISEN2,sub=1)
 for i in range(8): a=i*pi/4+.39; m.stab((cos(a)*1.12,sin(a)*1.12,.34),(cos(a)*.72,sin(a)*.72,2.86),.032,EISEN,6)
-m.dreh([(.70,2.9),(.86,3.02),(.88,3.1),(.62,3.12),(.58,3.45),(.50,3.52),(.50,3.40)],EISEN,28); m.zyl((0,0,3.36),.5,.05,GLUT,bev=0,mat=1) # Gicht
+m.dreh([(.70,2.9),(.86,3.02),(.88,3.1),(.62,3.12),(.58,3.45),(.50,3.52),(.50,3.40)],EISEN,28); m.zyl((0,0,3.36),.5,.05,hx('282421'),bev=0) # Gicht
 gelaender(m,[(.92*cos(i*pi/6),.92*sin(i*pi/6)) for i in range(13)],3.08,.42); leiter(m,(.0,-1.13,.3),2.9,ax='X')
-m.box((1.02,0,.66),(.30,.92,.86),EISEN,.05); m.box((1.16,0,.62),(.08,.52,.5),GLUT,.03,mat=1); [m.box((1.19,s*.30,.66),(.1,.07,.62),EISEN2,.015) for s in(-1,1)]; m.box((1.19,0,.98),(.1,.68,.08),EISEN2,.015); reihe(m,(1.18,-.4,1.05),(1.18,.4,1.05),7) # Abstich
-m.box((1.5,0,.34),(.75,.22,.06),GLUT,.02,mat=1); [m.box((1.5,s*.16,.37),(.8,.07,.15),ZIEGEL2,.015) for s in(-1,1)]; [m.box((1.32,s*.62,.36),(.34,.34,.18),EISEN,.03) for s in(-1,1)]; [m.box((1.32,s*.62,.455),(.25,.25,.02),GLUT,.01,mat=1) for s in(-1,1)] # Rinne und Kokillen
+m.box((1.02,0,.66),(.30,.92,.86),EISEN,.05); m.box((1.16,0,.62),(.035,.52,.50),hx('201715'),.008); m.box((1.184,0,.405),(.018,.45,.045),hx('8D3118'),.006,mat=1); [m.box((1.19,s*.30,.66),(.1,.07,.62),EISEN2,.015) for s in(-1,1)]; m.box((1.19,0,.98),(.1,.68,.08),EISEN2,.015); reihe(m,(1.18,-.4,1.05),(1.18,.4,1.05),7) # Abstich
+m.box((1.5,0,.34),(.75,.22,.06),hx('584033'),.02); m.box((1.5,0,.372),(.69,.155,.009),hx('BA4515'),.003,mat=1); [m.box((1.5,s*.16,.37),(.8,.07,.15),ZIEGEL2,.015) for s in(-1,1)]; [m.box((1.32,s*.62,.36),(.34,.34,.18),EISEN,.03) for s in(-1,1)]; [m.box((1.32,s*.62,.455),(.25,.25,.02),hx('713219'),.01,mat=1) for s in(-1,1)] # Rinne und Kokillen
 m.ring((0,0,.80),1.30,.065,KUPF,seg=40) # Windring mit Duesen
 for i in range(7): a=.75+i*(2*pi-1.5)/6; m.stab((cos(a)*1.3,sin(a)*1.3,.80),(cos(a)*1.0,sin(a)*1.0,.56),.04,KUPF,8); schraube(m,(cos(a)*1.3,sin(a)*1.3,.88),.045,col=MESS)
 rohr(m,[(-1.28,-.35,.8),(-1.42,-.95,.8),(-1.42,-.95,1.25)],.07,KUPF)
@@ -146,14 +146,29 @@ for j in range(6):
                 p=-l/2+(i+.5*(1+j%2*.6))*l/(n+.3); g=l/(n+.3)*.93; c=misch(ZIEGEL2,hx('C4623F'),random.random())
                 if s=='x' and k<0 and abs(p)<.34 and j<4: continue
                 m.box((p,k*.92,z) if s=='x' else (k*1.22,p,z),(g,.08,.112) if s=='x' else (.08,g,.112),c,.01)
-m.box((0,-.90,.42),(.62,.06,.44),GUMMI,.01); m.box((0,-.89,.30),(.5,.06,.14),GLUT,.02,mat=1); m.box((0,-.95,.68),(.76,.1,.1),EISEN,.015) # Aschetuer
+m.box((0,-.90,.42),(.62,.06,.44),GUMMI,.01); m.box((0,-.933,.30),(.48,.012,.026),hx('8D3118'),.005,mat=1); m.box((0,-.95,.68),(.76,.1,.1),EISEN,.015) # Aschetuer
 m.box((0,0,.93),(2.62,2.0,.09),hx('8B867C'),.02); m.ring((.1,-.05,.98),.62,.07,ZIEGEL2,seg=26,flach=1.1)
 for i in range(60):
-    a,d=rnd(0,6.3),rnd(0,.52); h=(d<.36 and i%3>0); fels(m,(.1+cos(a)*d,-.05+sin(a)*d,1.0+(.5-d)*.18),rnd(.05,.10),GLUT if h else GUMMI,1 if h else 0,sub=1)
-m.dreh([(0,0),(.12,0),(.19,.22),(.17,.22),(.11,.05),(0,.05)],EISEN,18,c=(.05,.05,1.12)); m.zyl((.05,.05,1.30),.165,.02,GLUT,seg=18,bev=0,mat=1) # Tiegel
+    a,d=rnd(0,6.3),rnd(0,.52); h=(d<.4 and i%4==0); fels(m,(.1+cos(a)*d,-.05+sin(a)*d,1.0+(.5-d)*.18),rnd(.05,.10),hx('632718' if i%2 else '8D341A') if h else hx('2A2320'),1 if h else 0,sub=2)
+m.dreh([(0,0),(.12,0),(.19,.22),(.17,.22),(.11,.05),(0,.05)],EISEN,18,c=(.05,.05,1.12)); m.zyl((.05,.05,1.30),.145,.015,hx('A53D1C'),seg=24,bev=.004,mat=1) # Tiegel
 for x in(-1.1,1.1):
     for y in(-.8,.8): m.stab((x,y,.95),(x*.92,y*.92,2.15),.04,EISEN); m.box((x,y,.99),(.16,.16,.04),EISEN2,.008)
-b=bmesh.new(); bmesh.ops.create_cone(b,cap_ends=False,segments=4,radius1=1.58,radius2=.34,depth=.95); m.add(b,EISEN,0,Matrix.Translation((0,0,2.6))@Matrix.Rotation(pi/4,4,'Z')); m.box((0,0,2.13),(2.3,2.3,.05),EISEN2,.01) if False else None
+# Hollow, closed sheet-metal chimney hood. A genuine inner skin, not two-sided material or a blocked exhaust.
+b=bmesh.new()
+rings=[[b.verts.new((r*cos(pi/4+i*pi/2),r*sin(pi/4+i*pi/2),z)) for i in range(4)] for r,z in ((1.58,2.125),(.34,3.075),(.275,3.075),(1.515,2.125))]
+for j in range(4):
+    a,c=rings[j],rings[(j+1)%4]
+    for i in range(4): k=(i+1)%4; b.faces.new((a[i],a[k],c[k],c[i]))
+bmesh.ops.recalc_face_normals(b,faces=b.faces[:]); b.normal_update()
+assert all(e.is_manifold for e in b.edges) and b.calc_volume(signed=True)>0,'forge hood must have outward oriented watertight thickness'
+from mathutils.bvhtree import BVHTree
+hood_bvh=BVHTree.FromBMesh(b)
+for x,y in ((.6,0),(-.6,0),(0,.6),(0,-.6)):
+    hit,normal,_,_=hood_bvh.ray_cast(Vector((x,y,1.3)),Vector((0,0,1)),2.0)
+    assert hit is not None and normal.z<-.1,('missing downward-facing inner hood',x,y,normal)
+assert hood_bvh.ray_cast(Vector((0,0,1.3)),Vector((0,0,1)),2)[0] is None,'keep chimney throat open'
+print('KZ_FORGE_HOOD_MANIFOLD',(len(b.verts),len(b.edges),len(b.faces)),b.calc_volume(signed=True),flush=True)
+m.add(b,EISEN)
 for s in(-1,1): m.box((0,s*1.1,2.13),(2.28,.06,.12),EISEN2,.012); m.box((s*1.1,0,2.13),(.06,2.28,.12),EISEN2,.012); reihe(m,(-1.05,s*1.135,2.13),(1.05,s*1.135,2.13),12,.02); reihe(m,(s*1.05,-1.05,2.18),(s*.27,-.27,3.02),9,.02); reihe(m,(s*1.05,1.05,2.18),(s*.27,.27,3.02),9,.02)
 m.zyl((0,0,3.55),.23,1.1,EISEN,seg=18); [m.ring((0,0,z),.235,.02,EISEN2,seg=18) for z in(3.1,3.45,3.8,4.05)]; m.dreh([(.4,4.22),(.05,4.42),(0,4.42)],EISEN2,18); [m.stab((cos(a)*.2,sin(a)*.2,4.08),(cos(a)*.3,sin(a)*.3,4.26),.015,EISEN2,5) for a in(0,2.1,4.2)]
 # Blasebalg links
@@ -221,7 +236,7 @@ knolle('SM_G_KnolleErz',hx('7C4433'),hx('9A4B30'),True); knolle('SM_G_KnolleKohl
 def stiel(m,l,c=HOLZ): m.stab((0,0,-.12),(0,0,l),.022,c,10); m.ball((0,0,-.12),.028,c,sub=1)
 m=M(); stiel(m,.62); m.box((0,0,-.15),(.03,.17,.04),HOLZ2,.012); m.zyl((0,0,.62),.03,.12,EISEN,seg=12); b=bmesh.new(); bmesh.ops.create_grid(b,x_segments=6,y_segments=8,size=.5)
 for v in b.verts: y,z=v.co.x,v.co.y+.5; w=.26*(1 if z<.55 else (1-((z-.55)/.45)**2*.85)); v.co=Vector((.05*(1-4*y*y)*-1+.05+.04*z,y*w,z*.32))
-r=bmesh.ops.solidify(b,geom=b.faces[:],thickness=.012); m.add(b,STAHL,0,Matrix.Translation((0,0,.64))); fertig('SM_Z_S',m)
+r=bmesh.ops.solidify(b,geom=b.faces[:],thickness=.012); m.add(b,STAHL,0,Matrix.Translation((0,0,.64))@Matrix.Rotation(pi,4,'Z')); fertig('SM_Z_S',m) # Schaufelblatt zur Schaufelseite drehen, Stiel bleibt gleich
 m=M(); stiel(m,.66); m.box((0,0,.66),(.08,.06,.11),EISEN,.012)
 for s in(-1,1):
     P=[Vector((s*x,0,.67+.05-.05*(x/.34)**2*2.4)) for x in(.03,.12,.21,.29,.36)]

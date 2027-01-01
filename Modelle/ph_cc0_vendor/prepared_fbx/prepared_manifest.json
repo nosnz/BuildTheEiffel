@@ -1,0 +1,370 @@
+{
+  "SM_PH_Pick0": {
+    "source": "picke_dirty_01",
+    "materials": [
+      {
+        "diff": "D:\\BuildTheEiffel\\Modelle\\ph_cc0_vendor\\picke_dirty_01\\textures\\picke_dirty_01_diff_2k.jpg",
+        "arm": "D:\\BuildTheEiffel\\Modelle\\ph_cc0_vendor\\picke_dirty_01\\textures\\picke_dirty_01_arm_2k.jpg",
+        "normal_gl": "D:\\BuildTheEiffel\\Modelle\\ph_cc0_vendor\\picke_dirty_01\\textures\\picke_dirty_01_nor_gl_2k.jpg"
+      }
+    ],
+    "bounds_m": [
+      [
+        -0.20604147017002106,
+        -0.040852468460798264,
+        -0.1306006908416748
+      ],
+      [
+        0.22279638051986694,
+        0.013053896836936474,
+        0.7395684123039246
+      ]
+    ],
+    "triangles": 6196
+  },
+  "SM_PH_Pick1": {
+    "source": "picke_dirty_01",
+    "materials": [
+      {
+        "diff": "D:\\BuildTheEiffel\\Modelle\\ph_cc0_vendor\\picke_dirty_01\\textures\\picke_dirty_01_diff_2k.jpg",
+        "arm": "D:\\BuildTheEiffel\\Modelle\\ph_cc0_vendor\\picke_dirty_01\\textures\\picke_dirty_01_arm_2k.jpg",
+        "normal_gl": "D:\\BuildTheEiffel\\Modelle\\ph_cc0_vendor\\picke_dirty_01\\textures\\picke_dirty_01_nor_gl_2k.jpg"
+      }
+    ],
+    "bounds_m": [
+      [
+        -0.2513705790042877,
+        -0.040852468460798264,
+        -0.1306006908416748
+      ],
+      [
+        0.2718115746974945,
+        0.013053896836936474,
+        0.7395684123039246
+      ]
+    ],
+    "triangles": 6196
+  },
+  "SM_PH_Spade0": {
+    "source": "rusted_spade_01",
+    "materials": [
+      {
+        "diff": "D:\\BuildTheEiffel\\Modelle\\ph_cc0_vendor\\rusted_spade_01\\textures\\rusted_spade_01_diff_2k.jpg",
+        "arm": "D:\\BuildTheEiffel\\Modelle\\ph_cc0_vendor\\rusted_spade_01\\textures\\rusted_spade_01_arm_2k.jpg",
+        "normal_gl": "D:\\BuildTheEiffel\\Modelle\\ph_cc0_vendor\\rusted_spade_01\\textures\\rusted_spade_01_nor_gl_2k.jpg"
+      }
+    ],
+    "bounds_m": [
+      [
+        -0.02956845983862877,
+        -0.08405739068984985,
+        -0.14770303666591644
+      ],
+      [
+        0.015995804220438004,
+        0.08405742049217224,
+        0.9532017111778259
+      ]
+    ],
+    "triangles": 11436
+  },
+  "SM_PH_Spade1": {
+    "source": "rusted_spade_01",
+    "materials": [
+      {
+        "diff": "D:\\BuildTheEiffel\\Modelle\\ph_cc0_vendor\\rusted_spade_01\\textures\\rusted_spade_01_diff_2k.jpg",
+        "arm": "D:\\BuildTheEiffel\\Modelle\\ph_cc0_vendor\\rusted_spade_01\\textures\\rusted_spade_01_arm_2k.jpg",
+        "normal_gl": "D:\\BuildTheEiffel\\Modelle\\ph_cc0_vendor\\rusted_spade_01\\textures\\rusted_spade_01_nor_gl_2k.jpg"
+      }
+    ],
+    "bounds_m": [
+      [
+        -0.02956845983862877,
+        -0.10505754500627518,
+        -0.14770303666591644
+      ],
+      [
+        0.015995804220438004,
+        0.10505758970975876,
+        0.9532017111778259
+      ]
+    ],
+    "triangles": 11436
+  },
+  "SM_PH_Spade2": {
+    "source": "rusted_spade_01",
+    "materials": [
+      {
+        "diff": "D:\\BuildTheEiffel\\Modelle\\ph_cc0_vendor\\rusted_spade_01\\textures\\rusted_spade_01_diff_2k.jpg",
+        "arm": "D:\\BuildTheEiffel\\Modelle\\ph_cc0_vendor\\rusted_spade_01\\textures\\rusted_spade_01_arm_2k.jpg",
+        "normal_gl": "D:\\BuildTheEiffel\\Modelle\\ph_cc0_vendor\\rusted_spade_01\\textures\\rusted_spade_01_nor_gl_2k.jpg"
+      }
+    ],
+    "bounds_m": [
+      [
+        -0.02956845983862877,
+        -0.12186675518751144,
+        -0.14770303666591644
+      ],
+      [
+        0.015995804220438004,
+        0.12186680734157562,
+        0.9532017111778259
+      ]
+    ],
+    "triangles": 11436
+  },
+  "SM_PH_CrossPein": {
+    "source": "cross_pein_hammer",
+    "materials": [
+      {
+        "diff": "D:\\BuildTheEiffel\\Modelle\\ph_cc0_vendor\\cross_pein_hammer\\textures\\cross_pein_hammer_diff_2k.jpg",
+        "arm": "D:\\BuildTheEiffel\\Modelle\\ph_cc0_vendor\\cross_pein_hammer\\textures\\cross_pein_hammer_arm_2k.jpg",
+        "normal_gl": "D:\\BuildTheEiffel\\Modelle\\ph_cc0_vendor\\cross_pein_hammer\\textures\\cross_pein_hammer_nor_gl_2k.jpg"
+      }
+    ],
+    "bounds_m": [
+      [
+        -0.08479013293981552,
+        -0.015216009691357613,
+        -0.13496343791484833
+      ],
+      [
+        0.06877093762159348,
+        0.022411393001675606,
+        0.33042389154434204
+      ]
+    ],
+    "triangles": 2124
+  },
+  "SM_PH_WoodHammer": {
+    "source": "wooden_hammer_01",
+    "materials": [
+      {
+        "diff": "D:\\BuildTheEiffel\\Modelle\\ph_cc0_vendor\\wooden_hammer_01\\textures\\wooden_hammer_01_diff_2k.jpg",
+        "arm": "D:\\BuildTheEiffel\\Modelle\\ph_cc0_vendor\\wooden_hammer_01\\textures\\wooden_hammer_01_arm_2k.jpg",
+        "normal_gl": "D:\\BuildTheEiffel\\Modelle\\ph_cc0_vendor\\wooden_hammer_01\\textures\\wooden_hammer_01_nor_gl_2k.jpg"
+      }
+    ],
+    "bounds_m": [
+      [
+        -0.09531442821025848,
+        -0.019303489476442337,
+        -0.12950889766216278
+      ],
+      [
+        0.08917458355426788,
+        0.019303489476442337,
+        0.3310892879962921
+      ]
+    ],
+    "triangles": 3617
+  },
+  "SM_PH_Crate": {
+    "source": "wooden_crate_01",
+    "materials": [
+      {
+        "diff": "D:\\BuildTheEiffel\\Modelle\\ph_cc0_vendor\\wooden_crate_01\\textures\\wooden_crate_01_diff_1k.jpg",
+        "arm": "D:\\BuildTheEiffel\\Modelle\\ph_cc0_vendor\\wooden_crate_01\\textures\\wooden_crate_01_arm_1k.jpg",
+        "normal_gl": "D:\\BuildTheEiffel\\Modelle\\ph_cc0_vendor\\wooden_crate_01\\textures\\wooden_crate_01_nor_gl_1k.jpg"
+      }
+    ],
+    "bounds_m": [
+      [
+        -0.4126364588737488,
+        -0.20447686314582825,
+        0.0
+      ],
+      [
+        0.4126364588737488,
+        0.20447686314582825,
+        0.3496182858943939
+      ]
+    ],
+    "triangles": 6576
+  },
+  "SM_PH_Pipe01": {
+    "source": "modular_industrial_pipes_01",
+    "materials": [
+      {
+        "diff": "D:\\BuildTheEiffel\\Modelle\\ph_cc0_vendor\\modular_industrial_pipes_01\\textures\\modular_industrial_pipes_01_group01_diff_1k.jpg",
+        "arm": "D:\\BuildTheEiffel\\Modelle\\ph_cc0_vendor\\modular_industrial_pipes_01\\textures\\modular_industrial_pipes_01_group01_arm_1k.jpg",
+        "normal_gl": "D:\\BuildTheEiffel\\Modelle\\ph_cc0_vendor\\modular_industrial_pipes_01\\textures\\modular_industrial_pipes_01_group01_nor_gl_1k.jpg"
+      }
+    ],
+    "bounds_m": [
+      [
+        -0.10355384647846222,
+        -0.1031607836484909,
+        -0.42953094840049744
+      ],
+      [
+        0.10355377197265625,
+        0.10316061228513718,
+        0.42953094840049744
+      ]
+    ],
+    "triangles": 600
+  },
+  "SM_PH_Pipe02": {
+    "source": "modular_industrial_pipes_01",
+    "materials": [
+      {
+        "diff": "D:\\BuildTheEiffel\\Modelle\\ph_cc0_vendor\\modular_industrial_pipes_01\\textures\\modular_industrial_pipes_01_group01_diff_1k.jpg",
+        "arm": "D:\\BuildTheEiffel\\Modelle\\ph_cc0_vendor\\modular_industrial_pipes_01\\textures\\modular_industrial_pipes_01_group01_arm_1k.jpg",
+        "normal_gl": "D:\\BuildTheEiffel\\Modelle\\ph_cc0_vendor\\modular_industrial_pipes_01\\textures\\modular_industrial_pipes_01_group01_nor_gl_1k.jpg"
+      }
+    ],
+    "bounds_m": [
+      [
+        -0.10355205088853836,
+        -0.10316036641597748,
+        -0.977319598197937
+      ],
+      [
+        0.10355186462402344,
+        0.10316061973571777,
+        0.9773200154304504
+      ]
+    ],
+    "triangles": 648
+  },
+  "SM_PH_Pipe03": {
+    "source": "modular_industrial_pipes_01",
+    "materials": [
+      {
+        "diff": "D:\\BuildTheEiffel\\Modelle\\ph_cc0_vendor\\modular_industrial_pipes_01\\textures\\modular_industrial_pipes_01_group01_diff_1k.jpg",
+        "arm": "D:\\BuildTheEiffel\\Modelle\\ph_cc0_vendor\\modular_industrial_pipes_01\\textures\\modular_industrial_pipes_01_group01_arm_1k.jpg",
+        "normal_gl": "D:\\BuildTheEiffel\\Modelle\\ph_cc0_vendor\\modular_industrial_pipes_01\\textures\\modular_industrial_pipes_01_group01_nor_gl_1k.jpg"
+      }
+    ],
+    "bounds_m": [
+      [
+        -0.30743715167045593,
+        -0.10352516174316406,
+        -0.6703025698661804
+      ],
+      [
+        0.2912115454673767,
+        0.10285165905952454,
+        0.6440821886062622
+      ]
+    ],
+    "triangles": 984
+  },
+  "SM_PH_Pipe05": {
+    "source": "modular_industrial_pipes_01",
+    "materials": [
+      {
+        "diff": "D:\\BuildTheEiffel\\Modelle\\ph_cc0_vendor\\modular_industrial_pipes_01\\textures\\modular_industrial_pipes_01_group02_diff_1k.jpg",
+        "arm": "D:\\BuildTheEiffel\\Modelle\\ph_cc0_vendor\\modular_industrial_pipes_01\\textures\\modular_industrial_pipes_01_group02_arm_1k.jpg",
+        "normal_gl": "D:\\BuildTheEiffel\\Modelle\\ph_cc0_vendor\\modular_industrial_pipes_01\\textures\\modular_industrial_pipes_01_group02_nor_gl_1k.jpg"
+      }
+    ],
+    "bounds_m": [
+      [
+        -0.29883816838264465,
+        -0.10318444669246674,
+        -0.2164207547903061
+      ],
+      [
+        0.2992496192455292,
+        0.1031605452299118,
+        0.21644553542137146
+      ]
+    ],
+    "triangles": 984
+  },
+  "SM_PH_Pipe06": {
+    "source": "modular_industrial_pipes_01",
+    "materials": [
+      {
+        "diff": "D:\\BuildTheEiffel\\Modelle\\ph_cc0_vendor\\modular_industrial_pipes_01\\textures\\modular_industrial_pipes_01_group02_diff_1k.jpg",
+        "arm": "D:\\BuildTheEiffel\\Modelle\\ph_cc0_vendor\\modular_industrial_pipes_01\\textures\\modular_industrial_pipes_01_group02_arm_1k.jpg",
+        "normal_gl": "D:\\BuildTheEiffel\\Modelle\\ph_cc0_vendor\\modular_industrial_pipes_01\\textures\\modular_industrial_pipes_01_group02_nor_gl_1k.jpg"
+      }
+    ],
+    "bounds_m": [
+      [
+        -0.1035558208823204,
+        -0.10321727395057678,
+        -0.17889827489852905
+      ],
+      [
+        0.20517486333847046,
+        0.10316428542137146,
+        0.17866015434265137
+      ]
+    ],
+    "triangles": 1088
+  },
+  "SM_PH_Pipe07": {
+    "source": "modular_industrial_pipes_01",
+    "materials": [
+      {
+        "diff": "D:\\BuildTheEiffel\\Modelle\\ph_cc0_vendor\\modular_industrial_pipes_01\\textures\\modular_industrial_pipes_01_group02_diff_1k.jpg",
+        "arm": "D:\\BuildTheEiffel\\Modelle\\ph_cc0_vendor\\modular_industrial_pipes_01\\textures\\modular_industrial_pipes_01_group02_arm_1k.jpg",
+        "normal_gl": "D:\\BuildTheEiffel\\Modelle\\ph_cc0_vendor\\modular_industrial_pipes_01\\textures\\modular_industrial_pipes_01_group02_nor_gl_1k.jpg"
+      }
+    ],
+    "bounds_m": [
+      [
+        -0.17840716242790222,
+        -0.10322123765945435,
+        -0.20591944456100464
+      ],
+      [
+        0.17839862406253815,
+        0.10316047072410583,
+        0.20516109466552734
+      ]
+    ],
+    "triangles": 1408
+  },
+  "SM_PH_Pipe08": {
+    "source": "modular_industrial_pipes_01",
+    "materials": [
+      {
+        "diff": "D:\\BuildTheEiffel\\Modelle\\ph_cc0_vendor\\modular_industrial_pipes_01\\textures\\modular_industrial_pipes_01_group02_diff_1k.jpg",
+        "arm": "D:\\BuildTheEiffel\\Modelle\\ph_cc0_vendor\\modular_industrial_pipes_01\\textures\\modular_industrial_pipes_01_group02_arm_1k.jpg",
+        "normal_gl": "D:\\BuildTheEiffel\\Modelle\\ph_cc0_vendor\\modular_industrial_pipes_01\\textures\\modular_industrial_pipes_01_group02_nor_gl_1k.jpg"
+      }
+    ],
+    "bounds_m": [
+      [
+        -0.10355323553085327,
+        -0.20443136990070343,
+        -0.18874342739582062
+      ],
+      [
+        0.1627417653799057,
+        0.10316090285778046,
+        0.19008544087409973
+      ]
+    ],
+    "triangles": 5788
+  },
+  "SM_PH_Pipe04": {
+    "source": "modular_industrial_pipes_01",
+    "materials": [
+      {
+        "diff": "D:\\BuildTheEiffel\\Modelle\\ph_cc0_vendor\\modular_industrial_pipes_01\\textures\\modular_industrial_pipes_01_group01_diff_1k.jpg",
+        "arm": "D:\\BuildTheEiffel\\Modelle\\ph_cc0_vendor\\modular_industrial_pipes_01\\textures\\modular_industrial_pipes_01_group01_arm_1k.jpg",
+        "normal_gl": "D:\\BuildTheEiffel\\Modelle\\ph_cc0_vendor\\modular_industrial_pipes_01\\textures\\modular_industrial_pipes_01_group01_nor_gl_1k.jpg"
+      }
+    ],
+    "bounds_m": [
+      [
+        -0.29672783613204956,
+        -0.1031605526804924,
+        -0.19040973484516144
+      ],
+      [
+        0.12742145359516144,
+        0.10316021740436554,
+        0.25419169664382935
+      ]
+    ],
+    "triangles": 840
+  }
+}

@@ -1,4 +1,4 @@
-﻿#include "KzKlang.h"
+#include "KzKlang.h"
 void UKzKlang::Rechne(float* Out, int32 Frames, float Rate)
 {
 	const double Tau = 2 * PI, Dt = 1.0 / Rate; auto Hz = [](double N) { return 440 * FMath::Pow(2.0, (N - 69) / 12); };
@@ -21,7 +21,9 @@ void UKzKlang::Rechne(float* Out, int32 Frames, float Rate)
 			case EKzTon::Stufe: { static const double F[6] = { 392, 494, 587, 784, 988, 1175 }; for (int32 K = 0; K < 6; ++K) X += Glocke(K * .09, F[K], K == 5 ? 1.8 : 3.2) * .15; S.Ph += (150 * FMath::Exp(-Z * 3) + 38) * Dt; X += FMath::Sin(Tau * S.Ph) * FMath::Exp(-Z * 3.2) * .5; E = .5f; if (Z > 3.5) S.Z = -1; break; }
 			case EKzTon::Gold: for (int32 K = 0; K < 7; ++K) X += Glocke(K * .045, 1047 * FMath::Pow(2.0, Dur[K % 5] / 12.0 + K / 5), 8) * .10; E = .5f; if (Z > 1.4) S.Z = -1; break;
 			case EKzTon::Knall: S.Ph += (30 + 220 * FMath::Exp(-Z * 2.2)) * Dt; S.Lp += (N - S.Lp) * (float)(.02 + .5 * FMath::Exp(-Z * 1.6)); X = (FMath::Sin(Tau * S.Ph) * .7 + S.Lp * 1.6) * FMath::Exp(-Z * 1.1) * FMath::Min(1.0, Z * 60); E = .5f; if (Z > 5) S.Z = -1; break;
-			case EKzTon::Klick: X = Glocke(0, 880 * H, 60) * .16; if (Z > .15) S.Z = -1; break;
+			case EKzTon::TrainGut: { S.Ph += (95 + 105 * FMath::Exp(-Z * 55)) * Dt; S.Lp += (N - S.Lp) * .28f; X = FMath::Min(1.0, Z * 650) * (FMath::Sin(Tau * S.Ph) * FMath::Exp(-Z * 24) * .38 + (N-S.Lp) * FMath::Exp(-Z * 108) * .15) + Glocke(0, 1250, 43) * .12; if (Z > .19) S.Z=-1; break; }
+            case EKzTon::TrainPerfekt: { S.Ph += (108 + 122 * FMath::Exp(-Z * 46)) * Dt; S.Lp += (N - S.Lp) * .32f; X = FMath::Min(1.0, Z * 650) * (FMath::Sin(Tau * S.Ph) * FMath::Exp(-Z * 19) * .41 + (N-S.Lp) * FMath::Exp(-Z * 95) * .17) + Glocke(0, 1730, 29) * .15 + Glocke(.022, 2350, 34) * .065; if (Z > .27) S.Z=-1; break; }
+            case EKzTon::Klick: X = Glocke(0, 880 * H, 60) * .16; if (Z > .15) S.Z = -1; break;
 			default: X = (Glocke(0, 196, 18) + Glocke(.08, 165, 16)) * .22; if (Z > .5) S.Z = -1; break;
 			}
 			const float V = (float)X * S.T.Laut * GE; L += V * (1 - S.Pan); Re += V * (1 + S.Pan); Send += V * E;

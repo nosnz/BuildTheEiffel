@@ -1,9 +1,11 @@
-﻿// Controller: Sticks und Tasten im Spiel, in Menues ein Zeiger, der mit dem Steuerkreuz von Knopf zu Knopf springt
+// Controller: Sticks und Tasten im Spiel, in Menues ein Zeiger, der mit dem Steuerkreuz von Knopf zu Knopf springt
 #include "KzSpiel.h"
 #include "KzSprache.h"
 #include "KzUI.h"
 #include "KzWelt.h"
 #include "KzKlang.h"
+#include "Misc/CommandLine.h"
+#include "Misc/Parse.h"
 #include "Framework/Application/IInputProcessor.h"
 #include "Framework/Application/SlateApplication.h"
 #include "Layout/ArrangedChildren.h"
@@ -14,11 +16,11 @@ class FKzPad : public IInputProcessor
 {
 public:
 	TWeakObjectPtr<AKzSteuerung> P; TWeakPtr<SWidget> Ziel; float ZielT = 0, RollT = 0; double Selbst = 0; bool bWarMenue = false;
-	bool Darf(FSlateApplication& A) const { return P.IsValid() && !P->bTest && !P->bLauf && (A.IsActive() || P->bTasten); }
+	bool Darf(FSlateApplication& A) const { const bool bManageQA=P.IsValid()&&P->bTest&&FParse::Param(FCommandLine::Get(),TEXT("KzManagementQA")); return P.IsValid() && (!P->bTest||bManageQA) && !P->bLauf && (A.IsActive() || P->bTasten||bManageQA); }
 	virtual void Tick(const float Dt, FSlateApplication& A, TSharedRef<ICursor> Cur) override
 	{
-		AKzSteuerung* C = P.Get(); if (!C) return; if (!A.IsActive() && !C->bTasten) { C->PadL = C->PadR = FVector2D::ZeroVector; C->PadLT = 0; return; }
-		const bool bMenue = !C->Laeuft(); if (bMenue && !bWarMenue && C->bPad) { ZielT = .45f; Ziel.Reset(); } bWarMenue = bMenue; if (!bMenue) { ZielT = 0; return; } if (!C->bPad) return;
+		AKzSteuerung* C = P.Get(); if (!C) return; if (!A.IsActive() && !C->bTasten) { C->PadL = C->PadR = FVector2D::ZeroVector; C->PadLT = 0; C->bTrainPadA = C->bTrainPadRT = false; return; }
+		const bool bMenue = !C->Laeuft() && !C->Training.Aktiv() && !C->bSkillTree; if (bMenue && !bWarMenue && C->bPad) { ZielT = .45f; Ziel.Reset(); } bWarMenue = bMenue; if (!bMenue) { ZielT = 0; return; } if (!C->bPad) return;
 		if (ZielT > 0) { ZielT -= Dt; if (!Ziel.IsValid()) { if (ZielT < .3f) Spring(A, FVector2D::ZeroVector); } else Zeig(A, Mitte(*Ziel.Pin())); }
 		if (const float L = C->PadL.Size(); L > .22f) { ZielT = 0; Zeig(A, A.GetCursorPos() + FVector2D(C->PadL.X, -C->PadL.Y) * L * 1100 * FMath::Min(Dt, .05f)); }
 		if ((RollT -= Dt) <= 0 && FMath::Abs(C->PadR.Y) > .3f) { RollT = .05f; const FPointerEvent E(0, A.GetCursorPos(), A.GetCursorPos(), TSet<FKey>(), EKeys::Invalid, (float)C->PadR.Y * .5f, FModifierKeysState()); A.ProcessMouseWheelOrGestureEvent(E, nullptr); }
@@ -49,12 +51,12 @@ public:
 	}
 	virtual bool HandleKeyDownEvent(FSlateApplication& A, const FKeyEvent& E) override
 	{
-		if (!P.IsValid()) return false; if (P->NeueTaste >= 0) { if (E.GetKey() == EKeys::Gamepad_FaceButton_Right) P->NeueTaste = -1; else if (!E.IsRepeat()) P->TasteSetzen(E.GetKey()); return true; } if (!E.GetKey().IsGamepadKey()) { P->PadAn(false); return false; } if (!Darf(A)) return true; P->PadAn(true); if (P->Laeuft()) { if (!E.IsRepeat()) P->PadTaste(E.GetKey(), true); return true; }
+		if (!P.IsValid()) return false; if (P->NeueTaste >= 0) { if (E.GetKey() == EKeys::Gamepad_FaceButton_Right) P->NeueTaste = -1; else if (!E.IsRepeat()) P->TasteSetzen(E.GetKey()); return true; } if (!E.GetKey().IsGamepadKey()) { P->PadAn(false); return false; } if (!Darf(A)) return true; P->PadAn(true); if(P->bSkillTree)return false; if (P->Laeuft() || P->Training.Aktiv()) { if (!E.IsRepeat()) P->PadTaste(E.GetKey(), true); return true; }
 		const FKey K = E.GetKey(); AKzSteuerung* C = P.Get();
 		if (K == EKeys::Gamepad_DPad_Up) Spring(A, { 0, -1 }); else if (K == EKeys::Gamepad_DPad_Down) Spring(A, { 0, 1 }); else if (K == EKeys::Gamepad_DPad_Left) Spring(A, { -1, 0 }); else if (K == EKeys::Gamepad_DPad_Right) Spring(A, { 1, 0 });
 		else if (E.IsRepeat()) return true; else if (K == EKeys::Gamepad_FaceButton_Bottom) Klick(A, ZielT > 0 && Ziel.IsValid() ? Mitte(*Ziel.Pin()) : A.GetCursorPos()); else if (K == EKeys::Gamepad_FaceButton_Right) { if (C->Schirm != EKzSchirm::Haupt || !C->Frage.IsEmpty()) C->Taste(); }
 		else if (K == EKeys::Gamepad_Special_Right) { if (C->Schirm == EKzSchirm::Pause || C->bTafel) C->Taste(); } else if (K == EKeys::Gamepad_FaceButton_Top) { if (C->bTafel) C->Tafel(); }
-		else if (C->bTafel && C->UI && (K == EKeys::Gamepad_LeftShoulder || K == EKeys::Gamepad_RightShoulder)) { static const int32 F[6] = { 0, 5, 4, 1, 2, 3 }; int32 I = 0; while (I < 5 && F[I] != C->UI->Reiter) ++I; C->UI->Reiter = F[(I + (K == EKeys::Gamepad_RightShoulder ? 1 : 5)) % 6]; C->Ton((int32)EKzTon::Klick); }
+		else if (C->bTafel && C->UI && (K == EKeys::Gamepad_LeftShoulder || K == EKeys::Gamepad_RightShoulder)) { static const int32 F[4] = { 0, 5, 2, 3 }; int32 I = 0; while (I < 3 && F[I] != C->UI->Reiter) ++I; C->UI->Reiter = F[(I + (K == EKeys::Gamepad_RightShoulder ? 1 : 3)) % 4]; C->Ton((int32)EKzTon::Klick); }
 		return true;
 	}
 	virtual bool HandleKeyUpEvent(FSlateApplication& A, const FKeyEvent& E) override { if (!P.IsValid() || !E.GetKey().IsGamepadKey()) return false; P->PadTaste(E.GetKey(), false); return true; }
@@ -74,9 +76,16 @@ void AKzSteuerung::PadStart(bool b)
 void AKzSteuerung::PadAn(bool b) { if (bPad != b) { bPad = b; Kz::SpracheNeu(); } }
 void AKzSteuerung::PadTaste(FKey K, bool b)
 {
+	if(K==EKeys::Gamepad_FaceButton_Bottom && (!b||Training.Aktiv())) bTrainPadA=b;
+	if(K==EKeys::Gamepad_RightTrigger && (!b||Training.Aktiv())) bTrainPadRT=b;
+	if(Training.Aktiv())
+	{
+		if(b&&(K==EKeys::Gamepad_FaceButton_Right||K==EKeys::Gamepad_Special_Right)){bTrainPadA=bTrainPadRT=false;Taste();}
+		return;
+	}
 	if (K == EKeys::Gamepad_FaceButton_Bottom) PadHeb = b && bKran; if (K == EKeys::Gamepad_FaceButton_Left) bPadX = b; if (!b) { if (K == EKeys::Gamepad_RightTrigger) MausLos(); return; }
 	if (K == EKeys::Gamepad_RightTrigger) Maus(); else if (K == EKeys::Gamepad_FaceButton_Bottom) Sprung(); else if (K == EKeys::Gamepad_FaceButton_Left) Bauen(); else if (K == EKeys::Gamepad_FaceButton_Top) Tafel(); else if (K == EKeys::Gamepad_Special_Right) Taste(); else if (K == EKeys::Gamepad_Special_Left) Ansicht();
 	else if (K == EKeys::Gamepad_LeftShoulder) Rad(-1); else if (K == EKeys::Gamepad_RightShoulder) Rad(1); else if (K == EKeys::Gamepad_LeftThumbstick) bPadRennt = !bPadRennt; else if (K == EKeys::Gamepad_FaceButton_Right) { if (BauN >= 0) Rechts(); else BauTaste(); }
-	else if (S.Wahl.Num()) { const int32 J = K == EKeys::Gamepad_DPad_Left ? 0 : K == EKeys::Gamepad_DPad_Up ? 1 : K == EKeys::Gamepad_DPad_Right ? 2 : K == EKeys::Gamepad_DPad_Down ? 3 : -1; if (J >= 0) Karte(J); } else if (K == EKeys::Gamepad_DPad_Down) Weiter(); else if (K == EKeys::Gamepad_DPad_Left) Tausche(); else if (K == EKeys::Gamepad_DPad_Right) KaufPlan();
+	else if (BauN>=0&&K==EKeys::Gamepad_DPad_Left) Tausche(); else if (S.Wahl.Num()) { const int32 J = K == EKeys::Gamepad_DPad_Left ? 0 : K == EKeys::Gamepad_DPad_Up ? 1 : K == EKeys::Gamepad_DPad_Right ? 2 : K == EKeys::Gamepad_DPad_Down ? 3 : -1; if (J >= 0) Karte(J); } else if (K == EKeys::Gamepad_DPad_Down) Weiter(); else if (K == EKeys::Gamepad_DPad_Left) Tausche(); else if (K == EKeys::Gamepad_DPad_Right) KaufPlan();
 }
 FString AKzSteuerung::PadText(const FString& T) const { return T; } // die Tastennamen setzt Kz::Sprich ein

@@ -61,6 +61,14 @@
   {
    "Name": "Cascade",
    "Enabled": true
+  },
+  {
+   "Name": "EOSShared",
+   "Enabled": true
+  },
+  {
+   "Name": "SocketSubsystemEOS",
+   "Enabled": true
   }
  ],
  "DisableEnginePluginsByDefault": true

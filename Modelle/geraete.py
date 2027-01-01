@@ -27,9 +27,15 @@ for s in(-1,1): m.box((0,s*.85,.9),(.4,.16,1.8),LACK2,.03)
 m.box((0,0,1.75),(.7,2.1,.45),LACK2,.06); m.box((.36,0,1.75),(.03,1.2,.26),GUMMI,0); [m.ball((.38,(i-1)*.36,1.75),.09,(ROTL,LICHT,GRN)[i],mat=1,sub=2) for i in range(3)]; m.stab((0,.5,1.5),(0,.5,.62),.04,STAHL); m.box((.1,.2,.62),(.1,.9,.16),LACK,.03,(0,0,.5)); fertig('SM_G_Weiche',m)
 m=M() # Elektrokarren
 m.box((0,0,.45),(2.7,1.3,.2),LACK,.05); m.box((-.35,0,.6),(1.8,1.2,.08),HOLZ,0); m.box((1.05,0,.85),(.5,1.2,.7),LACK,.1); m.box((1.32,0,.8),(.04,.9,.2),EISEN,0); [m.ball((1.33,s*.42,.95),.1,LICHT,mat=1,sub=2) for s in(-1,1)]
-for x in(-.85,.85):
-    for s in(-1,1): m.zyl((x,s*.62,.3),.3,.2,GUMMI,'Y',seg=18); m.zyl((x,s*.73,.3),.13,.04,LACK2,'Y',seg=12,bev=0)
+
 m.stab((.8,0,1.1),(.55,0,1.45),.03,EISEN); m.ring((.55,0,1.47),.18,.03,EISEN,seg=16,rot=(0,-.5,0)); m.stab((-1.3,-.6,.5),(-1.3,-.6,1.2),.03,EISEN); m.stab((-1.3,.6,.5),(-1.3,.6,1.2),.03,EISEN); m.stab((-1.3,-.6,1.2),(-1.3,.6,1.2),.03,EISEN); fertig('SM_G_Karren',m)
+# Wheels have their actual hub as origin; the runtime rolls these about local Y.
+m=M(); m.zyl((0,0,0),.3,.20,GUMMI,'Y',seg=24,bev=.025)
+for s in(-1,1):
+    m.zyl((0,s*.11,0),.13,.04,LACK2,'Y',seg=18,bev=0)
+    for i in range(5):
+        a=i*2*pi/5; m.zyl((.075*cos(a),s*.133,.075*sin(a)),.015,.014,STAHL,'Y',seg=8,bev=0)
+fertig('SM_G_KarrenRad',m)
 m=M() # Druckluftschleuder: Sockel, Drehpunkt bei z 1.5
 m.zyl((0,0,.15),1.5,.3,EISEN,seg=28); m.zyl((0,0,.5),.9,.5,LACK2,seg=24)
 for s in(-1,1): m.box((0,s*.62,1.15),(.7,.18,1.3),LACK,.06); m.zyl((0,s*.75,1.5),.2,.14,EISEN,'Y',seg=16)
@@ -48,12 +54,14 @@ m=M() # Hantelbank
 m.box((0,0,.05),(3.2,3.0,.1),hx('4E5A66'),.02); m.box((-.1,0,.52),(1.7,.5,.14),ROTL,.06)
 for x in(-.75,.5): m.stab((x,-.2,.1),(x,-.2,.48),.045,EISEN); m.stab((x,.2,.1),(x,.2,.48),.045,EISEN)
 for s in(-1,1): m.stab((-.75,s*.62,.1),(-.75,s*.62,1.18),.05,LACK); m.box((-.7,s*.62,1.2),(.16,.08,.1),LACK,.02)
-m.stab((-.72,-1.15,1.28),(-.72,1.15,1.28),.035,STAHL)
-for s in(-1,1): m.zyl((-.72,s*.92,1.28),.38,.12,GUMMI,'Y'); m.zyl((-.72,s*1.04,1.28),.28,.1,ROTL,'Y')
 for i,g in enumerate((.17,.21,.25)):
     for s in(-1,1): m.zyl((1.2,-.8+i*.7+s*.16,.1+g),g,.12,GUMMI,'Y',seg=16)
     m.stab((1.2,-1+i*.7,.1+g),(1.2,-.6+i*.7,.1+g),.035,STAHL)
-fertig('SM_G_Hantel',m)
+fertig('SM_G_HantelBank',m)
+# Moving barbell: zero origin on shaft centre, so it can be lifted as a real separate model.
+m=M(); m.stab((0,-1.15,0),(0,1.15,0),.035,STAHL)
+for s in(-1,1): m.zyl((0,s*.92,0),.38,.12,GUMMI,'Y'); m.zyl((0,s*1.04,0),.28,.1,ROTL,'Y')
+fertig('SM_G_HantelStange',m)
 m=M() # Laufband
 m.box((0,0,.05),(3.2,2.4,.1),hx('4E5A66'),.02); m.box((-.1,0,.26),(2.1,.9,.16),EISEN,.04); m.box((-.1,0,.35),(2.0,.66,.03),GUMMI,0); [m.box((-.1,s*.42,.37),(2.1,.13,.06),LACK2,.02) for s in(-1,1)]
 for s in(-1,1): m.stab((-.95,s*.44,.3),(-1.15,s*.44,1.35),.05,LACK2); m.stab((-1.1,s*.44,1.12),(-.35,s*.44,1.0),.04,LACK)
@@ -75,13 +83,24 @@ for k in range(2):
     z=k*3
     for i in range(4):
         P=[(-1.1,-1.1),(1.1,-1.1),(1.1,1.1),(-1.1,1.1)]; a=P[i]; b=P[(i+1)%4]; m.stab((*a,z),(*b,z),.09,LACK,6); m.stab((*(a if (i+k)%2 else b),z),(*(b if (i+k)%2 else a),z+3),.08,LACK,6)
+# Fixed rack-and-pinion construction lift guide: outer rail face X=1.30,
+# matching the cage wheels at X=1.39 with 0.09 m radius. Six-metre sections join seamlessly.
+for y in(-.45,.45):
+    m.box((1.25,y,3),(.10,.12,6),EISEN,.01)
+for z in(.12,2,4,5.88): m.box((1.12,0,z),(.14,2.18,.12),LACK2,.02)
+m.box((1.23,0,3),(.10,.15,6),EISEN,.01)
+for i in range(30): m.box((1.30,0,.1+i*.2),(.06,.15,.075),STAHL,.008)
 fertig('SM_G_KranMast',m)
 m=M(); m.zyl((0,0,.4),1.25,.8,EISEN,seg=28); m.box((0,0,2.2),(2.6,2.6,2.8),LACK,.1)
-m.T=Matrix.Translation((0,0,3.6)); fach(m,1.2,78,26,2.0,.95,LACK,.13); fach(m,-24,-1.2,8,1.6,.95,LACK,.13); m.T=Matrix()
+m.T=Matrix.Translation((0,0,3.6)); fach(m,1.2,92,30,2.0,.95,LACK,.13); fach(m,-24,-1.2,8,1.6,.95,LACK,.13); m.T=Matrix()
 for s in(-1,1): m.stab((-.9,s*.9,3.6),(0,0,13),.16,LACK,8); m.stab((.9,s*.9,3.6),(0,0,13),.16,LACK,8)
 m.stab((0,0,13),(48,0,5.7),.08,EISEN,6); m.stab((0,0,13),(24,0,5.7),.08,EISEN,6); m.stab((0,0,13),(-21,0,5.3),.09,EISEN,6)
 for i in range(3): m.box((-22+i*1.7,0,2.6),(1.4,2.2,3.4),hx('A9ABA8'),.06)
-m.box((-14,0,4.5),(3,1.8,1.6),LACK2,.1); m.ball((78,0,4.2),.25,ROTL,mat=1,sub=2); m.ball((0,0,13.2),.25,ROTL,mat=1,sub=2); fertig('SM_G_KranKopf',m)
+m.box((-14,0,4.5),(3,1.8,1.6),LACK2,.1); m.ball((92,0,4.2),.25,ROTL,mat=1,sub=2); m.ball((0,0,13.2),.25,ROTL,mat=1,sub=2);
+# Actual end stop: carriage centre 90 m + body half-length 1.2 m < stop at 91.7 m.
+for s in(-1,1):
+    m.box((91.72,s*.95,3.55),(.24,.38,.48),ROTL,.04); m.box((91.54,s*.95,3.52),(.12,.28,.24),GUMMI,.02)
+m.stab((91.86,-.95,3.62),(91.86,.95,3.62),.09,EISEN,8); fertig('SM_G_KranKopf',m)
 m=M(); m.box((0,0,-.25),(2.4,2.3,.35),LACK2,.06); [m.zyl((x,s*.95,-.02),.2,.18,EISEN,'Y',seg=14) for x in(-.8,.8) for s in(-1,1)]; fertig('SM_G_Katze',m)
 m=M(); m.box((0,0,.9),(1.1,.6,1.1),LACK,.1); m.zyl((0,.34,1.0),.38,.1,EISEN,'Y',seg=18); m.zyl((0,-.34,1.0),.38,.1,EISEN,'Y',seg=18); m.stab((0,0,.4),(0,0,.1),.1,EISEN); m.ring((0,0,-.12),.24,.08,EISEN,'Y',seg=18); fertig('SM_G_Haken',m)
 m=M() # Zulage: Bauplatz fuer Grossteile, 18 x 18 m
@@ -93,7 +112,7 @@ for x in(-9,9):
 fertig('SM_G_Zulage',m)
 i=q.index('# ---------------------------------------------------------------- Ausgabe'); j=q.index("print('FARBE'"); exec(q[i:j]); print('GERAETE',{o.name:sum(len(p.vertices)-2 for p in o.data.polygons) for o in L})
 k=q.index('# Uebersicht'); e=q.index("blatt('blatt_maschinen.png'"); exec(q[k:e]); s.show_shadows=False; sc.view_settings.exposure=1; N={o.name:o for o in L}
-blatt('blatt_geraete.png',[N['SM_G_'+x] for x in('Band','Motor','Weiche','Karren','Schleuder','Rohr','Nest','Strom','Rad','Hantel','Lauf','Haken')],4,4.6)
+blatt('blatt_geraete.png',[N['SM_G_'+x] for x in('Band','Motor','Weiche','Karren','Schleuder','Rohr','Nest','Strom','Rad','HantelBank','Lauf','Haken')],4,4.6)
 sc.render.film_transparent=True; sc.render.resolution_x=sc.render.resolution_y=160; sc.view_settings.view_transform='Standard'
 for o in sc.objects:
     if o.type=='MESH': o.hide_render=True; o.location=(0,0,0); o.rotation_euler=(0,0,0)

@@ -118,6 +118,8 @@ WEG=[(-78,80,-80,80),(58,130,-60,60),(-720,-540,-240,232),(884,948,-112,112),(11
 STEIN=[hx(x) for x in 'EBDDBC E6D2A6 F3E8D0 E0C99A EAD9C0 F0DCC0 E9C9A8 F1D9B0 E4D8CC D9DCD8 EBC3A4 F2E3BE'.split()]; ZIEGEL=[hx(x) for x in 'B4654A C27A56 A85A48 C98F6A'.split()]; MARK=[hx(x) for x in 'C0392B 1F6B4F 2B4C7E D9822B 7A2F45 E0B03A'.split()]; SCHIEFER=[hx(x) for x in '5A6470 636E7A 6C7680 7D8893 555E69'.split()]; ZINK=[hx(x) for x in '9AA5AE 8E9AA5 A5AEB4'.split()]
 roh=[]; lev=defaultdict(list)
 for e in lade('haeuser'):
+    # Modern TDF transmitter/attached annexes overlap the historical NE tower foundation.
+    if e.get('id') in (335260394,69034130,69034132,69034172,69034176): continue
     t=e['tags']; A,I=poly(e)
     if t['building'] in('tower','no') or t.get('location')=='underground': continue
     def zahl(k):

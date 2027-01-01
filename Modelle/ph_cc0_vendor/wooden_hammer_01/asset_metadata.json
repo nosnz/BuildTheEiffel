@@ -1,0 +1,64 @@
+{
+  "date_published": 1657843200,
+  "sponsors": [
+    "26820710"
+  ],
+  "name": "Wooden Hammer 01",
+  "type": 2,
+  "staging": null,
+  "authors": {
+    "James Ray Cock": "All"
+  },
+  "info": "Learn how to make this hammer and similar props [on our blog](https://blog.polyhaven.com/simple-prop-workflow/).",
+  "categories": [
+    "industrial",
+    "tools",
+    "props",
+    "collection: the_shed"
+  ],
+  "tags": [
+    "wooden",
+    "worn",
+    "used",
+    "old",
+    "dirty",
+    "mallet",
+    "nails",
+    "woodwork",
+    "workshop",
+    "metal",
+    "hammer",
+    "hardware",
+    "craftsmanship"
+  ],
+  "max_resolution": [
+    8192,
+    8192
+  ],
+  "polycount": 3617,
+  "texel_density": 38572.31318693769,
+  "dimensions": [
+    111.81152239441872,
+    23.39816838502884,
+    279.15042638778687
+  ],
+  "files_hash": "c22831042768eda727123fc44399e4a897b99604",
+  "description": "Free 8K model of a worn wooden-handled hammer, with scratched metal head, paint flecks and dirt - perfect for workshop, tools, props and industrial scenes.",
+  "category_id": "f2f2acd5-3054-5459-9a57-69356a1a7250",
+  "category": "Tools & Equipment/Hand Tools/Hammers & Mallets",
+  "collections": [
+    "the_shed"
+  ],
+  "attributes": {
+    "condition": [
+      "worn"
+    ],
+    "material": [
+      "wood",
+      "metal"
+    ]
+  },
+  "img_version": "943e00ed",
+  "download_count": 15844,
+  "thumbnail_url": "https://cdn.polyhaven.com/asset_img/thumbs/wooden_hammer_01.png?width=256&height=256&format=webp&v=943e00ed"
+}

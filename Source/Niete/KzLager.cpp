@@ -1,7 +1,9 @@
-﻿// Fuellt die Welt: Material und Wagen auf der Baustelle, Gaerten im Vorort, Tauben, Leute mit Aufgaben. Alles in Metern
+// Fuellt die Welt: Material und Wagen auf der Baustelle, Gaerten im Vorort, Tauben, Leute mit Aufgaben. Alles in Metern
 #include "KzWelt.h"
 #include "KzParis.h"
 #include "Components/InstancedStaticMeshComponent.h"
+#include "Components/TextRenderComponent.h"
+#include "KzSprache.h"
 #include "Engine/StaticMesh.h"
 static float Zf(int32 I) { return FMath::Frac(FMath::Sin(I * 78.233f) * 43758.547f); }
 TArray<AKzWelt::FHind> AKzWelt::Hinder;
@@ -17,9 +19,9 @@ void AKzWelt::LagerBau()
 		{ TEXT("LTraeger"), -12, 20, 0 }, { TEXT("LTraeger"), -12, 23, 2 }, { TEXT("LBleche"), -3, 21, 90 }, { TEXT("LRohre"), 6, 22, 0 }, { TEXT("LGeruest"), 17, 25, 0 }, { TEXT("LFass"), 13, 19, 20 }, { TEXT("LMast"), -24, 16, 0 }, { TEXT("LMast"), 24, -16, 180 }, { TEXT("LSaecke"), -20, 19, 0 }, { TEXT("LKisten"), 22, 20, 40 },
 		{ TEXT("LSand"), -14, -22, 0 }, { TEXT("LZiegel"), -9.5f, -20, 5 }, { TEXT("LZiegel"), -7.8f, -20.2f, -4 }, { TEXT("LKarre"), -11, -18, 200 }, { TEXT("LTrommel"), -2, -21, 20 }, { TEXT("LTraeger"), 7, -22, 0 }, { TEXT("LBleche"), 15, -21, 0 }, { TEXT("LFass"), 20, -22, 60 }, { TEXT("LRohre"), 6.5f, -26, 0 }, { TEXT("LGeruest"), -21, -26, 180 },
 		{ TEXT("LWagen"), -47, 15, 180 }, { TEXT("LPause"), -47, 10.5f, 0 }, { TEXT("LWagen"), -47, -15, 0 }, { TEXT("LKisten"), -40, -13, 25 }, { TEXT("LMast"), -38, 9, 0 }, { TEXT("LPlan"), -38, -9, 0 }, { TEXT("LTraeger"), -47, -21, 0 }, { TEXT("LFass"), -40, 15, 0 },
-		// lose auf dem Baufeld, bis dort gebaut wird
-		{ TEXT("LTraeger"), 80, 24, 90 }, { TEXT("LBleche"), 86, 27, 0 }, { TEXT("LFass"), 92, 23, 30 }, { TEXT("LKisten"), 98, 28, 10 }, { TEXT("LSaecke"), 104, 34, 0 }, { TEXT("LTrommel"), 91, 34, 60 }, { TEXT("LZiegel"), 80, 34, 0 }, { TEXT("LSand"), 99, 38, 0 }, { TEXT("LKarre"), 95.6f, 36, 70 }, { TEXT("LGeruest"), 74, 38, 90 },
-		{ TEXT("LRohre"), 82, -24, 0 }, { TEXT("LKisten"), 90, -26, 40 }, { TEXT("LSand"), 97, -24, 0 }, { TEXT("LKarre"), 100.5f, -23, 200 }, { TEXT("LTraeger"), 94, -35, 0 }, { TEXT("LFass"), 86, -34, 0 }, { TEXT("LBleche"), 103, -32, 90 }, { TEXT("LSaecke"), 78, -33, 45 }, { TEXT("LZiegel"), 105, -38, 0 }, { TEXT("LTrommel"), 81, -39, 10 } };
+		// Storage bays: measured rows on the forge side (raw materials) and workbench side (finished steel).
+		{ TEXT("LTraeger"), 88, 27, 0 }, { TEXT("LTraeger"), 88, 31, 0 }, { TEXT("LBleche"), 96, 27, 90 }, { TEXT("LRohre"), 96, 31, 90 }, { TEXT("LKisten"), 103, 27, 0 }, { TEXT("LKisten"), 103, 31, 0 }, { TEXT("LFass"), 105.5f, 27, 0 }, { TEXT("LTrommel"), 105.5f, 31, 0 }, { TEXT("LKarre"), 100.5f, 35, 90 }, { TEXT("LGeruest"), 79, 35, 0 },
+		{ TEXT("LSand"), 88, -27, 0 }, { TEXT("LSand"), 88, -33, 0 }, { TEXT("LSaecke"), 96, -27, 0 }, { TEXT("LSaecke"), 96, -31, 0 }, { TEXT("LZiegel"), 103, -27, 0 }, { TEXT("LZiegel"), 103, -30, 0 }, { TEXT("LFass"), 105.5f, -27, 0 }, { TEXT("LTrommel"), 105.5f, -31, 0 }, { TEXT("LKarre"), 100.5f, -35, 270 }, { TEXT("LKisten"), 79, -35, 0 } };
 	static const FO Vor[] = {
 		{ TEXT("LBeet"), 1.5f, 15.5f, 0 }, { TEXT("LBeet"), 1.5f, 18.3f, 0 }, { TEXT("LSchaukel"), -14, 22, 0 }, { TEXT("LGartentisch"), -5, 22.5f, 30 }, { TEXT("LVogel"), 6, 14.5f, 0 }, { TEXT("LHund"), 3.5f, -15.5f, 0 }, { TEXT("LBeet"), -13, -23, 90 }, { TEXT("LGartentisch"), 0, -26, 0 }, { TEXT("LVogel"), -2, -14, 40 }, { TEXT("LBeet"), 3, -35, 0 }, { TEXT("LSchaukel"), 0, 38, 20 }, { TEXT("LGartentisch"), -7, 53, 0 }, { TEXT("LBeet"), 2, 46, 0 }, { TEXT("LHund"), 3, -52, 0 },
 		{ TEXT("LTonne"), 9.35f, 16, 0 }, { TEXT("LTonne"), 9.35f, -13.5f, 0 }, { TEXT("LTonne"), 9.35f, 46, 0 }, { TEXT("LTonne"), 9.35f, -44, 0 }, { TEXT("LTonne"), 26.3f, -9, 180 }, { TEXT("LTonne"), 26.3f, 29, 180 }, { TEXT("LTonne"), 26.3f, -51, 180 }, { TEXT("LRad"), 9.1f, 9, 90 }, { TEXT("LRad"), 9.1f, -20, 90 }, { TEXT("LRad"), 26.5f, 12, 90 },
@@ -38,18 +40,77 @@ void AKzWelt::LagerBau()
 			if (!bM) for (int32 C = 0; C < Kz::BX * Kz::BY; ++C) { const FVector2D V = FVector2D(FRotator(0, H.G, 0).UnrotateVector(FVector(Kz::ZellOrt(C) - H.O, 0))) - H.Mi; if (FMath::Abs(V.X) < H.H.X + 1 && FMath::Abs(V.Y) < H.H.Y + 1) H.Zellen.Add(C); } H.bMine = bM; Hinder.Add(H);
 		}
 	};
-	Reihe(Bau, UE_ARRAY_COUNT(Bau), false); Reihe(Vor, UE_ARRAY_COUNT(Vor), true);
+	Reihe(Bau, UE_ARRAY_COUNT(Bau), false); Reihe(Vor, UE_ARRAY_COUNT(Vor), true);	// Authored yard furniture: organised work surfaces rather than disconnected props.
+	// These low, purely visual planks do not alter collision or interactible stations.
+	{
+		auto* Plattform = Schar(TEXT("SM_Block"), false); Plattform->SetRelativeScale3D(FVector(1 / W)); Plattform->SetCullDistances(7500, 10000);
+		auto Brett = [&](const FVector& P, const FVector& Abm, const FLinearColor& Farbton) {
+			const int32 Index = Plattform->AddInstance(FTransform(FRotator::ZeroRotator, P * 100, Abm)); Setz(Plattform, Index, Farbton);
+		};
+		const FLinearColor Dunkelholz(.22f, .16f, .105f), Moosgruen(.16f, .24f, .19f);
+		for (int32 Geraet = 0; Geraet < 2; ++Geraet) {
+			const FVector Mitte = TrainOrt(Geraet);
+			// Compact wooden work decks make both training stations look installed in the yard.
+			Brett(Mitte + FVector(0, 0, -.006), FVector(4.4, 3.25, .040), Dunkelholz);
+			for (int32 BrettNr = 0; BrettNr < 12; ++BrettNr) {
+				const float Hellig = .86f + .18f * Zf(BrettNr + Geraet * 31); Brett(Mitte + FVector((BrettNr - 5.5) * .35, 0, .015), FVector(.342, 3.03, .020), FLinearColor(.32f, .23f, .15f) * Hellig);
+			}
+			for (int32 Seite : {-1, 1}) Brett(Mitte + FVector(0, Seite * 1.57, .018), FVector(4.4, .11, .027), Moosgruen);
+		}
+		// Short stone verge markers frame the two service lanes, with clear openings.
+		for (int32 Seite : {-1, 1}) for (int32 Marker = 0; Marker < 16; ++Marker) {
+			const float X = 76.f + Marker * 2.85f; if (X > 94 && X < 100) continue;
+			Brett(FVector(X, Seite * 46.7f, .018f), FVector(2.45, .085, .022), FLinearColor(.38f, .30f, .20f) * (.93f + .14f * Zf(Marker + 17)));
+		}
+		Plattform->MarkRenderStateDirty();
+	}
+	{ // Installed workshop and foundry, linked by a low service lane and two organised storage decks.
+		auto* WerkstattBoden=Schar(TEXT("SM_Block"),false); WerkstattBoden->SetRelativeScale3D(FVector(1/W));
+		auto Teil=[&](FVector P,FVector Abm,FLinearColor F){const int32 I=WerkstattBoden->AddInstance(FTransform(FRotator::ZeroRotator,P*100,Abm));Setz(WerkstattBoden,I,F);};
+		const FVector Schmiede=AktOrt(0), Tisch=AktOrt(1);
+        const FLinearColor Stein(.36f,.29f,.22f), Holz(.28f,.185f,.105f), Rand(.43f,.34f,.23f), Weg(.42f,.34f,.25f);
+        // Independent, movable station foundations; coordinates authored in metres local to centre.
+        for(int32 H=0;H<FKzStand::HandWerkMax;++H){auto* C=Schar(TEXT("SM_Block"),false);C->SetRelativeScale3D(FVector(1/W));C->SetRelativeLocation((H<2?((H&1)?Tisch:Schmiede):FVector(10000,10000,-1000))*100/W);C->SetVisibility(H<2,true);HandStationBoden.Add(C);auto Fliese=[&](FVector P,FVector Abm,FLinearColor F){const int32 I=C->AddInstance(FTransform(FRotator::ZeroRotator,P*100,Abm));Setz(C,I,F);};
+        if(!(H&1)){Fliese(FVector(0,0,.001),FVector(5.8,5.8,.009),Stein*.72f);for(int32 X=0;X<8;++X)for(int32 Y=0;Y<8;++Y)Fliese(FVector((X-3.5)*.695,(Y-3.5)*.695,.009),FVector(.665,.665,.013),Stein*(.85f+.25f*Zf(X*19+Y+1)));}
+        else{Fliese(FVector(0,0,.001),FVector(5.8,5.8,.008),Holz*.75f);for(int32 J=0;J<16;++J)Fliese(FVector((J-7.5)*.35,0,.009),FVector(.338,5.52,.012),Holz*(.84f+.27f*Zf(J+12)));}
+        for(int32 S:{-1,1})Fliese(FVector(0,S*2.83,.012),FVector(5.8,.12,.012),Rand);C->MarkRenderStateDirty();}
+        HandStationDaecher.SetNum(FKzStand::HandWerkMax);
+        for(int32 Slot=1;Slot<FKzStand::HandWerkMax;Slot+=2){
+            if(Netz(TEXT("SM_Art_WorkCanopy"))){auto* Roof=Schar(TEXT("SM_Art_WorkCanopy"));HandStationDaecher[Slot]=Roof;Roof->SetRelativeScale3D(FVector(1/W));Roof->SetRelativeLocation((Slot==1?Tisch:FVector(10000,10000,-1000))*100/W);Roof->SetVisibility(Slot==1,true);const int32 R=Roof->AddInstance(FTransform(FRotator::ZeroRotator,FVector::ZeroVector,FVector(.58,.90,1)));Setz(Roof,R,FLinearColor::White);
+                if(Slot==1){HandStationDach=Roof;HandStationDachGeist=Schar(TEXT("SM_Art_WorkCanopy"),false);if(HandStationDachGeist)HandStationDachGeist->SetRelativeScale3D(FVector(1/W));}
+                for(float X:{-2.436f,0.f,2.436f})for(float Y:{-2.43f,2.43f}){if(X==0.f&&Y<0.f)continue;FHind H;H.O=FVector2D(Tisch)+FVector2D(X,Y);H.H=FVector2D(.16,.16);H.bWeg=Slot!=1;DachHind[Slot].Add(Hinder.Add(H));}}
+            if(HandStationen.IsValidIndex(Slot)&&HandStationen[Slot]){
+                auto Zubehoer=[&](const TCHAR* Name,FVector Meter,FRotator Dreh,float Gr){if(UStaticMesh* Mesh=Netz(Name)){auto* C=NewObject<UStaticMeshComponent>(this);C->SetStaticMesh(Mesh);C->SetMobility(EComponentMobility::Movable);C->SetCollisionEnabled(ECollisionEnabled::NoCollision);C->SetupAttachment(HandStationen[Slot].Get());C->SetRelativeTransform(FTransform(Dreh,Meter*100,FVector(Gr)));C->ComponentTags.Add(Slot==1?TEXT("PH_WorkbenchProp"):TEXT("PH_ExtraWorkbenchProp"));C->RegisterComponent();C->SetVisibility(Slot==1,true);}};
+                Zubehoer(TEXT("SM_PH_Crate"),FVector(-.86,.03,.277),FRotator::ZeroRotator,.70f);Zubehoer(TEXT("SM_PH_WoodHammer"),FVector(-.85,-.31,1.04),FRotator(-90,0,0),1.f);Zubehoer(TEXT("SM_PH_Pipe01"),FVector(.92,-.15,.342),FRotator(-90,0,0),.60f);
+            }
+        }
+        // Keep the factory footprint buildable: lane markings are flush and no physical obstruction.
+		Teil(FVector(119.1,0,.003),FVector(2.0,33.6,.01),Weg);
+		for(int32 J=-16;J<=16;++J) for(int32 S:{-1,1}) Teil(FVector(119.1+S*1.04,J+.15,.009),FVector(.16,.83,.009),Rand);
+		for(int32 S:{-1,1}) {
+			Teil(FVector(116.9,16*S,.004),FVector(4.0,2.15,.011),Weg);
+			for(int32 I=0;I<3;++I) {
+				const float X=88.f+7.7f*I, Y=29.f*S;
+				Teil(FVector(X,Y,.004),FVector(6.6,9.1,.009),(S<0?Stein:Holz)*.76f);
+				for(int32 K:{-1,1}) Teil(FVector(X,Y+K*4.50f,.010),FVector(6.6,.13,.01),Rand);
+			}
+		}
+		// A quiet cross-yard link toward the tower, interrupted by construction rather than fencing it in.
+		for(int32 J=0;J<13;++J) Teil(FVector(72.f+3.4f*J,12,.006),FVector(2.9,.18,.009),Weg*.92f);
+		WerkstattBoden->MarkRenderStateDirty();
+	}
 	{ // Bauzaun an den langen Seiten, zwischendurch offen
 		auto* C = Schar(TEXT("SM_G_LZaun")); C->SetRelativeScale3D(FVector(1 / W)); for (int32 S = -1; S < 2; S += 2) for (float X = 74; X < 122; X += 3.05f) { const FVector2D P(X, S * 60.5f); bool bWeg = false; for (const FVector& F : Fest) bWeg |= FVector2D::Distance(FVector2D(F), P) < 2; if (bWeg || (X > 95 && X < 99)) continue; C->AddInstance(FTransform(FRotator(0, 90, 0), FVector(P, .02) * 100)); FHind H; H.O = P; H.G = 90; H.H = FVector2D(.12, 1.5); Hinder.Add(H); } for (int32 I = 0; I < C->GetInstanceCount(); ++I) Setz(C, I, FLinearColor::White);
 	}
-	Tauben = Schar(TEXT("SM_G_STaube")); Tauben->SetRelativeScale3D(FVector(1 / W)); Tauben->SetBoundsScale(100); Tauben->SetCullDistances(9000, 11000); TArray<FTransform> T; T.Init(FTransform(FQuat::Identity, FVector(0, 0, -900000)), 60); Tauben->AddInstances(T, false); for (int32 I = 0; I < 60; ++I) { const float H = .7f + .6f * Zf(I + 5); Setz(Tauben, I, FLinearColor(H, H, H)); } LagerNr = MAX_uint32;
+	RohLagerBau(); Tauben = Schar(TEXT("SM_G_STaube")); Tauben->SetRelativeScale3D(FVector(1 / W)); Tauben->SetBoundsScale(100); Tauben->SetCullDistances(9000, 11000); TArray<FTransform> T; T.Init(FTransform(FQuat::Identity, FVector(0, 0, -900000)), 60); Tauben->AddInstances(T, false); for (int32 I = 0; I < 60; ++I) { const float H = .7f + .6f * Zf(I + 5); Setz(Tauben, I, FLinearColor(H, H, H)); } LagerNr = MAX_uint32;
 }
 // Was auf dem Baufeld lose herumliegt, macht Maschinen und Baendern Platz
 void AKzWelt::Lager(const FKzStand& S, float Dt)
 {
+	RohLagerAktualisieren(S);
 	if (LagerNr != S.NetzNr)
 	{
-		LagerNr = S.NetzNr; for (FHind& H : Hinder) { if (!H.Zellen.Num()) continue; bool b = false; for (int32 C : H.Zellen) if (S.Band[C] || S.Dampf.Contains(C) || S.MaschineBei(C) > 0 || Kz::Gesperrt(C % Kz::BX, C / Kz::BX)) { b = true; break; } if (b == H.bWeg) continue; H.bWeg = b; FTransform T; LagerK[H.K]->GetInstanceTransform(H.I, T); T.SetScale3D(FVector(b ? .0001f : 1.f)); LagerK[H.K]->UpdateInstanceTransform(H.I, T, false, true, true); }
+		LagerNr = S.NetzNr; for (FHind& H : Hinder) { if (!H.Zellen.Num()) continue; bool b = false; for (int32 C : H.Zellen) if (S.Band[C] || S.Dampf.Contains(C) || S.MaschineBei(C) > 0 || S.Gesperrt(C % Kz::BX, C / Kz::BX)) { b = true; break; } if (b == H.bWeg) continue; H.bWeg = b; FTransform T; LagerK[H.K]->GetInstanceTransform(H.I, T); T.SetScale3D(FVector(b ? .0001f : 1.f)); LagerK[H.K]->UpdateInstanceTransform(H.I, T, false, true, true); }
 	}
 	const bool bMi = bMine; Tauben->SetVisibility(!bMi && bLauf); if (!bLauf) return; const FVector2D Ich = FVector2D(Fuesse) / 100;
 	if (!bMi) // Tauben picken und fliegen auf, wenn jemand kommt
@@ -61,7 +122,7 @@ void AKzWelt::Lager(const FKzStand& S, float Dt)
 			if (TaubT[G] < 24) { const float t = FMath::Max(0.f, TaubT[G] - Zf(I * 5) * .5f), Zu = FMath::Clamp((24 - TaubT[G]) / 4, 0.f, 1.f), W0 = FMath::DegreesToRadians(200 + 90 * Zf(I) + G * 40), Hin = FMath::Min(t * 7, 60.f) * Zu, Ho = FMath::Min(t * 3.4f, 24.f) * Glatt3(Zu); P += FVector(FMath::Cos(W0) * Hin, FMath::Sin(W0) * Hin, Ho); if (t > 0) { Pick = 0; Yw = FMath::RadiansToDegrees(W0) + (Zu < 1 ? 180 : 0); Rol = 28 * FMath::Sin(Uhr * 34 + I); } }
 			T.Add(FTransform(FRotator(-Pick, Yw, Rol), P * 100, FVector(1.25f)));
 		}
-		Tauben->BatchUpdateInstancesTransforms(0, T, false, true, true);
+		Tauben->BatchUpdateInstancesTransforms(0, T, false, false, true);
 	}
 	auto Leut = [&](const FVector& P, float D, float An, int32 Zg, int32 I, float Te = 0, float Ga = 0) { FArbeiter A; A.P = P; A.Dreh = D; A.An = An; A.Zeug = Zg; A.Tempo = Te; A.Gang = Ga; A.Ph = Uhr * (.6f + .14f * Zf(I)) + Zf(I * 9); A.F = Tuch(I); Arbeiter.Add(A); };
 	auto Weg = [&](const FVector2D& A, const FVector2D& B, float V, float Ph, int32 Zg, int32 I) { const float L = (float)FVector2D::Distance(A, B), Pau = 3, U = FMath::Fmod(Uhr + Ph * 40, 2 * (L / V + Pau)), H = L / V + Pau; const bool bR = U > H; const float u = bR ? U - H : U, s = FMath::Clamp(u * V, 0.f, L); const FVector2D P = FMath::Lerp(bR ? B : A, bR ? A : B, (double)(s / L)), D = bR ? A - B : B - A; Leut(FVector(P, .02), (float)FMath::RadiansToDegrees(FMath::Atan2(D.Y, D.X)), 0, Zg, I, s > 0 && s < L ? V : 0, s * 1.5f); }; // hin und her, am Ende kurz stehen bleiben
@@ -71,9 +132,39 @@ void AKzWelt::Lager(const FKzStand& S, float Dt)
 		Weg({ 74, 45.6 }, { 120, 45.6 }, 1.5f, .1f, 0, 60); Weg({ 122, 45.9 }, { 90, 46.1 }, 1.3f, .6f, -1, 61); Weg({ 78, -45.6 }, { 119, -45.6 }, 1.4f, .3f, 3, 62); Weg({ -28, 14 }, { 30, 14 }, 1.4f, .5f, 0, 63); Weg({ 28, -14 }, { -30, -14.5 }, 1.5f, .8f, 7, 64); Weg({ -36, 4 }, { -36, -7 }, 1.2f, .2f, -1, 65); Weg({ 34, -12 }, { 34, 12 }, 1.3f, .7f, 1, 66);
 		for (int32 K = 0; K < 3; ++K) Leut(FVector(80.5f + (K - 1) * 1.3f, 46.3f, .02), 90 + (K - 1) * 20, 0, -1, 70 + K);
 	}
-	else { const FVector2D M(MineO()); Weg(M + FVector2D(14.9, -62), M + FVector2D(14.9, 60), 1.4f, .2f, -1, 80); Weg(M + FVector2D(14.5, 55), M + FVector2D(14.5, -40), 1.2f, .7f, -1, 81); Weg(M + FVector2D(24.7, -58), M + FVector2D(24.7, 62), 1.3f, .5f, -1, 82); Weg(M + FVector2D(24.9, 40), M + FVector2D(24.9, -66), 1.5f, .1f, -1, 83); Leut(MineO() + FVector(-.4, 17, 0), -20, 1, 7, 84); Leut(MineO() + FVector(29.4, 9, 0), 0, 1, 7, 85); Leut(MineO() + FVector(3, -29, 0), 120, 0, -1, 86); }
+		// Purchased hand workers stand by the actual movable station, not an unrelated decorative location.
+	if(!bMi)for(int32 I=0;I<S.HandStaffCount;++I){const int32 Job=S.HandStaffJob[I],Station=S.HandStaffPlace[I];if(Job<0||!S.HatHandWerk(Station))continue;const bool Forge=!(Station&1);const FRotator RD(0,S.WerkDreh[Station]*90,0);int32 Rank=0;for(int32 J=0;J<I;++J)if(S.HandStaffPlace[J]==Station&&S.HandStaffJob[J]>=0)++Rank;const float Yaw=Forge&&Rank==1?0.f:90.f;const FVector Anchor=Forge?(Rank==1?FVector(-1.75,-.10,.02):FVector(.48,-1.745,.02)):(Rank==0?FVector(1.084,-.897,.02):Rank==1?FVector(0,-1.08,.02):FVector(-1.084,-1.08,.02));const FVector P=S.HandWerkOrt(Station)+RD.RotateVector(Anchor);const float Swing=S.HandStaffSwing[I];Leut(P,RD.Yaw+Yaw,Swing>0?FMath::Clamp(Swing/.12f,0.f,1.f):0.f,Forge?Kz::ZeugZahl:0,130+I,Forge?-1.f:-2.f);Arbeiter.Last().Ph=1.f-FMath::Clamp(Swing/.65f,0.f,1.f);}
+	// No decorative NPC pedestrians in the suburb. Only workers hired for actual mine automation appear here.
+	int32 WorkerTargets[5];if(bMi)S.MineWorkerTargets(WorkerTargets);
+	if (bMi) for (int32 Slot = 0; Slot < FMath::Clamp(S.SkillLevel(Kz::SKMineWorkers),0,5); ++Slot) {
+		const int32 ZielNr = WorkerTargets[Slot];
+		const bool bVoll = (S.AutoMax() - S.Fuhre[1][0] - S.Fuhre[1][1]).M <= 0;
+		if (bVoll || !S.Knollen.IsValidIndex(ZielNr)) { const FVector2D Pause(7.6, -7.5 + Slot * 1.3); Leut(MineO() + FVector(Pause, S.GartenZ(Pause.X, Pause.Y) + .025), 180, 0, -1, 110 + Slot); continue; }
+		const auto& Knoten = S.Knollen[ZielNr]; const float SollH = S.GartenZ(Knoten.X, Knoten.Y);
+		const float Abstand = FMath::Clamp(Knoten.Gr * .48f + .65f, .72f, 1.2f);
+		FVector2D Position(Knoten.X, Knoten.Y), Richtung(1, 0); float Best = 1e9f;
+		// Pick a nearby standable spot on the exposed slope, never float in a shaft.
+		for (int32 Versuch = 0; Versuch < 8; ++Versuch) {
+			const float Winkel = Slot * 2.399963f + ZielNr * .37f + Versuch * PI / 4; const FVector2D Seit(FMath::Cos(Winkel), FMath::Sin(Winkel));
+			const FVector2D Kandidat(Knoten.X + Seit.X * Abstand, Knoten.Y + Seit.Y * Abstand);
+			const float Fehler = FMath::Abs(S.GartenZ(Kandidat.X, Kandidat.Y) - SollH);
+			if (Fehler < Best) { Best = Fehler; Position = Kandidat; Richtung = Seit; }
+		}
+		const float BodenH = S.GartenZ(Position.X, Position.Y); const float D = FMath::RadiansToDegrees(FMath::Atan2(-Richtung.Y, -Richtung.X));
+		Leut(MineO() + FVector(Position, BodenH + .025), D, 1, Kz::ZeugZahl + (S.Frei(Knoten) ? 1 : 0), 110 + Slot);
+	}
 }
 bool AKzWelt::LagerSchieb(FVector2D& P, float R) // haelt Spieler und Ente aus allem heraus, was hier steht
 {
 	bool b = false; for (const FHind& H : Hinder) { if (H.bWeg || FMath::Abs(P.X - H.O.X) > 8 || FMath::Abs(P.Y - H.O.Y) > 8) continue; const FRotator D(0, H.G, 0); FVector2D L = FVector2D(D.UnrotateVector(FVector(P - H.O, 0))) - H.Mi; const double A = H.H.X + R - FMath::Abs(L.X), C = H.H.Y + R - FMath::Abs(L.Y); if (A <= 0 || C <= 0) continue; if (A < C) L.X += L.X < 0 ? -A : A; else L.Y += L.Y < 0 ? -C : C; P = H.O + FVector2D(D.RotateVector(FVector(L + H.Mi, 0))); b = true; } return b;
+}
+
+void AKzWelt::WerkStationen(const FKzStand& S)
+{
+    for(int32 I=0;I<FKzStand::HandWerkMax;++I){if(WerkAktZelle[I]==S.WerkZelle[I]&&WerkAktDreh[I]==S.WerkDreh[I])continue;const bool Active=S.HatHandWerk(I);const FVector P=S.HandWerkOrt(I);const FRotator D(0,S.WerkDreh[I]*90.f,0);WerkAktZelle[I]=S.WerkZelle[I];WerkAktDreh[I]=S.WerkDreh[I];
+        if(HandStationen.IsValidIndex(I)&&HandStationen[I]){HandStationen[I]->SetRelativeLocationAndRotation((P+FVector(0,0,.02))*100/W,FRotator(0,D.Yaw+((I&1)?180.f:0.f),0));HandStationen[I]->SetVisibility(Active,true);}
+        if(HandStationBoden.IsValidIndex(I)&&HandStationBoden[I]){HandStationBoden[I]->SetRelativeLocationAndRotation(P*100/W,D);HandStationBoden[I]->SetVisibility(Active,true);}
+        if(HandStationDaecher.IsValidIndex(I)&&HandStationDaecher[I]){HandStationDaecher[I]->SetRelativeLocationAndRotation(P*100/W,D);HandStationDaecher[I]->SetVisibility(Active,true);}
+        int32 Index=0;for(float X:{-2.436f,0.f,2.436f})for(float Y:{-2.43f,2.43f}){if(X==0.f&&Y<0.f)continue;if(DachHind[I].IsValidIndex(Index)&&Hinder.IsValidIndex(DachHind[I][Index])){auto& H=Hinder[DachHind[I][Index]];H.O=FVector2D(P)+FVector2D(D.RotateVector(FVector(X,Y,0)));H.G=D.Yaw;H.bWeg=!Active;}++Index;}
+    }
 }

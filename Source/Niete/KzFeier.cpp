@@ -12,7 +12,7 @@ void AKzWelt::FestBau()
 {
 	for (const TCHAR* N : { TEXT("SM_G_Feier"), TEXT("SM_G_FeierBand"), TEXT("SM_G_Luftschiff"), TEXT("SM_G_Kiste"), TEXT("SM_G_Schirm") })
 	{
-		auto* C = NewObject<UStaticMeshComponent>(this); C->SetStaticMesh(Netz(N)); C->SetCollisionEnabled(ECollisionEnabled::NoCollision); C->SetMobility(EComponentMobility::Movable); C->SetupAttachment(RootComponent); C->RegisterComponent(); C->SetRelativeScale3D(FVector(1 / W)); C->SetVisibility(false); FestK.Add(C);
+		auto* C = NewObject<UStaticMeshComponent>(this); C->SetStaticMesh(Netz(N)); ArtOberflaechen(C); C->SetCollisionEnabled(ECollisionEnabled::NoCollision); C->SetMobility(EComponentMobility::Movable); C->SetupAttachment(RootComponent); C->RegisterComponent(); C->SetRelativeScale3D(FVector(1 / W)); C->SetVisibility(false); FestK.Add(C);
 	}
 	for (int32 I = 0; I < 2; ++I) FestK[I]->SetRelativeLocation(FeierOrt() * Fz);
 	Gaeste = Schar(TEXT("SM_F_Gast")); Gaeste->SetRelativeScale3D(FVector(1 / W)); Gaeste->SetBoundsScale(20); for (const TCHAR* N : { TEXT("SM_G_Dampf"), TEXT("SM_G_DampfRad") }) { auto* C = Schar(N); C->SetRelativeScale3D(FVector(1 / W)); C->SetBoundsScale(20); DampfK.Add(C); }
@@ -33,7 +33,7 @@ void AKzWelt::Fest(const FKzStand& S, float Dt)
 			const int32 R = I / 2 % 3, Q = I / 6; const float Se = I & 1 ? 1.f : -1.f, An = Sanft((FeierT - 1.2f * Zufall(I)) / 7); const FVector Z(45.5 + Q * 2 + Zufall(I + 9) * .7, Se * (5.6 + R * 1.25 + Zufall(I + 40) * .4), .05), A(Z.X - 8 + 14 * Zufall(I + 70), Se * (34 + 8 * Zufall(I + 3)), .05); FVector P = FMath::Lerp(A, Z, (double)An);
 			const float Geht = An > .001f && An < .999f ? 1.f : 0.f; P.Z += Geht * FMath::Abs(FMath::Sin(Uhr * 8 + I)) * .06 + Jubel * FMath::Abs(FMath::Sin(Uhr * (5 + 2 * Zufall(I)) + I)) * .32; const float D = Geht > 0 ? (Se > 0 ? -90.f : 90.f) : FMath::RadiansToDegrees(FMath::Atan2(-P.Y, 50 - P.X)); G.Add(FTransform(FRotator(0, D, Jubel * 6 * FMath::Sin(Uhr * 9 + I)), P * 100, FVector(1.2f + .25f * Zufall(I + 21))));
 		}
-		if (Gaeste->GetInstanceCount() != Zahl) { Gaeste->ClearInstances(); Gaeste->AddInstances(G, false); for (int32 I = 0; I < Zahl; ++I) Setz(Gaeste, I, FMath::Lerp(FLinearColor(.16f, .13f, .11f), Farbe(I), .28f)); Gaeste->MarkRenderStateDirty(); } else Gaeste->BatchUpdateInstancesTransforms(0, G, false, true, true);
+		if (Gaeste->GetInstanceCount() != Zahl) { Gaeste->ClearInstances(); Gaeste->AddInstances(G, false); for (int32 I = 0; I < Zahl; ++I) Setz(Gaeste, I, FMath::Lerp(FLinearColor(.16f, .13f, .11f), Farbe(I), .28f)); Gaeste->MarkRenderStateDirty(); } else Gaeste->BatchUpdateInstancesTransforms(0, G, false, false, true);
 		if (S.bSchnitt && Dt > 0 && GastT < 40)
 		{
 			if ((RakT -= Dt) <= 0 && Raketen.Num() < 5) { RakT = FMath::FRandRange(.35f, .9f); const float A = FMath::FRand() * 2 * PI; const FVector P(-10 + FMath::Cos(A) * FMath::FRandRange(20.f, 60.f), FMath::Sin(A) * 75, 0); Raketen.Add(FVector4(P, FMath::FRandRange(48.f, 120.f))); if (BeimFest) BeimFest(0, P); }
@@ -55,12 +55,12 @@ void AKzWelt::Fest(const FKzStand& S, float Dt)
 	}
 	// ---- Dampfmaschinen
 	TArray<FTransform> M, R; if (!bMine) for (int32 C : S.Dampf) { const FTransform T(FVector(Kz::ZellOrt(C), .02) * 100); M.Add(T); R.Add(FTransform(FRotator(-Uhr * 240, 0, 0), FVector(62, 66, 80)) * T); if (Dt > 0 && FMath::FRand() < Dt * 7 && Teile.Num() < 200) { FTeil Q; Q.P = FVector(Kz::ZellOrt(C) + FVector2D(-.3, -.1), 2.75) * Fz; Q.V = FVector(FMath::FRandRange(-4.f, 8.f), FMath::FRandRange(-4.f, 4.f), FMath::FRandRange(16.f, 26.f)); Q.Sk = 0; Q.Dauer = 1.5f; Q.Gr = FMath::FRandRange(.016f, .03f); const float H = FMath::FRandRange(.6f, .9f); Q.F = FLinearColor(H, H, H, .1f); Q.Dr = FMath::VRand() * 60; Teile.Add(Q); } }
-	for (int32 I = 0; I < 2; ++I) { auto* C = DampfK[I].Get(); const auto& T = I ? R : M; if (C->GetInstanceCount() != T.Num()) { C->ClearInstances(); if (T.Num()) C->AddInstances(T, false); for (int32 J = 0; J < T.Num(); ++J) Setz(C, J, FLinearColor(1, 1, 1)); C->MarkRenderStateDirty(); } else if (T.Num()) C->BatchUpdateInstancesTransforms(0, T, false, true, true); }
+	for (int32 I = 0; I < 2; ++I) { auto* C = DampfK[I].Get(); const auto& T = I ? R : M; if (C->GetInstanceCount() != T.Num()) { C->ClearInstances(); if (T.Num()) C->AddInstances(T, false); for (int32 J = 0; J < T.Num(); ++J) Setz(C, J, FLinearColor(1, 1, 1)); C->MarkRenderStateDirty(); } else if (T.Num()) C->BatchUpdateInstancesTransforms(0, T, false, false, true); }
 }
 void AKzWelt::Stimme(const FKzStand& S, float Dt, FLinearColor& Ho, FLinearColor& Ob, float& Nebel, float& Sterne) // Licht und Himmel der besonderen Tage
 {
 	struct FTag { const TCHAR* Ho, * Ob; float K, So; const TCHAR* Sf; float Li, Ne, St; }; static const FTag Tg[Kz::StimmZahl] = { { TEXT("FF9450"), TEXT("5B4A92"), .8f, 3.4f, TEXT("FFB06A"), .9f, 1.3f, 0 }, { TEXT("DCE1E3"), TEXT("B4C1CB"), .85f, 2.3f, TEXT("E8F0F6"), 1.1f, 5, 0 }, { TEXT("22345E"), TEXT("070D24"), .92f, 1.9f, TEXT("A4BEFF"), 1.7f, 1, .8f }, { TEXT("FFC2C0"), TEXT("7D9FDC"), .75f, 3.5f, TEXT("FFD2BE"), 1, 1.6f, 0 }, { TEXT("F8D692"), TEXT("3F7DB6"), .7f, 4.4f, TEXT("FFDD9C"), 1, 1, 0 } };
-	const int32 I = bLauf ? S.Stimmung() : -1; const float Alt_ = StimmG; if (I != StimmI) { StimmG = FMath::Max(0.f, StimmG - Dt * .5f); if (StimmG <= 0 || StimmI < 0) StimmI = I; } else StimmG = FMath::Min(1.f, StimmG + (Dt > 0 ? Dt * .4f : 0)); float So = 4.6f, Li = 1; FLinearColor Sf(FColor(255, 234, 204));
-	if (StimmI >= 0) { const FTag& T = Tg[StimmI]; const float G = Sanft(StimmG); Ho = FMath::Lerp(Ho, FLinearColor(FColor::FromHex(T.Ho)), T.K * G); Ob = FMath::Lerp(Ob, FLinearColor(FColor::FromHex(T.Ob)), T.K * G); So = FMath::Lerp(So, T.So, G); Li = FMath::Lerp(1.f, T.Li, G); Sf = FMath::Lerp(Sf, FLinearColor(FColor::FromHex(T.Sf)), G); Nebel = FMath::Lerp(1.f, T.Ne, G); Sterne = T.St * G; }
+	const int32 I = bLauf ? S.Stimmung() : -1; const float Alt_ = StimmG; if (I != StimmI) { StimmG = FMath::Max(0.f, StimmG - Dt * .5f); if (StimmG <= 0 || StimmI < 0) StimmI = I; } else StimmG = FMath::Min(1.f, StimmG + (Dt > 0 ? Dt * .4f : 0)); float So = 4.65f, Li = 1.05f; FLinearColor Sf(FColor(255, 241, 218));
+	if (StimmI >= 0) { const FTag& T = Tg[StimmI]; const float G = Sanft(StimmG); Ho = FMath::Lerp(Ho, FLinearColor(FColor::FromHex(T.Ho)), T.K * G); Ob = FMath::Lerp(Ob, FLinearColor(FColor::FromHex(T.Ob)), T.K * G); So = FMath::Lerp(So, T.So, G); Li = FMath::Lerp(1.05f, T.Li * 1.2f, G); Sf = FMath::Lerp(Sf, FLinearColor(FColor::FromHex(T.Sf)), G); Nebel = FMath::Lerp(1.f, T.Ne, G); Sterne = T.St * G; }
 	if (Alt_ != StimmG || FMath::Abs(So - SonneS) > .001f) { SonneS = So; if (Dunkel <= 0) Sonne->SetIntensity(So); Sonne->SetLightColor(Sf); Licht->SetIntensity(Li); }
 }

@@ -1,0 +1,10 @@
+# Forge fire resource provenance (prepared, not yet integrated/verified)
+- Author: Thomas Iche, Unity Technologies Labs Paris. Professionally simulated in Houdini.
+- Official published source (28 Nov 2016): https://unity.com/blog/engine-platform/free-vfx-image-sequences-flipbooks
+- License: CC0 1.0 Universal, https://creativecommons.org/publicdomain/zero/1.0/ . Commercial game use, adaptation and redistribution allowed; engine independent.
+- Original direct ZIP: https://unity3d.com/files/labs/downloads/vfx/assets01/Flame02/Flame02-flipbooks.zip
+- Retrieved ZIP: UnityLabs_Flame02-flipbooks.zip, SHA256 F37B12CDAE090591D537ED3BB50396F03833A49864362BF665D6817B7282C954.
+- Original contains Flame02_16x4.exr and Flame02_16x4.tga (RGBA; 2048x1024). Created T_OfenFlamme.png losslessly from TGA; reordered BGRA to RGBA and corrected TGA bottom-origin. Alpha verified nonconstant 0..254. No synthetic fire placeholder.
+- 16 columns x 4 rows; 64 frames, ~24fps, linear frame interpolation. Unlit additive, no mipmap bleeding. 15 reusable cards/5 lights max, distance-budgeted; no collision or production/save changes. Larger 3D option if desired: JangaFX CC0 Small Camp Fire https://jangafx.com/software/embergen/download/free-vdb-animations (not downloaded).
+- Import when player has stopped: existing Blender in background runs Modelle/ofen_fire_export.py; UnrealEditor-Cmd executes Werkzeug/ofen_fire_import.py; package VFX is covered by /Game/KZ AlwaysCook. Existing mesh material slots preserved. Do not distribute until new actual visual tests pass.
+- QA: field forge cold/hot and manually smelting; low/high viewpoint beneath hood; move forge and test anchor, no light on hands, no mesh-through-hood/crucible. Auto furnace idle/running/blocked, level 1/150, move/demolish/switch map; no flames through metal, no ghosts, no detached light. Compare 720p & 1080p, daylight/night and multiple furnaces. Verify no perf spike with 50+ furnaces, only nearest five visual effects. Verify shipping cook and assets.

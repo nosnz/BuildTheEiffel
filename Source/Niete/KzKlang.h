@@ -1,11 +1,11 @@
-﻿// Alle Klaenge und die Musik werden berechnet, keine Aufnahmen
+// Alle Klaenge und die Musik werden berechnet, keine Aufnahmen
 #pragma once
 #include "CoreMinimal.h"
 #include "Components/SynthComponent.h"
 #include "Containers/SpscQueue.h"
 #include <atomic>
 #include "KzKlang.generated.h"
-enum class EKzTon : uint8 { Block, Kauf, Karte, Stufe, Gold, Knall, Klick, Nein };
+enum class EKzTon : uint8 { Block, Kauf, Karte, Stufe, Gold, Knall, Klick, Nein, TrainGut, TrainPerfekt };
 struct FKzTon { EKzTon Art = EKzTon::Klick; float Hoehe = 1, Laut = 1; };
 UCLASS()
 class UKzKlang : public USynthComponent

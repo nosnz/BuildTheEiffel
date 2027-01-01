@@ -1,0 +1,266 @@
+[
+  {
+    "asset": "rusted_spade_01",
+    "resolution": "2k",
+    "path": "rusted_spade_01\\rusted_spade_01_2k.gltf",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/rusted_spade_01/rusted_spade_01_2k.gltf",
+    "md5": "d94788e06395a2f1c795788396760fc1",
+    "bytes": 2799
+  },
+  {
+    "asset": "rusted_spade_01",
+    "resolution": "2k",
+    "path": "rusted_spade_01\\textures\\rusted_spade_01_arm_2k.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/rusted_spade_01/rusted_spade_01_arm_2k.jpg",
+    "md5": "93963d9bfc8d4692a490cc471f105b23",
+    "bytes": 2821399
+  },
+  {
+    "asset": "rusted_spade_01",
+    "resolution": "2k",
+    "path": "rusted_spade_01\\rusted_spade_01.bin",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/rusted_spade_01/rusted_spade_01.bin",
+    "md5": "711dd23b96e5083ab06623eb7660dacd",
+    "bytes": 281064
+  },
+  {
+    "asset": "rusted_spade_01",
+    "resolution": "2k",
+    "path": "rusted_spade_01\\textures\\rusted_spade_01_nor_gl_2k.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/rusted_spade_01/rusted_spade_01_nor_gl_2k.jpg",
+    "md5": "bafaa2fd8eed4d385604c67f934e76fa",
+    "bytes": 3131784
+  },
+  {
+    "asset": "rusted_spade_01",
+    "resolution": "2k",
+    "path": "rusted_spade_01\\textures\\rusted_spade_01_diff_2k.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/rusted_spade_01/rusted_spade_01_diff_2k.jpg",
+    "md5": "240e373fe93d4be79cf3eacc5f3f70eb",
+    "bytes": 2296492
+  },
+  {
+    "asset": "wooden_crate_01",
+    "resolution": "1k",
+    "path": "wooden_crate_01\\wooden_crate_01_1k.gltf",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/wooden_crate_01/wooden_crate_01_1k.gltf",
+    "md5": "33df4d2ae00186d4b64e878466c9e22e",
+    "bytes": 5612
+  },
+  {
+    "asset": "wooden_crate_01",
+    "resolution": "1k",
+    "path": "wooden_crate_01\\textures\\wooden_crate_01_diff_1k.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_crate_01/wooden_crate_01_diff_1k.jpg",
+    "md5": "266e0462d06e77c5745f66e89820544f",
+    "bytes": 711292
+  },
+  {
+    "asset": "wooden_crate_01",
+    "resolution": "1k",
+    "path": "wooden_crate_01\\textures\\wooden_crate_01_nor_gl_1k.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_crate_01/wooden_crate_01_nor_gl_1k.jpg",
+    "md5": "e31626a1fcf6f7062c2ffd9fc982b942",
+    "bytes": 594076
+  },
+  {
+    "asset": "wooden_crate_01",
+    "resolution": "1k",
+    "path": "wooden_crate_01\\wooden_crate_01.bin",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/wooden_crate_01/wooden_crate_01.bin",
+    "md5": "8318f76b0c24b5538ce23051dbcb79a0",
+    "bytes": 189408
+  },
+  {
+    "asset": "wooden_crate_01",
+    "resolution": "1k",
+    "path": "wooden_crate_01\\textures\\wooden_crate_01_arm_1k.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_crate_01/wooden_crate_01_arm_1k.jpg",
+    "md5": "67c4aeb1154af98f95516b21ef62291c",
+    "bytes": 776699
+  },
+  {
+    "asset": "modular_industrial_pipes_01",
+    "resolution": "1k",
+    "path": "modular_industrial_pipes_01\\modular_industrial_pipes_01_1k.gltf",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/modular_industrial_pipes_01/modular_industrial_pipes_01_1k.gltf",
+    "md5": "cb30fdf4d471374ba439bfd5a0c8105d",
+    "bytes": 15014
+  },
+  {
+    "asset": "modular_industrial_pipes_01",
+    "resolution": "1k",
+    "path": "modular_industrial_pipes_01\\textures\\modular_industrial_pipes_01_group02_arm_1k.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_industrial_pipes_01/modular_industrial_pipes_01_group02_arm_1k.jpg",
+    "md5": "088f90ba0d60c13ff0d6fc43cf734372",
+    "bytes": 898932
+  },
+  {
+    "asset": "modular_industrial_pipes_01",
+    "resolution": "1k",
+    "path": "modular_industrial_pipes_01\\textures\\modular_industrial_pipes_01_group01_diff_1k.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_industrial_pipes_01/modular_industrial_pipes_01_group01_diff_1k.jpg",
+    "md5": "28678434837d64476cb8d75d0314166e",
+    "bytes": 553576
+  },
+  {
+    "asset": "modular_industrial_pipes_01",
+    "resolution": "1k",
+    "path": "modular_industrial_pipes_01\\textures\\modular_industrial_pipes_01_group02_nor_gl_1k.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_industrial_pipes_01/modular_industrial_pipes_01_group02_nor_gl_1k.jpg",
+    "md5": "282735667b3cd6e2d0ef058f2c260740",
+    "bytes": 725187
+  },
+  {
+    "asset": "modular_industrial_pipes_01",
+    "resolution": "1k",
+    "path": "modular_industrial_pipes_01\\modular_industrial_pipes_01.bin",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/modular_industrial_pipes_01/modular_industrial_pipes_01.bin",
+    "md5": "a18d063dc719e19b9c20d2f8c0a8bec4",
+    "bytes": 515160
+  },
+  {
+    "asset": "modular_industrial_pipes_01",
+    "resolution": "1k",
+    "path": "modular_industrial_pipes_01\\textures\\modular_industrial_pipes_01_group01_nor_gl_1k.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_industrial_pipes_01/modular_industrial_pipes_01_group01_nor_gl_1k.jpg",
+    "md5": "a5d4deb3ea6772c0af1275edeab7dc94",
+    "bytes": 674568
+  },
+  {
+    "asset": "modular_industrial_pipes_01",
+    "resolution": "1k",
+    "path": "modular_industrial_pipes_01\\textures\\modular_industrial_pipes_01_group01_arm_1k.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_industrial_pipes_01/modular_industrial_pipes_01_group01_arm_1k.jpg",
+    "md5": "2ab8f10dc9ca832af70cd48183281f97",
+    "bytes": 860825
+  },
+  {
+    "asset": "modular_industrial_pipes_01",
+    "resolution": "1k",
+    "path": "modular_industrial_pipes_01\\textures\\modular_industrial_pipes_01_group02_diff_1k.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_industrial_pipes_01/modular_industrial_pipes_01_group02_diff_1k.jpg",
+    "md5": "d3d951f471cfcd15e89cedcd43d28606",
+    "bytes": 580676
+  },
+  {
+    "asset": "wooden_hammer_01",
+    "resolution": "2k",
+    "path": "wooden_hammer_01\\wooden_hammer_01_2k.gltf",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/wooden_hammer_01/wooden_hammer_01_2k.gltf",
+    "md5": "66ca1b244adbdc13610d98f11ae72726",
+    "bytes": 2709
+  },
+  {
+    "asset": "wooden_hammer_01",
+    "resolution": "2k",
+    "path": "wooden_hammer_01\\wooden_hammer_01.bin",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/wooden_hammer_01/wooden_hammer_01.bin",
+    "md5": "1c6495d23cf3d120897a1655f93750e5",
+    "bytes": 101960
+  },
+  {
+    "asset": "wooden_hammer_01",
+    "resolution": "2k",
+    "path": "wooden_hammer_01\\textures\\wooden_hammer_01_arm_2k.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/wooden_hammer_01/wooden_hammer_01_arm_2k.jpg",
+    "md5": "9883f3be2b7ed6145bfd5c25ced54ef0",
+    "bytes": 2246560
+  },
+  {
+    "asset": "wooden_hammer_01",
+    "resolution": "2k",
+    "path": "wooden_hammer_01\\textures\\wooden_hammer_01_nor_gl_2k.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/wooden_hammer_01/wooden_hammer_01_nor_gl_2k.jpg",
+    "md5": "09e510fd91290e9e9cb040af8500dee6",
+    "bytes": 2410493
+  },
+  {
+    "asset": "wooden_hammer_01",
+    "resolution": "2k",
+    "path": "wooden_hammer_01\\textures\\wooden_hammer_01_diff_2k.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/wooden_hammer_01/wooden_hammer_01_diff_2k.jpg",
+    "md5": "fb5eeb8b3f066c27e6da671a7aeac349",
+    "bytes": 1775890
+  },
+  {
+    "asset": "cross_pein_hammer",
+    "resolution": "2k",
+    "path": "cross_pein_hammer\\cross_pein_hammer_2k.gltf",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/cross_pein_hammer/cross_pein_hammer_2k.gltf",
+    "md5": "a5e356a17a8b1d45311fca4e79ee7a14",
+    "bytes": 2819
+  },
+  {
+    "asset": "cross_pein_hammer",
+    "resolution": "2k",
+    "path": "cross_pein_hammer\\textures\\cross_pein_hammer_nor_gl_2k.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/cross_pein_hammer/cross_pein_hammer_nor_gl_2k.jpg",
+    "md5": "c777ddd344fb9ef49a375c31892801c0",
+    "bytes": 1439220
+  },
+  {
+    "asset": "cross_pein_hammer",
+    "resolution": "2k",
+    "path": "cross_pein_hammer\\textures\\cross_pein_hammer_diff_2k.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/cross_pein_hammer/cross_pein_hammer_diff_2k.jpg",
+    "md5": "0f8b3b0dec343af636bf73185c3327ee",
+    "bytes": 1409450
+  },
+  {
+    "asset": "cross_pein_hammer",
+    "resolution": "2k",
+    "path": "cross_pein_hammer\\textures\\cross_pein_hammer_arm_2k.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/cross_pein_hammer/cross_pein_hammer_arm_2k.jpg",
+    "md5": "63fa1ca4445549c8358e3fd876d4f222",
+    "bytes": 1687371
+  },
+  {
+    "asset": "cross_pein_hammer",
+    "resolution": "2k",
+    "path": "cross_pein_hammer\\cross_pein_hammer.bin",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/cross_pein_hammer/cross_pein_hammer.bin",
+    "md5": "0eac8ed75a04d4e522ec8364152ba212",
+    "bytes": 58568
+  },
+  {
+    "asset": "picke_dirty_01",
+    "resolution": "2k",
+    "path": "picke_dirty_01\\picke_dirty_01_2k.gltf",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/picke_dirty_01/picke_dirty_01_2k.gltf",
+    "md5": "32f96c0d80400ca2fa80841628b0ab23",
+    "bytes": 2782
+  },
+  {
+    "asset": "picke_dirty_01",
+    "resolution": "2k",
+    "path": "picke_dirty_01\\textures\\picke_dirty_01_nor_gl_2k.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/picke_dirty_01/picke_dirty_01_nor_gl_2k.jpg",
+    "md5": "54233f8531ba18f5a1a6dc65119621f0",
+    "bytes": 2072210
+  },
+  {
+    "asset": "picke_dirty_01",
+    "resolution": "2k",
+    "path": "picke_dirty_01\\picke_dirty_01.bin",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/picke_dirty_01/picke_dirty_01.bin",
+    "md5": "050f8871cefdd018c458a9e3a1287a09",
+    "bytes": 151672
+  },
+  {
+    "asset": "picke_dirty_01",
+    "resolution": "2k",
+    "path": "picke_dirty_01\\textures\\picke_dirty_01_diff_2k.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/picke_dirty_01/picke_dirty_01_diff_2k.jpg",
+    "md5": "54f0fb7eb0b8f615233dd2f694d40df0",
+    "bytes": 2584332
+  },
+  {
+    "asset": "picke_dirty_01",
+    "resolution": "2k",
+    "path": "picke_dirty_01\\textures\\picke_dirty_01_arm_2k.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/picke_dirty_01/picke_dirty_01_arm_2k.jpg",
+    "md5": "d7e4e2507eefbd3ab3a47ea02a2e5970",
+    "bytes": 2928392
+  }
+]

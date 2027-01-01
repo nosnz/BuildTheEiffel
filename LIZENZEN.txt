@@ -1,0 +1,11 @@
+Build the Eiffel - Quellen und Lizenzen / sources and licences
+
+Auto / van: "(FREE) Żuk 3D model" von Karol Miklas / Lionsharp Studios
+  https://sketchfab.com/3d-models/free-zuk-3d-model-bb4OJb5V4L0hgYjM3vtGvPB7ZMt
+  Lizenz CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+  Verändert / modified: Maßstab, Räder, Türen, Innenraum, Farben, ohne Markenzeichen.
+Karte / map: Kartendaten © OpenStreetMap-Mitwirkende, ODbL, https://www.openstreetmap.org/copyright
+Texturen und Modelle / textures and models: Poly Haven, ambientCG (CC0)
+Feuer / fire: Flame02, Thomas Iche, Unity Labs Paris (CC0)
+Schrift / font: Barlow, SIL Open Font License 1.1, https://github.com/jpt/barlow
+Gebaut mit Unreal Engine. Unreal is a trademark of Epic Games, Inc.
